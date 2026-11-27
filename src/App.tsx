@@ -1,25 +1,85 @@
+/**
+ * Root single-column application shell for LabelBol (Step 1 foundation).
+ * Use cases: Verifies backend connectivity (/api/metadata), renders the mandatory
+ * TEST DATA warning banner when DATA_DIR !== "data", and sets up the single-column
+ * system-font layout for early AI Studio Publish verification.
+ */
+
+import { useEffect, useState } from 'react';
+import { TestDataBanner } from './components/TestDataBanner.tsx';
+import type { MetadataResponse } from './shared/types.ts';
+
+/**
+ * Renders the single-column LabelBol application shell.
+ */
 export default function App() {
+  const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function fetchMetadata(): Promise<void> {
+      try {
+        const res = await fetch('/api/metadata');
+        const body = await res.json();
+        if (!res.ok) {
+          if (!cancelled) {
+            setServerError(body?.error ?? `Server returned ${res.status}`);
+          }
+          return;
+        }
+        if (!cancelled) {
+          setMetadata(body as MetadataResponse);
+          setServerError(null);
+        }
+      } catch {
+        if (!cancelled) {
+          setServerError('Unable to reach LabelBol server.');
+        }
+      }
+    }
+
+    void fetchMetadata();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
-    <main className="min-h-screen flex flex-col justify-between px-6 py-10 max-w-3xl mx-auto">
-      <header className="border-b border-neutral-200 pb-4 flex items-baseline justify-between">
-        <span className="text-lg font-semibold tracking-tight text-neutral-900">
-          LabelBol
-        </span>
-        <span className="text-xs font-mono text-neutral-500">v0.1.0</span>
-      </header>
+    <div className="min-h-screen bg-[#FAF9F5] text-[#141615]">
+      <TestDataBanner visible={Boolean(metadata?.isTestData)} />
 
-      <section className="my-auto py-16 space-y-4">
-        <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-neutral-900">
-          Workspace initialized
-        </h1>
-        <p className="text-base text-neutral-600 leading-relaxed max-w-xl">
-          The repository <code className="font-mono text-sm bg-neutral-100 px-1.5 py-0.5 rounded">SakshiYeole/labelbol</code> contained only an empty <code className="font-mono text-sm bg-neutral-100 px-1.5 py-0.5 rounded">.gitignore</code> file when imported. A clean React and TypeScript foundation is now running and ready for your source code or feature instructions.
-        </p>
-      </section>
+      <main className="max-w-lg mx-auto px-4 py-6 space-y-6">
+        <header className="flex items-center justify-between border-b border-[#D6D5CE] pb-4">
+          <h1 className="text-2xl font-bold tracking-tight">LabelBol</h1>
+          <span className="text-sm text-neutral-600">ಕನ್ನಡ · हिन्दी</span>
+        </header>
 
-      <footer className="border-t border-neutral-200 pt-4 text-xs text-neutral-500">
-        LabelBol
-      </footer>
-    </main>
+        {serverError ? (
+          <section
+            role="alert"
+            className="rounded-xl border border-red-300 bg-red-50 p-4 text-red-900 space-y-1"
+          >
+            <p className="font-semibold">Server Notice</p>
+            <p className="text-sm">{serverError}</p>
+          </section>
+        ) : (
+          <section className="rounded-xl border border-[#D6D5CE] bg-white p-5 space-y-3">
+            <h2 className="text-lg font-semibold">
+              Pesticide Label Checker &amp; Dose Calculator
+            </h2>
+            <p className="text-base text-neutral-700 leading-relaxed">
+              Server shell is active for{' '}
+              <span className="font-medium">
+                {metadata ? metadata.crops.join(' & ') : 'rice & cotton'}
+              </span>
+              . Safety engine, official CIB&amp;RC checks, and Kannada/Hindi voice
+              guidance are being added next.
+            </p>
+          </section>
+        )}
+      </main>
+    </div>
   );
 }
