@@ -37,6 +37,15 @@ export async function startServer(): Promise<void> {
   const useViteDevMiddleware =
     !config.isProduction && (isDevCommand || !fs.existsSync(distIndexHtml));
 
+  const rootFaviconPath = path.resolve(__dirname, 'favicon.ico');
+  app.get('/favicon.ico', (_req, res) => {
+    if (fs.existsSync(rootFaviconPath)) {
+      res.sendFile(rootFaviconPath);
+      return;
+    }
+    res.status(204).end();
+  });
+
   if (useViteDevMiddleware) {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({

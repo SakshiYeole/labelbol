@@ -1,0 +1,5 @@
+ingredients,formulation,crop,pest,dose_min_per_ha,dose_max_per_ha,dose_unit,water_min_l_per_ha,water_max_l_per_ha,waiting_days,source
+Buprofezin 25%,SC,rice,brown planthopper,800,800,ml,400,500,20,TNAU unverified test fixture
+Acephate 50% + Imidacloprid 1.8%,SP,cotton,jassids,1000,1250,g,500,500,40,Test fixture combination range
+Imidacloprid 17.8%,SL,cotton,aphids,100,125,ml,450,450,40,Test fixture exact tank multiple
+Cartap Hydrochloride 4%,GR,rice,stem borer,18750,18750,g,0,0,30,Test fixture waterless granules
