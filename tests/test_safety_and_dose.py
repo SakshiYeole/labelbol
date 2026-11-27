@@ -13,17 +13,17 @@ import pytest
 from fastapi.testclient import TestClient
 
 from backend.app import create_app
-from backend.config import load_config
-from backend.csv_loader import load_csv_dataset
-from backend.dose_calculator import calculate_dose
-from backend.label_reader import read_label_from_image
-from backend.safety_checker import (
+from backend.core.config import load_config
+from backend.core.signer import sign_payload
+from backend.services.csv_loader import load_csv_dataset
+from backend.services.dose_calculator import calculate_dose
+from backend.services.label_reader import read_label_from_image
+from backend.services.safety_checker import (
     check_safety_and_match,
     contains_whole_word_ingredient,
     is_ingredient_present_in_composition_text,
 )
-from backend.signer import sign_payload
-from backend.tts_service import synthesize_signed_speech
+from backend.services.tts_service import synthesize_signed_speech
 
 TEST_SECRET = "0123456789abcdef0123456789abcdef-strong-secret"
 

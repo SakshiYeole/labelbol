@@ -10,9 +10,9 @@ import uvicorn
 from dotenv import load_dotenv
 
 from backend.app import create_app
-from backend.config import load_config
-from backend.logger import log_function_call, log_warn
-from backend.signer import is_hmac_secret_valid
+from backend.core.config import load_config
+from backend.core.logger import log_function_call, log_warn
+from backend.core.signer import is_hmac_secret_valid
 
 load_dotenv()
 config = load_config()

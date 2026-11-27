@@ -9,9 +9,9 @@ import json
 from fastapi.testclient import TestClient
 
 from backend.app import create_app
-from backend.config import load_config
-from backend.logger import redact_sensitive_data
-from backend.signer import sign_payload, verify_signed_payload
+from backend.core.config import load_config
+from backend.core.logger import redact_sensitive_data
+from backend.core.signer import sign_payload, verify_signed_payload
 
 TEST_SECRET = "0123456789abcdef0123456789abcdef-strong-secret"
 

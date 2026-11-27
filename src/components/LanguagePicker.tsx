@@ -4,7 +4,7 @@
  * Hindi (hi) from the header bar on any screen.
  */
 
-import type { SupportedLanguage } from '../shared/types.ts';
+import type { SupportedLanguage } from '../types.ts';
 
 export interface LanguagePickerProps {
   language: SupportedLanguage;

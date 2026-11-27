@@ -1,5 +1,6 @@
 """
 Non-destructive batch label-photo evaluation CLI script for LabelBol.
+Run from the repo root: uv run python -m scripts.eval_photos
 Reads hand-filled expectations from data/photos/expected.csv (or EVAL_EXPECTED_CSV),
 runs gemini-4-hydrogen label reading + deterministic safety and dose calculation
 against DATA_DIR without modifying any file, and reports:
@@ -18,12 +19,12 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from backend.config import load_config
-from backend.csv_loader import load_csv_dataset, parse_csv_records
-from backend.dose_calculator import calculate_dose
-from backend.label_reader import read_label_from_image
-from backend.safety_checker import check_safety_and_match
-from backend.templates import format_decimal
+from backend.core.config import load_config
+from backend.services.csv_loader import load_csv_dataset, parse_csv_records
+from backend.services.dose_calculator import calculate_dose
+from backend.services.label_reader import read_label_from_image
+from backend.services.safety_checker import check_safety_and_match
+from backend.services.templates import format_decimal
 
 EXPECTED_HEADERS = [
     "photo",

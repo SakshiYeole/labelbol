@@ -55,7 +55,7 @@ verify signature ---> Gemini TTS model (store=false) ---> audio/wav
 
 ---
 
-## 3. Safety gate (`backend/safety_checker.py`)
+## 3. Safety gate (`backend/services/safety_checker.py`)
 
 Checks run in this order. The first failure refuses.
 
@@ -75,7 +75,7 @@ Every row in `banned.csv` refuses, whatever its status (banned, refused or restr
 
 ---
 
-## 4. Dose calculation (`backend/dose_calculator.py`)
+## 4. Dose calculation (`backend/services/dose_calculator.py`)
 
 - `1 ha = 2.47105 acres`. Intermediate values are not rounded.
 - Product amounts are rounded **down** to 0.1, never up. Water is rounded to 1 decimal.
@@ -113,7 +113,7 @@ ingredient,status,note,source
 
 ## 6. Gemini use
 
-All calls go through `backend/gemini_client.py` (Interactions API, `store` forced to `false`).
+All calls go through `backend/services/gemini_client.py` (Interactions API, `store` forced to `false`).
 
 | Job | Default model | Environment variable |
 |-----|---------------|----------------------|
@@ -154,32 +154,45 @@ All calls go through `backend/gemini_client.py` (Interactions API, `store` force
 | File | Role |
 |------|------|
 | `main.py` | Uvicorn entry point, loads `.env` |
-| `app.py` | Routes, request checks, static files |
-| `config.py` | Settings and model names |
-| `label_reader.py` | Label reading prompt and response schema |
-| `safety_checker.py` | Safety gate |
-| `dose_calculator.py` | Tank arithmetic |
-| `csv_loader.py` | CSV parsing and validation |
-| `templates.py` | Fixed EN/KN/HI result and refusal sentences |
-| `tts_service.py` | Speech from signed text |
-| `signer.py` | HMAC signing and verification |
-| `rate_limiter.py` | Request limits |
-| `gemini_client.py` | Gemini client |
-| `logger.py` | Redacting logger |
+| `app.py` | Wires guards, routers and static serving |
+| `routes/health.py` | `/api/health` and `/api/metadata` |
+| `routes/labels.py` | `/api/read-label` |
+| `routes/dose.py` | `/api/calculate-dose` |
+| `routes/speech.py` | `/api/speak` |
+| `routes/site.py` | Unknown API paths, favicon, built React app |
+| `services/label_reader.py` | Label reading prompt and response schema |
+| `services/safety_checker.py` | Safety gate |
+| `services/dose_calculator.py` | Tank arithmetic |
+| `services/csv_loader.py` | CSV parsing and validation |
+| `services/templates.py` | Fixed EN/KN/HI result and refusal sentences |
+| `services/tts_service.py` | Speech from signed text |
+| `services/gemini_client.py` | Gemini client |
+| `models/dataset.py` | Data shapes for the CSV tables |
+| `core/config.py` | Settings and model names |
+| `core/request_guards.py` | Blocked paths, size limit, request checks |
+| `core/rate_limiter.py` | Request limits |
+| `core/signer.py` | HMAC signing and verification |
+| `core/logger.py` | Redacting logger |
 
 **Client (`src/`)**
 
 | File | Role |
 |------|------|
-| `App.tsx` | Three steps: inputs, confirm, result |
+| `App.tsx` | Layout and step switching |
+| `hooks/useDoseWorkflow.ts` | State and actions for inputs, confirm, result |
+| `hooks/useSpeechPlayback.ts` | Fetches and plays the audio |
+| `services/api.ts` | Calls to the backend |
+| `features/farm-input/FarmInputForm.tsx` | Crop, pest, plot, tank, photo |
+| `features/label-confirm/LabelConfirmCard.tsx` | Read-only confirmation |
+| `features/result/ResultView.tsx` | Result text, refusal or dose, audio button |
+| `features/result/MixingPlanSection.tsx` | One mixing plan card |
 | `components/LanguagePicker.tsx` | Header dropdown (English by default) |
-| `components/FarmInputForm.tsx` | Crop, pest, plot, tank, photo |
-| `components/LabelConfirmCard.tsx` | Read-only confirmation |
-| `components/ResultView.tsx` | Result text, mixing plans or refusal, audio |
 | `components/TestDataBanner.tsx` | Test data warning |
-| `utils/imageResize.ts` | Photo resize in the browser |
+| `lib/imageResize.ts` | Photo resize in the browser |
+| `lib/formatDose.ts` | Dose number formatting |
 | `i18n/uiStrings.ts` | Screen text in EN/KN/HI |
-| `shared/types.ts` | Types for API responses |
+| `styles/index.css` | Global CSS |
+| `types.ts` | Types for API responses |
 
 Chemical names, pest names, formulation codes and the detailed refusal reason are shown in English in every language.
 
@@ -188,9 +201,9 @@ Chemical names, pest names, formulation codes and the detailed refusal reason ar
 ## 10. Build, run and test
 
 - **Development:** FastAPI on port 8000; Vite on port 3000, which proxies `/api` to it.
-- **Container:** `Dockerfile` builds the React app with Node 22, then runs Uvicorn on Python 3.12 (port 8080, `APP_ENV=production`). `data/files/`, `data/photos/` and `public/` are left out of the image.
+- **Container:** `Dockerfile` builds the React app with Node 22, then runs Uvicorn on Python 3.12 (port 8080, `APP_ENV=production`). `data/files/` and `data/photos/` are left out of the image.
 - **Tests:** `uv run pytest` runs `tests/test_server.py` and `tests/test_safety_and_dose.py`. On 27 Nov 2026: 13 passed, 1 skipped (the live Gemini test, which needs `GEMINI_API_KEY`).
-- **Photo evaluation:** `uv run python scripts/eval_photos.py` compares photos with `data/photos/expected.csv`, which has no rows yet. It exits with an error on any wrong dose. It compares the total product amount, not the per-tank plan.
+- **Photo evaluation:** `uv run python -m scripts.eval_photos` compares photos with `data/photos/expected.csv`, which has no rows yet. It exits with an error on any wrong dose. It compares the total product amount, not the per-tank plan.
 
 ---
 

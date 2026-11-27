@@ -1,222 +1,42 @@
 /**
- * Root single-column farmer workflow application for LabelBol.
- * Use cases: Coordinates the 4-screen mobile-first flow:
- * 1. Opening Kannada / Hindi language selector (plus header switch)
- * 2. Crop, pest, plot size, tank size, and camera bottle photo upload (/api/read-label)
- * 3. Read-only label confirmation (/api/calculate-dose)
- * 4. Deterministic mixing plan or refusal + Kannada/Hindi speech (/api/speak)
- * Displays the mandatory TEST DATA warning banner whenever DATA_DIR !== "data".
+ * Root single-column layout for LabelBol: header with language dropdown, status
+ * banners and the current step (inputs, label confirmation or result).
+ * State and actions live in hooks/useDoseWorkflow.ts.
  */
 
-import { useEffect, useState } from 'react';
-import { FarmInputForm } from './components/FarmInputForm.tsx';
-import type { FarmInputValues } from './components/FarmInputForm.tsx';
-import { LabelConfirmCard } from './components/LabelConfirmCard.tsx';
 import { LanguagePicker } from './components/LanguagePicker.tsx';
-import { ResultView } from './components/ResultView.tsx';
 import { TestDataBanner } from './components/TestDataBanner.tsx';
+import { FarmInputForm } from './features/farm-input/FarmInputForm.tsx';
+import { LabelConfirmCard } from './features/label-confirm/LabelConfirmCard.tsx';
+import { ResultView } from './features/result/ResultView.tsx';
+import { DEFAULT_PESTS, useDoseWorkflow } from './hooks/useDoseWorkflow.ts';
 import { getStrings } from './i18n/uiStrings.ts';
-import type {
-  CalculateDoseResponse,
-  LabelReading,
-  MetadataResponse,
-  ReadLabelResponse,
-  SignedEnvelope,
-  SupportedCrop,
-  SupportedLanguage,
-} from './shared/types.ts';
-import type { ResizedPhoto } from './utils/imageResize.ts';
-
-type FlowStep = 'inputs' | 'confirm' | 'result';
-
-const DEFAULT_PESTS: Record<SupportedCrop, string[]> = {
-  rice: ['other / not sure'],
-  cotton: ['other / not sure'],
-};
 
 /**
  * Renders the single-column LabelBol web application.
  */
 export default function App() {
-  const [language, setLanguage] = useState<SupportedLanguage>('en');
-  const [step, setStep] = useState<FlowStep>('inputs');
-
-  const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
-  const [serverError, setServerError] = useState<string | null>(null);
-
-  const [crop, setCrop] = useState<SupportedCrop>('rice');
-  const [pest, setPest] = useState<string>('other / not sure');
-  const [plotAcres, setPlotAcres] = useState<number>(1);
-  const [tankLitres, setTankLitres] = useState<number>(15);
-  const [photo, setPhoto] = useState<ResizedPhoto | null>(null);
-
-  const [signedReading, setSignedReading] =
-    useState<SignedEnvelope<LabelReading> | null>(null);
-  const [doseResult, setDoseResult] = useState<CalculateDoseResponse | null>(null);
-  const [isBusy, setIsBusy] = useState<boolean>(false);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchMetadata(): Promise<void> {
-      try {
-        const res = await fetch('/api/metadata');
-        const body = await res.json();
-        if (!res.ok) {
-          if (!cancelled) {
-            setServerError(body?.error ?? `Server returned ${res.status}`);
-          }
-          return;
-        }
-        if (!cancelled) {
-          const typed = body as MetadataResponse;
-          setMetadata(typed);
-          const initialRiceList = typed.pestsByCrop?.rice ?? DEFAULT_PESTS.rice;
-          setPest(initialRiceList[0] ?? 'other / not sure');
-          setServerError(null);
-        }
-      } catch {
-        if (!cancelled) {
-          setServerError('Unable to reach LabelBol server.');
-        }
-      }
-    }
-
-    void fetchMetadata();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const {
+    language,
+    step,
+    metadata,
+    serverError,
+    crop,
+    pest,
+    plotAcres,
+    tankLitres,
+    photo,
+    signedReading,
+    doseResult,
+    isBusy,
+    handleLanguageChange,
+    handleReadLabelSubmit,
+    handleConfirmReading,
+    handleRetakePhoto,
+    goToInputs,
+  } = useDoseWorkflow();
 
   const strings = getStrings(language);
-
-  /**
-   * Switches UI language (English, Kannada, or Hindi). If currently viewing a result,
-   * re-calculates the signed spoken text in the newly chosen language if the signed
-   * label reading is still valid.
-   */
-  async function handleLanguageChange(nextLang: SupportedLanguage): Promise<void> {
-    if (nextLang === language) {
-      return;
-    }
-    setLanguage(nextLang);
-
-    if (step === 'result' && signedReading) {
-      setIsBusy(true);
-      try {
-        const res = await fetch('/api/calculate-dose', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            signedReading,
-            crop,
-            pest,
-            plotAcres,
-            tankLitres,
-            language: nextLang,
-          }),
-        });
-        const body = await res.json();
-        if (res.ok) {
-          setDoseResult(body as CalculateDoseResponse);
-        }
-      } catch {
-        // Keep existing screen if network refresh fails
-      } finally {
-        setIsBusy(false);
-      }
-    }
-  }
-
-  /**
-   * Sends the resized bottle photo to POST /api/read-label and advances to read-only confirmation.
-   */
-  async function handleReadLabelSubmit(values: FarmInputValues): Promise<void> {
-    setServerError(null);
-    setCrop(values.crop);
-    setPest(values.pest);
-    setPlotAcres(values.plotAcres);
-    setTankLitres(values.tankLitres);
-    setPhoto(values.photo);
-    setIsBusy(true);
-
-    try {
-      const res = await fetch('/api/read-label', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          imageBase64: values.photo.imageBase64,
-          mimeType: values.photo.mimeType,
-        }),
-      });
-      const body = await res.json();
-      if (!res.ok) {
-        setServerError(body?.error ?? 'Could not read bottle label.');
-        return;
-      }
-      const typed = body as ReadLabelResponse;
-      setSignedReading(typed.signedReading);
-      setStep('confirm');
-    } catch {
-      setServerError('Network error while reading the label. Please try again.');
-    } finally {
-      setIsBusy(false);
-    }
-  }
-
-  /**
-   * Submits the farmer-confirmed HMAC-signed reading to POST /api/calculate-dose.
-   */
-  async function handleConfirmReading(): Promise<void> {
-    if (!signedReading) {
-      setStep('inputs');
-      return;
-    }
-    setServerError(null);
-    setIsBusy(true);
-
-    try {
-      const res = await fetch('/api/calculate-dose', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          signedReading,
-          crop,
-          pest,
-          plotAcres,
-          tankLitres,
-          language,
-        }),
-      });
-      const body = await res.json();
-      if (!res.ok) {
-        setServerError(body?.error ?? 'Could not verify label reading.');
-        if (res.status === 403) {
-          setSignedReading(null);
-          setPhoto(null);
-          setStep('inputs');
-        }
-        return;
-      }
-      setDoseResult(body as CalculateDoseResponse);
-      setStep('result');
-    } catch {
-      setServerError('Network error while calculating dose. Please try again.');
-    } finally {
-      setIsBusy(false);
-    }
-  }
-
-  /**
-   * Discards the current photo and label reading so the farmer can take a fresh photo.
-   */
-  function handleRetakePhoto(): void {
-    setSignedReading(null);
-    setDoseResult(null);
-    setPhoto(null);
-    setServerError(null);
-    setStep('inputs');
-  }
 
   return (
     <div className="min-h-screen bg-[#FAF9F5] text-[#141615]">
@@ -227,7 +47,7 @@ export default function App() {
         <header className="flex items-center justify-between gap-4 border-b border-[#D6D5CE] pb-4">
           <button
             type="button"
-            onClick={() => setStep('inputs')}
+            onClick={goToInputs}
             className="text-2xl font-bold tracking-tight text-[#141615] whitespace-nowrap shrink-0 text-left"
           >
             LabelBol

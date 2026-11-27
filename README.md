@@ -25,14 +25,14 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 +-----------------------------------------------------------------------+
 |  Single Cloud Run Service (Python 3.12 + FastAPI + Uvicorn)           |
 |                                                                       |
-|  1. Security & Rate Gate (`backend/rate_limiter.py`, `signer.py`)     |
+|  1. Security & Rate Gate (`backend/core/`)                            |
 |     - Reads rightmost Cloud Run X-Forwarded-For client IP hop         |
 |     - `PER_IP_MAX_RPM` (default 60/min)                               |
 |     - `INSTANCE_MAX_REQUESTS` (default 500/hr, resets hourly)         |
 |     - Blocks `/data/*`, `/public/*`, `/assets/aistudio/*` (404)       |
 |     - Mandatory 32+ char `HMAC_SECRET` in production                  |
 |                                                                       |
-|  2. Label Reader (`POST /api/read-label` -> `backend/label_reader.py`)|
+|  2. Label Reader (`POST /api/read-label`, `routes/labels.py`)         |
 |     - Calls `gemini-4-hydrogen` (Interactions API, `store=False`)     |
 |     - Returns HMAC-SHA256 signed `LabelReading` + expiry              |
 |                                                                       |
@@ -45,11 +45,39 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 |       product to `0.1`, keeps min/max water plans separate            |
 |     - Signs fixed EN/KN/HI text (`speech-text` HMAC domain)           |
 |                                                                       |
-|  4. Speech Synthesis (`POST /api/speak` -> `backend/tts_service.py`)  |
+|  4. Speech Synthesis (`POST /api/speak`, `routes/speech.py`)          |
 |     - Verifies `speech-text` HMAC signature (`403` if tampered)       |
 |     - Calls `gemini-3.8-flash-tts` (`store=False`) -> `audio/wav`     |
 +-----------------------------------------------------------------------+
 ```
+
+---
+
+## Project Structure
+
+```text
+backend/                FastAPI server
+  main.py, app.py       entry point and app wiring
+  routes/               HTTP endpoints: health, labels, dose, speech, site
+  services/             CSV loading, safety gate, dose math, templates, Gemini, TTS
+  models/               data shapes for the CSV tables
+  core/                 config, logger, signer, rate limiter, request guards
+src/                    React app
+  main.tsx, App.tsx     entry point and screen layout
+  features/             one folder per screen: farm-input, label-confirm, result
+  components/           shared UI: language picker, test-data banner
+  hooks/                flow state and speech playback
+  services/             calls to the backend API
+  lib/                  photo resizing and dose formatting
+  i18n/                 screen text in English, Kannada and Hindi
+  styles/               global CSS
+  types.ts              API types
+tests/                  backend tests and sample CSV fixtures (not copied into the container)
+scripts/                photo evaluation
+data/                   official CSV tables, source PDFs and label photos
+```
+
+Frontend and backend build files (`package.json`, `vite.config.ts`, `pyproject.toml`, `Dockerfile`) stay at the repo root.
 
 ---
 
@@ -81,7 +109,7 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 
 5. **Evaluate real bottle photos against `data/photos/expected.csv`:**
    ```bash
-   uv run python scripts/eval_photos.py
+   uv run python -m scripts.eval_photos
    ```
 
 6. **Build & run as a single Cloud Run container (`Dockerfile`):**
