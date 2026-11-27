@@ -1,17 +1,20 @@
 /**
- * Step 1 farm input and camera photo capture form for LabelBol.
- * Use cases: Lets the farmer choose crop (rice/cotton), pest (loaded from
- * approved_uses.csv for that crop + "other / not sure"), plot size presets or
- * custom acres, sprayer tank size presets or custom litres, and take/select a
- * bottle label photo resized to <= 2048px JPEG 0.9 before calling /api/read-label.
+ * Step 1 farm input and bottle label photo form for LabelBol.
+ * Use cases: Lets the farmer select crop (segmented control), pest/disease
+ * (searchable combobox), plot size in acres and sprayer tank in litres (compact
+ * chips + inline custom input with unit suffix), and capture/select a bottle
+ * label photo via a dashed upload dropzone before calling /api/read-label.
  */
 
-import { useRef, useState } from 'react';
-import type { ChangeEvent, FormEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { ChangeEvent, DragEvent, FormEvent } from 'react';
+import { InlineAlert } from '../../components/InlineAlert.tsx';
+import { PestCombobox } from '../../components/PestCombobox.tsx';
+import { formatAcresLabel } from '../../i18n/uiStrings.ts';
 import type { LocalizedStrings } from '../../i18n/uiStrings.ts';
-import type { SupportedCrop } from '../../types.ts';
 import { resizeLabelPhoto } from '../../lib/imageResize.ts';
 import type { ResizedPhoto } from '../../lib/imageResize.ts';
+import type { SupportedCrop } from '../../types.ts';
 
 const PLOT_PRESETS = [0.5, 1, 2, 5];
 const TANK_PRESETS = [10, 15, 16, 20];
@@ -37,7 +40,7 @@ export interface FarmInputFormProps {
 }
 
 /**
- * Renders the single-column farm parameters and camera input form.
+ * Renders the single-column industrial farm parameters and bottle photo form.
  */
 export function FarmInputForm({
   strings,
@@ -53,7 +56,9 @@ export function FarmInputForm({
   const [crop, setCrop] = useState<SupportedCrop>(initialCrop);
   const availablePests = pestsByCrop[crop] ?? ['other / not sure'];
   const [pest, setPest] = useState<string>(
-    availablePests.includes(initialPest) ? initialPest : availablePests[0] ?? 'other / not sure',
+    availablePests.includes(initialPest)
+      ? initialPest
+      : availablePests[0] ?? 'other / not sure',
   );
 
   const [isCustomPlot, setIsCustomPlot] = useState<boolean>(
@@ -68,9 +73,28 @@ export function FarmInputForm({
 
   const [photo, setPhoto] = useState<ResizedPhoto | null>(initialPhoto);
   const [isResizing, setIsResizing] = useState<boolean>(false);
+  const [isDraggingOver, setIsDraggingOver] = useState<boolean>(false);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement | null>(null);
+  const galleryInputRef = useRef<HTMLInputElement | null>(null);
+  const customPlotInputRef = useRef<HTMLInputElement | null>(null);
+  const customTankInputRef = useRef<HTMLInputElement | null>(null);
+
+  // Sync pest selection when async /api/metadata populates options after initial render
+  useEffect(() => {
+    const list = pestsByCrop[crop] ?? ['other / not sure'];
+    if (!list.includes(pest)) {
+      setPest(list[0] ?? 'other / not sure');
+    } else if (
+      pest === 'other / not sure' &&
+      initialPest &&
+      initialPest !== 'other / not sure' &&
+      list.includes(initialPest)
+    ) {
+      setPest(initialPest);
+    }
+  }, [pestsByCrop, crop, initialPest, pest]);
 
   /**
    * Switches selected crop and resets pest selection to a valid option for that crop.
@@ -84,10 +108,9 @@ export function FarmInputForm({
   }
 
   /**
-   * Resizes a newly captured or selected bottle photo on the client.
+   * Processes a selected or dropped image file through the client-side resizer.
    */
-  async function handleFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
-    const file = event.target.files?.[0];
+  async function processPhotoFile(file: File | undefined): Promise<void> {
     if (!file) {
       return;
     }
@@ -102,6 +125,27 @@ export function FarmInputForm({
       );
     } finally {
       setIsResizing(false);
+    }
+  }
+
+  /**
+   * Handles file input changes from camera or gallery pickers.
+   */
+  async function handleFileChange(event: ChangeEvent<HTMLInputElement>): Promise<void> {
+    const file = event.target.files?.[0];
+    await processPhotoFile(file);
+    event.target.value = '';
+  }
+
+  /**
+   * Handles drag-and-drop image uploads on desktop viewports.
+   */
+  async function handleDrop(event: DragEvent<HTMLDivElement>): Promise<void> {
+    event.preventDefault();
+    setIsDraggingOver(false);
+    const file = event.dataTransfer.files?.[0];
+    if (file && file.type.startsWith('image/')) {
+      await processPhotoFile(file);
     }
   }
 
@@ -143,233 +187,379 @@ export function FarmInputForm({
     });
   }
 
+  const parsedPlotValue = Number(plotInput);
+  const plotUnitSuffix =
+    Number.isFinite(parsedPlotValue) && Math.abs(parsedPlotValue - 1) < 1e-6
+      ? strings.acreSingular
+      : strings.acresUnit;
+
   return (
-    <form
-      onSubmit={(e) => void handleFormSubmit(e)}
-      className="rounded-2xl border border-[#D6D5CE] bg-white p-5 space-y-6"
-    >
-      <h2 className="text-lg font-bold text-[#141615]">{strings.step1Title}</h2>
-
-      {/* Crop Selection */}
-      <div className="space-y-2">
-        <label className="block text-base font-semibold text-[#141615]">
-          {strings.cropLabel}
-        </label>
-        <div className="grid grid-cols-2 gap-3">
-          {(['rice', 'cotton'] as const).map((cropItem) => {
-            const active = crop === cropItem;
-            return (
-              <button
-                key={cropItem}
-                type="button"
-                onClick={() => handleCropChange(cropItem)}
-                className={`min-h-[48px] rounded-xl px-4 py-2.5 text-base font-semibold transition-colors whitespace-nowrap ${
-                  active
-                    ? 'bg-[#1B5E3A] text-white'
-                    : 'border border-[#D6D5CE] bg-[#FAF9F5] text-[#141615] hover:bg-neutral-100'
-                }`}
-              >
-                {strings.crops[cropItem]}
-              </button>
-            );
-          })}
+    <form onSubmit={(e) => void handleFormSubmit(e)} className="space-y-6">
+      {/* Section 1: Crop & Pest */}
+      <section className="space-y-4">
+        {/* Segmented Control for Crop */}
+        <div>
+          <span
+            id="crop-group-label"
+            className="block text-[13px] font-medium text-[var(--text-secondary)] mb-2"
+          >
+            {strings.cropLabel}
+          </span>
+          <div
+            role="radiogroup"
+            aria-labelledby="crop-group-label"
+            className="grid grid-cols-2 gap-1 rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-subtle)] p-1"
+          >
+            {(['rice', 'cotton'] as const).map((cropItem) => {
+              const active = crop === cropItem;
+              return (
+                <button
+                  key={cropItem}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  onClick={() => handleCropChange(cropItem)}
+                  className={`min-h-[44px] rounded-[6px] px-3 py-2 text-sm font-medium whitespace-nowrap ${
+                    active
+                      ? 'bg-[var(--accent-primary)] font-semibold text-[var(--accent-primary-fg)] shadow-xs'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {strings.crops[cropItem]}
+                </button>
+              );
+            })}
+          </div>
         </div>
-      </div>
 
-      {/* Pest Selection (English pest names + localized "other / not sure" display) */}
-      <div className="space-y-2">
-        <label
-          htmlFor="pest-select"
-          className="block text-base font-semibold text-[#141615]"
-        >
-          {strings.pestLabel}
-        </label>
-        <select
-          id="pest-select"
+        {/* Searchable Pest / Disease Dropdown */}
+        <PestCombobox
+          id="pest-combobox"
+          label={strings.pestLabel}
           value={pest}
-          onChange={(e) => setPest(e.target.value)}
-          className="min-h-[48px] w-full rounded-xl border border-[#D6D5CE] bg-[#FAF9F5] px-4 py-2.5 text-base text-[#141615] focus:border-[#1B5E3A] focus:outline-none"
-        >
-          {availablePests.map((pestOption) => (
-            <option key={pestOption} value={pestOption}>
-              {pestOption === 'other / not sure'
-                ? strings.pestOtherOption
-                : pestOption}
-            </option>
-          ))}
-        </select>
-      </div>
+          options={availablePests}
+          otherOptionLabel={strings.pestOtherOption}
+          searchPlaceholder={strings.pestSearchPlaceholder}
+          noMatchesLabel={strings.pestNoMatches}
+          disabled={isSubmitting}
+          onChange={setPest}
+        />
+      </section>
 
-      {/* Plot Size (Acres) Presets + Custom */}
-      <div className="space-y-2">
-        <label className="block text-base font-semibold text-[#141615]">
-          {strings.plotAcresLabel}
-        </label>
-        <div className="grid grid-cols-3 gap-2">
-          {PLOT_PRESETS.map((val) => {
-            const selected = !isCustomPlot && Number(plotInput) === val;
-            return (
-              <button
-                key={val}
-                type="button"
-                onClick={() => {
-                  setIsCustomPlot(false);
-                  setPlotInput(String(val));
-                }}
-                className={`min-h-[48px] rounded-xl px-3 py-2 text-base font-semibold tabular-nums whitespace-nowrap ${
-                  selected
-                    ? 'bg-[#1B5E3A] text-white'
-                    : 'border border-[#D6D5CE] bg-[#FAF9F5] text-[#141615] hover:bg-neutral-100'
-                }`}
-              >
-                {val} {strings.acresUnit}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setIsCustomPlot(true)}
-            className={`min-h-[48px] col-span-2 rounded-xl px-3 py-2 text-base font-semibold whitespace-nowrap ${
-              isCustomPlot
-                ? 'bg-[#1B5E3A] text-white'
-                : 'border border-[#D6D5CE] bg-[#FAF9F5] text-[#141615] hover:bg-neutral-100'
-            }`}
+      {/* Section 2: Plot & Sprayer Measurements */}
+      <section className="space-y-5 border-t border-[var(--border-subtle)] pt-6">
+        {/* Plot Size (Acres) Compact Selectable Chips + Inline Custom Suffix Input */}
+        <div>
+          <span
+            id="plot-size-label"
+            className="block text-[13px] font-medium text-[var(--text-secondary)] mb-2"
           >
-            {strings.customOption}
-          </button>
-        </div>
-        {isCustomPlot && (
-          <input
-            type="number"
-            inputMode="decimal"
-            min="0.05"
-            max="10000"
-            step="any"
-            value={plotInput}
-            onChange={(e) => setPlotInput(e.target.value)}
-            placeholder={strings.customPlaceholder}
-            aria-label={strings.plotAcresLabel}
-            className="min-h-[48px] w-full rounded-xl border border-[#D6D5CE] bg-white px-4 py-2.5 text-base tabular-nums text-[#141615] focus:border-[#1B5E3A] focus:outline-none"
-          />
-        )}
-      </div>
-
-      {/* Tank Size (Litres) Presets + Custom */}
-      <div className="space-y-2">
-        <label className="block text-base font-semibold text-[#141615]">
-          {strings.tankLitresLabel}
-        </label>
-        <div className="grid grid-cols-3 gap-2">
-          {TANK_PRESETS.map((val) => {
-            const selected = !isCustomTank && Number(tankInput) === val;
-            return (
-              <button
-                key={val}
-                type="button"
-                onClick={() => {
-                  setIsCustomTank(false);
-                  setTankInput(String(val));
-                }}
-                className={`min-h-[48px] rounded-xl px-3 py-2 text-base font-semibold tabular-nums whitespace-nowrap ${
-                  selected
-                    ? 'bg-[#1B5E3A] text-white'
-                    : 'border border-[#D6D5CE] bg-[#FAF9F5] text-[#141615] hover:bg-neutral-100'
-                }`}
-              >
-                {val} {strings.litresUnit}
-              </button>
-            );
-          })}
-          <button
-            type="button"
-            onClick={() => setIsCustomTank(true)}
-            className={`min-h-[48px] col-span-2 rounded-xl px-3 py-2 text-base font-semibold whitespace-nowrap ${
-              isCustomTank
-                ? 'bg-[#1B5E3A] text-white'
-                : 'border border-[#D6D5CE] bg-[#FAF9F5] text-[#141615] hover:bg-neutral-100'
-            }`}
+            {strings.plotAcresLabel}
+          </span>
+          <div
+            role="group"
+            aria-labelledby="plot-size-label"
+            className="flex flex-wrap items-center gap-2"
           >
-            {strings.customOption}
-          </button>
-        </div>
-        {isCustomTank && (
-          <input
-            type="number"
-            inputMode="decimal"
-            min="1"
-            max="5000"
-            step="any"
-            value={tankInput}
-            onChange={(e) => setTankInput(e.target.value)}
-            placeholder={strings.customPlaceholder}
-            aria-label={strings.tankLitresLabel}
-            className="min-h-[48px] w-full rounded-xl border border-[#D6D5CE] bg-white px-4 py-2.5 text-base tabular-nums text-[#141615] focus:border-[#1B5E3A] focus:outline-none"
-          />
-        )}
-      </div>
+            {PLOT_PRESETS.map((val) => {
+              const selected = !isCustomPlot && Number(plotInput) === val;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setIsCustomPlot(false);
+                    setPlotInput(String(val));
+                  }}
+                  className={`min-h-[44px] rounded-[6px] border px-3.5 py-2 text-sm tabular-nums whitespace-nowrap ${
+                    selected
+                      ? 'border-[var(--accent-selected-border)] bg-[var(--accent-selected-bg)] font-semibold text-[var(--accent-selected-text)]'
+                      : 'border-[var(--border-default)] bg-[var(--bg-surface)] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  {formatAcresLabel(val, strings)}
+                </button>
+              );
+            })}
 
-      {/* Bottle Label Camera / File Input */}
-      <div className="space-y-3">
-        <label className="block text-base font-semibold text-[#141615]">
-          {strings.photoLabel}
-        </label>
+            {!isCustomPlot ? (
+              <button
+                type="button"
+                aria-pressed={false}
+                onClick={() => {
+                  setIsCustomPlot(true);
+                  requestAnimationFrame(() => customPlotInputRef.current?.focus());
+                }}
+                className="min-h-[44px] rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] whitespace-nowrap"
+              >
+                {strings.customOption}
+              </button>
+            ) : (
+              <div className="inline-flex min-h-[44px] items-stretch overflow-hidden rounded-[6px] border border-[var(--accent-selected-border)] bg-[var(--bg-surface)] focus-within:ring-2 focus-within:ring-[var(--ring-focus)] focus-within:ring-offset-1">
+                <input
+                  ref={customPlotInputRef}
+                  type="number"
+                  inputMode="decimal"
+                  min="0.05"
+                  max="10000"
+                  step="any"
+                  value={plotInput}
+                  onChange={(e) => setPlotInput(e.target.value)}
+                  placeholder={strings.customPlaceholder}
+                  aria-label={strings.plotAcresLabel}
+                  className="w-24 bg-transparent px-3 py-2 text-sm font-medium tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                />
+                <span className="flex items-center border-l border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 text-xs font-medium text-[var(--text-muted)] select-none">
+                  {plotUnitSuffix}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Sprayer Tank Size (Litres) Compact Selectable Chips + Inline Custom Suffix Input */}
+        <div>
+          <span
+            id="tank-size-label"
+            className="block text-[13px] font-medium text-[var(--text-secondary)] mb-2"
+          >
+            {strings.tankLitresLabel}
+          </span>
+          <div
+            role="group"
+            aria-labelledby="tank-size-label"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {TANK_PRESETS.map((val) => {
+              const selected = !isCustomTank && Number(tankInput) === val;
+              return (
+                <button
+                  key={val}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    setIsCustomTank(false);
+                    setTankInput(String(val));
+                  }}
+                  className={`min-h-[44px] rounded-[6px] border px-3.5 py-2 text-sm tabular-nums whitespace-nowrap ${
+                    selected
+                      ? 'border-[var(--accent-selected-border)] bg-[var(--accent-selected-bg)] font-semibold text-[var(--accent-selected-text)]'
+                      : 'border-[var(--border-default)] bg-[var(--bg-surface)] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)]'
+                  }`}
+                >
+                  {val} {strings.litresUnit}
+                </button>
+              );
+            })}
+
+            {!isCustomTank ? (
+              <button
+                type="button"
+                aria-pressed={false}
+                onClick={() => {
+                  setIsCustomTank(true);
+                  requestAnimationFrame(() => customTankInputRef.current?.focus());
+                }}
+                className="min-h-[44px] rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3.5 py-2 text-sm font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] whitespace-nowrap"
+              >
+                {strings.customOption}
+              </button>
+            ) : (
+              <div className="inline-flex min-h-[44px] items-stretch overflow-hidden rounded-[6px] border border-[var(--accent-selected-border)] bg-[var(--bg-surface)] focus-within:ring-2 focus-within:ring-[var(--ring-focus)] focus-within:ring-offset-1">
+                <input
+                  ref={customTankInputRef}
+                  type="number"
+                  inputMode="decimal"
+                  min="1"
+                  max="5000"
+                  step="any"
+                  value={tankInput}
+                  onChange={(e) => setTankInput(e.target.value)}
+                  placeholder={strings.customPlaceholder}
+                  aria-label={strings.tankLitresLabel}
+                  className="w-24 bg-transparent px-3 py-2 text-sm font-medium tabular-nums text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none"
+                />
+                <span className="flex items-center border-l border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2.5 text-xs font-medium text-[var(--text-muted)] select-none">
+                  {strings.litresUnit}
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Bottle Label Photo Upload Dropzone */}
+      <section className="space-y-3 border-t border-[var(--border-subtle)] pt-6">
+        <div className="space-y-1">
+          <span className="block text-[13px] font-medium text-[var(--text-secondary)]">
+            {strings.photoLabel}
+          </span>
+          <p className="text-xs text-[var(--text-muted)] leading-5">
+            {strings.photoHint}
+          </p>
+        </div>
+
+        {/* Hidden file inputs: camera (rear capture) and gallery (standard picker) */}
         <input
-          ref={fileInputRef}
+          ref={cameraInputRef}
           type="file"
           accept="image/*"
           capture="environment"
           onChange={(e) => void handleFileChange(e)}
           className="sr-only"
-          aria-label={strings.photoLabel}
+          aria-label={strings.takePhotoButton}
+        />
+        <input
+          ref={galleryInputRef}
+          type="file"
+          accept="image/*"
+          onChange={(e) => void handleFileChange(e)}
+          className="sr-only"
+          aria-label={strings.chooseGalleryButton}
         />
 
-        <button
-          type="button"
-          disabled={isResizing || isSubmitting}
-          onClick={() => fileInputRef.current?.click()}
-          className="min-h-[52px] w-full rounded-xl border border-[#1B5E3A] bg-[#F2F6F3] px-4 py-3 text-base font-semibold text-[#1B5E3A] hover:bg-[#E5EFE8] disabled:opacity-60"
-        >
-          {isResizing
-            ? strings.resizingPhotoStatus
-            : photo
-              ? strings.changePhotoButton
-              : strings.takePhotoButton}
-        </button>
+        {!photo ? (
+          <div
+            onDragOver={(e) => {
+              e.preventDefault();
+              setIsDraggingOver(true);
+            }}
+            onDragLeave={() => setIsDraggingOver(false)}
+            onDrop={(e) => void handleDrop(e)}
+            className={`rounded-[8px] border border-dashed p-5 text-center space-y-4 ${
+              isDraggingOver
+                ? 'border-[var(--accent-selected-border)] bg-[var(--accent-selected-bg)]'
+                : 'border-[var(--border-default)] bg-[var(--bg-subtle)]'
+            }`}
+          >
+            <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-[8px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)]">
+              <svg
+                className="h-5 w-5"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3.5 6.5A1.5 1.5 0 0 1 5 5h1.6l1.1-1.5h4.6L13.4 5H15a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 15 16H5a1.5 1.5 0 0 1-1.5-1.5v-8Z"
+                  strokeLinejoin="round"
+                />
+                <circle cx="10" cy="10.25" r="2.75" />
+              </svg>
+            </div>
 
-        {photo && (
-          <div className="rounded-xl border border-[#D6D5CE] bg-[#FAF9F5] p-3 flex items-center gap-3">
+            {isResizing ? (
+              <p className="text-sm font-medium text-[var(--text-secondary)]">
+                {strings.resizingPhotoStatus}
+              </p>
+            ) : (
+              <div className="flex flex-wrap items-center justify-center gap-2">
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => cameraInputRef.current?.click()}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-muted)] disabled:opacity-50 whitespace-nowrap"
+                >
+                  <svg
+                    className="h-4 w-4 text-[var(--text-secondary)]"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 5.25A1.25 1.25 0 0 1 3.75 4h1.3l.85-1.25h4.2L10.95 4h1.3a1.25 1.25 0 0 1 1.25 1.25v6.5A1.25 1.25 0 0 1 12.25 13h-8.5a1.25 1.25 0 0 1-1.25-1.25v-6.5Z" />
+                    <circle cx="8" cy="8.25" r="2" />
+                  </svg>
+                  {strings.takePhotoButton}
+                </button>
+
+                <button
+                  type="button"
+                  disabled={isSubmitting}
+                  onClick={() => galleryInputRef.current?.click()}
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-muted)] disabled:opacity-50 whitespace-nowrap"
+                >
+                  <svg
+                    className="h-4 w-4 text-[var(--text-secondary)]"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.6"
+                    aria-hidden="true"
+                  >
+                    <rect x="2.5" y="2.5" width="11" height="11" rx="1.5" />
+                    <circle cx="5.75" cy="5.75" r="1" />
+                    <path d="m3 11.5 3.25-3 2.5 2.25 2-1.75L13 11.5" strokeLinejoin="round" />
+                  </svg>
+                  {strings.chooseGalleryButton}
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="rounded-[8px] border border-[var(--border-default)] bg-[var(--bg-subtle)] p-3 flex items-center gap-3.5">
             <img
               src={photo.previewDataUrl}
               alt="Selected pesticide bottle label preview"
               referrerPolicy="no-referrer"
-              className="h-20 w-20 rounded-lg object-cover border border-[#D6D5CE] bg-white shrink-0"
+              className="h-16 w-16 rounded-[6px] border border-[var(--border-subtle)] bg-[var(--bg-surface)] object-cover shrink-0"
             />
-            <div className="text-sm text-neutral-700 space-y-0.5 tabular-nums">
-              <p className="font-medium text-[#141615]">
+            <div className="min-w-0 flex-1 space-y-0.5">
+              <p className="text-sm font-medium text-[var(--text-primary)] tabular-nums truncate">
                 {photo.width} × {photo.height} px
               </p>
-              <p>{Math.max(1, Math.round(photo.byteLength / 1024))} KB · JPEG</p>
+              <p className="text-xs text-[var(--text-muted)] tabular-nums">
+                {Math.max(1, Math.round(photo.byteLength / 1024))} KB · JPEG
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                disabled={isResizing || isSubmitting}
+                onClick={() => galleryInputRef.current?.click()}
+                className="min-h-[44px] rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-50 whitespace-nowrap"
+              >
+                {strings.changePhotoButton}
+              </button>
+              <button
+                type="button"
+                disabled={isResizing || isSubmitting}
+                onClick={() => setPhoto(null)}
+                aria-label={strings.removePhotoButton}
+                title={strings.removePhotoButton}
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-[6px] border border-transparent text-[var(--text-muted)] hover:border-[var(--border-subtle)] hover:bg-[var(--bg-surface)] hover:text-[var(--text-primary)] disabled:opacity-50"
+              >
+                <svg className="h-4 w-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75">
+                  <path d="M4 4l8 8M12 4l-8 8" strokeLinecap="round" />
+                </svg>
+              </button>
             </div>
           </div>
         )}
-      </div>
+      </section>
 
       {formError && (
-        <div
-          role="alert"
-          className="rounded-xl border border-[#B91C1C] bg-[#FEF2F2] p-3.5 text-sm font-medium text-[#991B1B]"
-        >
-          {formError}
-        </div>
+        <InlineAlert
+          tone="error"
+          message={formError}
+          dismissLabel={strings.dismissLabel}
+          onDismiss={() => setFormError(null)}
+        />
       )}
 
-      <button
-        type="submit"
-        disabled={isSubmitting || isResizing}
-        className="min-h-[54px] w-full rounded-xl bg-[#1B5E3A] px-5 py-3.5 text-base font-bold text-white hover:bg-[#154A2E] disabled:opacity-60 transition-colors"
-      >
-        {isSubmitting ? strings.readingLabelStatus : strings.readLabelButton}
-      </button>
+      {/* Sticky mobile bottom CTA bar (static inline button on sm+) */}
+      <div className="sticky bottom-0 z-20 -mx-4 border-t border-[var(--border-subtle)] bg-[var(--bg-sticky)] px-4 py-3 backdrop-blur-md sm:static sm:mx-0 sm:border-t-0 sm:bg-transparent sm:px-0 sm:py-0 sm:pt-2 sm:backdrop-blur-none">
+        <button
+          type="submit"
+          disabled={isSubmitting || isResizing}
+          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[6px] bg-[var(--accent-primary)] px-5 py-2.5 text-sm font-semibold text-[var(--accent-primary-fg)] hover:bg-[var(--accent-primary-hover)] active:scale-[0.99] disabled:opacity-50"
+        >
+          {isSubmitting ? strings.readingLabelStatus : strings.readLabelButton}
+        </button>
+      </div>
     </form>
   );
 }

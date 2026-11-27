@@ -1,7 +1,7 @@
 /**
  * Language dropdown selector for LabelBol.
  * Use cases: Allows switching between English (default), Kannada (kn), and
- * Hindi (hi) from the header bar on any screen.
+ * Hindi (hi) from the top bar on any screen with a compact industrial select control.
  */
 
 import type { SupportedLanguage } from '../types.ts';
@@ -15,12 +15,12 @@ export interface LanguagePickerProps {
 
 const LANGUAGE_OPTIONS: ReadonlyArray<{ value: SupportedLanguage; label: string }> = [
   { value: 'en', label: 'English' },
-  { value: 'kn', label: 'ಕನ್ನಡ (Kannada)' },
-  { value: 'hi', label: 'हिन्दी (Hindi)' },
+  { value: 'kn', label: 'ಕನ್ನಡ' },
+  { value: 'hi', label: 'हिन्दी' },
 ];
 
 /**
- * Renders an accessible native dropdown box for selecting the app language.
+ * Renders an accessible, compact dropdown for selecting the interface language.
  */
 export function LanguagePicker({
   language,
@@ -29,7 +29,7 @@ export function LanguagePicker({
   onChange,
 }: LanguagePickerProps) {
   return (
-    <div className="shrink-0">
+    <div className="relative shrink-0">
       <label htmlFor="language-select" className="sr-only">
         {label}
       </label>
@@ -38,7 +38,7 @@ export function LanguagePicker({
         value={language}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value as SupportedLanguage)}
-        className="min-h-[44px] rounded-xl border border-[#D6D5CE] bg-white px-3 py-2 text-sm font-semibold text-[#141615] hover:bg-neutral-50 focus:border-[#1B5E3A] focus:outline-none disabled:opacity-60"
+        className="min-h-[44px] appearance-none rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] pl-3 pr-8 py-2 text-xs sm:text-sm font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-50"
       >
         {LANGUAGE_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>
@@ -46,6 +46,16 @@ export function LanguagePicker({
           </option>
         ))}
       </select>
+      <svg
+        className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-muted)]"
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.75"
+        aria-hidden="true"
+      >
+        <path d="M4 6l4 4 4-4" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
     </div>
   );
 }

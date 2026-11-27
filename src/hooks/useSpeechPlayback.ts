@@ -88,5 +88,18 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
     }
   }
 
-  return { isLoadingAudio, isPlayingAudio, audioError, handlePlayAudio };
+  /**
+   * Clears the inline audio playback error banner.
+   */
+  function dismissAudioError(): void {
+    setAudioError(null);
+  }
+
+  return {
+    isLoadingAudio,
+    isPlayingAudio,
+    audioError,
+    handlePlayAudio,
+    dismissAudioError,
+  };
 }

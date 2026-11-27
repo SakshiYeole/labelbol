@@ -186,12 +186,15 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 | `features/label-confirm/LabelConfirmCard.tsx` | Read-only confirmation |
 | `features/result/ResultView.tsx` | Result text, refusal or dose, audio button |
 | `features/result/MixingPlanSection.tsx` | One mixing plan card |
+| `components/StepIndicator.tsx` | 3-step horizontal progress indicator (`Crop & Plot`, `Photo`, `Result`) |
+| `components/PestCombobox.tsx` | Searchable, keyboard-accessible pest/disease dropdown |
+| `components/InlineAlert.tsx` | Compact neutral inline alert with Retry and Dismiss actions |
 | `components/LanguagePicker.tsx` | Header dropdown (English by default) |
 | `components/TestDataBanner.tsx` | Test data warning |
 | `lib/imageResize.ts` | Photo resize in the browser |
 | `lib/formatDose.ts` | Dose number formatting |
-| `i18n/uiStrings.ts` | Screen text in EN/KN/HI |
-| `styles/index.css` | Global CSS |
+| `i18n/uiStrings.ts` | Screen text and unit formatters in EN/KN/HI |
+| `styles/index.css` | Light/dark CSS variable tokens, Inter typography, tabular numerals |
 | `types.ts` | Types for API responses |
 
 Chemical names, pest names, formulation codes and the detailed refusal reason are shown in English in every language.

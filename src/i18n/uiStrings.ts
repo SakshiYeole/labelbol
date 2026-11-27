@@ -1,9 +1,9 @@
 /**
- * Kannada (kn) and Hindi (hi) UI copy dictionary for LabelBol.
+ * English (en), Kannada (kn), and Hindi (hi) UI copy dictionary and unit formatters for LabelBol.
  * NOTE: ALL KANNADA AND HINDI UI STRINGS NEED REVIEW BY A NATIVE SPEAKER.
- * Use cases: Provides localized labels for the single-column farmer flow while
- * keeping pesticide chemical names, percentage strengths, and formulation codes
- * in English exactly as printed on pesticide bottles.
+ * Use cases: Provides concise, plain-language localized labels for the mobile-first
+ * workflow while keeping pesticide chemical names, strength percentages, and
+ * formulation codes in English exactly as printed on pesticide bottles.
  */
 
 import type {
@@ -16,23 +16,36 @@ export interface LocalizedStrings {
   appSubtitle: string;
   languageSelectorLabel: string;
   switchLanguageLabel: string;
+  toggleDarkModeLabel: string;
+  toggleLightModeLabel: string;
+  stepCropPlotLabel: string;
+  stepPhotoLabel: string;
+  stepResultLabel: string;
   chooseLanguageTitle: string;
   chooseLanguageHint: string;
   dataNotReadyBanner: string;
+  retryLabel: string;
+  dismissLabel: string;
   step1Title: string;
   cropLabel: string;
   crops: Record<SupportedCrop, string>;
   pestLabel: string;
+  pestSearchPlaceholder: string;
+  pestNoMatches: string;
   pestOtherOption: string;
   plotAcresLabel: string;
+  acreSingular: string;
   acresUnit: string;
   tankLitresLabel: string;
   litresUnit: string;
   customOption: string;
   customPlaceholder: string;
   photoLabel: string;
+  photoHint: string;
   takePhotoButton: string;
+  chooseGalleryButton: string;
   changePhotoButton: string;
+  removePhotoButton: string;
   resizingPhotoStatus: string;
   readLabelButton: string;
   readingLabelStatus: string;
@@ -53,10 +66,13 @@ export interface LocalizedStrings {
   retakePhotoButton: string;
   backToInputsButton: string;
   approvedHeading: string;
+  approvedStatusBadge: string;
   refusedHeading: string;
+  refusedStatusBadge: string;
   askOfficerCallout: string;
   totalProductLabel: string;
   waitingPeriodLabel: string;
+  daySingular: string;
   daysUnit: string;
   granuleNoWaterNotice: string;
   higherWaterPlanHeading: string;
@@ -65,6 +81,7 @@ export interface LocalizedStrings {
   waterRateLabel: string;
   perHectareSuffix: string;
   totalWaterForPlotLabel: string;
+  fullTankSingular: string;
   fullTanksLabel: string;
   eachFullTankMixLabel: string;
   lastPartTankLabel: string;
@@ -82,155 +99,189 @@ export interface LocalizedStrings {
 export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
   en: {
     appSubtitle: 'Pesticide label check and dose calculator',
-    languageSelectorLabel: 'Select language',
+    languageSelectorLabel: 'Language',
     switchLanguageLabel: 'English',
-    chooseLanguageTitle: 'Select Language',
+    toggleDarkModeLabel: 'Switch to dark mode',
+    toggleLightModeLabel: 'Switch to light mode',
+    stepCropPlotLabel: 'Crop & Plot',
+    stepPhotoLabel: 'Photo',
+    stepResultLabel: 'Result',
+    chooseLanguageTitle: 'Language',
     chooseLanguageHint:
-      'Take a photo of the bottle label to check the approved dose from official records.',
+      'Photo the bottle label to check the approved dose from official records.',
     dataNotReadyBanner:
-      'Official CIB&RC approved data tables are not loaded yet. No dose can be given until official data is added.',
-    step1Title: '1. Crop, Plot & Bottle Photo',
-    cropLabel: 'Select crop',
+      'Official CIB&RC data tables are not loaded yet. No dose can be issued until verified data is present.',
+    retryLabel: 'Retry',
+    dismissLabel: 'Dismiss',
+    step1Title: 'Crop, plot & bottle photo',
+    cropLabel: 'Crop',
     crops: {
       rice: 'Rice',
       cotton: 'Cotton',
     },
-    pestLabel: 'Select pest / disease',
+    pestLabel: 'Pest or disease',
+    pestSearchPlaceholder: 'Search pest or disease...',
+    pestNoMatches: 'No matching pest found',
     pestOtherOption: 'Other / not sure',
-    plotAcresLabel: 'Plot size (acres)',
+    plotAcresLabel: 'Plot size',
+    acreSingular: 'acre',
     acresUnit: 'acres',
-    tankLitresLabel: 'Sprayer tank size (litres)',
+    tankLitresLabel: 'Sprayer tank',
     litresUnit: 'L',
     customOption: 'Custom',
-    customPlaceholder: 'Enter number',
-    photoLabel: 'Pesticide bottle label photo',
-    takePhotoButton: 'Take / choose label photo',
-    changePhotoButton: 'Take another photo',
+    customPlaceholder: '0.0',
+    photoLabel: 'Bottle label photo',
+    photoHint: 'Capture the printed active ingredients, % strength, and formulation code.',
+    takePhotoButton: 'Take photo',
+    chooseGalleryButton: 'Gallery',
+    changePhotoButton: 'Replace photo',
+    removePhotoButton: 'Remove',
     resizingPhotoStatus: 'Preparing photo...',
-    readLabelButton: 'Read & check label',
-    readingLabelStatus: 'Reading label, please wait...',
-    validationSelectCropPest: 'Please select a crop and pest.',
-    validationPlotAcres: 'Please enter a valid plot size in acres.',
-    validationTankLitres: 'Please enter a valid sprayer tank size in litres.',
-    validationPhotoRequired: 'Please take or choose a photo of the pesticide bottle label.',
-    step2Title: '2. Confirm Bottle Label',
+    readLabelButton: 'Continue',
+    readingLabelStatus: 'Reading label...',
+    validationSelectCropPest: 'Select a crop and pest.',
+    validationPlotAcres: 'Enter a valid plot size in acres.',
+    validationTankLitres: 'Enter a valid sprayer tank size in litres.',
+    validationPhotoRequired: 'Add a clear photo of the pesticide bottle label.',
+    step2Title: 'Confirm bottle label',
     step2Subtitle:
-      'Check that the printed chemical name and percentage below match the bottle. If anything is wrong, retake the photo.',
-    printedCompositionLabel: 'Printed Composition Text',
-    activeIngredientsLabel: 'Active Ingredients',
-    formulationCodeLabel: 'Formulation Code',
-    notDetectedValue: 'Not clearly detected',
-    notPesticideWarning: 'This photo does not appear to be a pesticide bottle label.',
+      'Verify that the printed active ingredient, percentage, and code match the bottle. Retake if anything differs.',
+    printedCompositionLabel: 'Printed composition',
+    activeIngredientsLabel: 'Active ingredients',
+    formulationCodeLabel: 'Formulation',
+    notDetectedValue: 'Not detected',
+    notPesticideWarning: 'This photo does not appear to be a pesticide label.',
     unreadableWarning:
-      'The label text is unclear. Please retake a sharper, closer photo.',
-    confirmLabelButton: 'Looks right — calculate dose',
-    calculatingDoseStatus: 'Checking safety and calculating...',
-    retakePhotoButton: 'Not right — retake photo',
-    backToInputsButton: 'Go back',
-    approvedHeading: 'Approved Dose & Mixing Plan',
-    refusedHeading: 'No Dose Can Be Given',
-    askOfficerCallout: 'Please ask your agriculture officer.',
-    totalProductLabel: 'Total product needed',
-    waitingPeriodLabel: 'Waiting period before harvest',
+      'Label text is unclear. Retake a sharper, closer photo before continuing.',
+    confirmLabelButton: 'Confirm & calculate dose',
+    calculatingDoseStatus: 'Calculating dose...',
+    retakePhotoButton: 'Retake photo',
+    backToInputsButton: 'Back',
+    approvedHeading: 'Approved dose & mixing plan',
+    approvedStatusBadge: 'Approved',
+    refusedHeading: 'No dose can be given',
+    refusedStatusBadge: 'Refused',
+    askOfficerCallout: 'Ask your agriculture officer.',
+    totalProductLabel: 'Total product',
+    waitingPeriodLabel: 'Pre-harvest wait',
+    daySingular: 'day',
     daysUnit: 'days',
-    granuleNoWaterNotice: 'This is a granule formulation — do not mix in water.',
-    higherWaterPlanHeading: 'Higher-water mixing plan',
-    lowerWaterPlanHeading: 'Lower-water mixing plan',
-    spokenPlanNote: 'Used in audio guidance',
+    granuleNoWaterNotice: 'Granule formulation — apply directly without mixing in water.',
+    higherWaterPlanHeading: 'Higher-water plan',
+    lowerWaterPlanHeading: 'Lower-water plan',
+    spokenPlanNote: 'Spoken in audio',
     waterRateLabel: 'Water rate',
     perHectareSuffix: 'L/ha',
-    totalWaterForPlotLabel: 'Total water for plot',
+    totalWaterForPlotLabel: 'Total water',
+    fullTankSingular: 'Full tank',
     fullTanksLabel: 'Full tanks',
-    eachFullTankMixLabel: 'Product per full tank',
-    lastPartTankLabel: 'Last tank (remaining water)',
-    spokenGuidanceLabel: 'Guidance (English)',
+    eachFullTankMixLabel: 'Per full tank',
+    lastPartTankLabel: 'Last partial tank',
+    spokenGuidanceLabel: 'Voice guidance',
     nativeReviewNote: '',
-    playAudioButton: 'Play Audio',
-    loadingAudioStatus: 'Preparing audio...',
-    stopAudioButton: 'Stop Audio',
-    audioErrorFallback: 'Audio playback is unavailable. Please read the guidance shown above.',
+    playAudioButton: 'Play audio',
+    loadingAudioStatus: 'Loading audio...',
+    stopAudioButton: 'Stop audio',
+    audioErrorFallback: 'Audio playback unavailable. Follow the written plan below.',
     startOverButton: 'Check another bottle',
     sourcePrefix: 'Source',
     refusalReasonTitles: {
-      data_unavailable: 'Official approved pesticide data tables are not available yet.',
-      banned_ingredient: 'This pesticide ingredient is on the banned or restricted list.',
+      data_unavailable: 'Official approved pesticide data is not loaded yet.',
+      banned_ingredient: 'This active ingredient is on the banned or restricted list.',
       not_pesticide_label: 'This photo does not show a pesticide bottle label.',
-      label_unreadable: 'The label could not be read clearly.',
-      composition_mismatch: 'The printed ingredient name and strength percentage could not be verified.',
-      pest_not_sure: 'The pest or disease is not certain.',
-      unapproved_use: 'This pesticide is not in the official approved list for the selected crop and pest.',
-      invalid_farm_input: 'The plot size or sprayer tank size is not valid.',
+      label_unreadable: 'The label text could not be read clearly.',
+      composition_mismatch: 'Printed ingredient name and percentage could not be verified.',
+      pest_not_sure: 'Pest or disease is not confirmed.',
+      unapproved_use: 'Not approved in official records for this crop and pest.',
+      invalid_farm_input: 'Plot size or sprayer tank size is invalid.',
     },
   },
   kn: {
     appSubtitle: 'ಕೀಟನಾಶಕ ಲೇಬಲ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ',
-    languageSelectorLabel: 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',
+    languageSelectorLabel: 'ಭಾಷೆ',
     switchLanguageLabel: 'हिन्दी',
-    chooseLanguageTitle: 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ / भाषा चुनें',
+    toggleDarkModeLabel: 'ಡಾರ್ಕ್ ಮೋಡ್',
+    toggleLightModeLabel: 'ಲೈಟ್ ಮೋಡ್',
+    stepCropPlotLabel: 'ಬೆಳೆ ಮತ್ತು ಜಮೀನು',
+    stepPhotoLabel: 'ಫೋಟೋ',
+    stepResultLabel: 'ಫಲಿತಾಂಶ',
+    chooseLanguageTitle: 'ಭಾಷೆ',
     chooseLanguageHint:
       'ಬಾಟಲಿ ಲೇಬಲ್ ಓದಿ ಅಧಿಕೃತ ಪಟ್ಟಿಯ ಪ್ರಕಾರ ಸರಿಯಾದ ಪ್ರಮಾಣ ತಿಳಿಯಿರಿ.',
     dataNotReadyBanner:
-      'ಅಧಿಕೃತ CIB&RC ಅನುಮೋದಿತ ಪಟ್ಟಿ ಇನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ. ಪರೀಕ್ಷೆಯ ಹೊರತು ಯಾವುದೇ ಪ್ರಮಾಣ ನೀಡಲಾಗುವುದಿಲ್ಲ.',
-    step1Title: '1. ಬೆಳೆ, ಜಮೀನು ಮತ್ತು ಬಾಟಲಿ ಫೋಟೋ',
-    cropLabel: 'ಬೆಳೆ ಆಯ್ಕೆಮಾಡಿ',
+      'ಅಧಿಕೃತ CIB&RC ಅನುಮೋದಿತ ಪಟ್ಟಿ ಇನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ. ಪರಿಶೀಲಿತ ಮಾಹಿತಿ ಇಲ್ಲದೆ ಯಾವುದೇ ಪ್ರಮಾಣ ನೀಡಲಾಗುವುದಿಲ್ಲ.',
+    retryLabel: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
+    dismissLabel: 'ಮುಚ್ಚಿ',
+    step1Title: 'ಬೆಳೆ, ಜಮೀನು ಮತ್ತು ಬಾಟಲಿ ಫೋಟೋ',
+    cropLabel: 'ಬೆಳೆ',
     crops: {
       rice: 'ಭತ್ತ (Rice)',
       cotton: 'ಹತ್ತಿ (Cotton)',
     },
-    pestLabel: 'ಕೀಟ / ರೋಗ ಆಯ್ಕೆಮಾಡಿ',
-    pestOtherOption: 'ಇತರೆ / ಖಚಿತವಿಲ್ಲ (other / not sure)',
-    plotAcresLabel: 'ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ (ಎಕರೆ)',
+    pestLabel: 'ಕೀಟ ಅಥವಾ ರೋಗ',
+    pestSearchPlaceholder: 'ಕೀಟ ಅಥವಾ ರೋಗ ಹುಡುಕಿ...',
+    pestNoMatches: 'ಯಾವುದೇ ಕೀಟ ಕಂಡುಬಂದಿಲ್ಲ',
+    pestOtherOption: 'ಇತರೆ / ಖಚಿತವಿಲ್ಲ (Other / not sure)',
+    plotAcresLabel: 'ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ',
+    acreSingular: 'ಎಕರೆ',
     acresUnit: 'ಎಕರೆ',
-    tankLitresLabel: 'ಸ್ಪ್ರೇಯರ್ ಟ್ಯಾಂಕ್ ಅಳತೆ (ಲೀಟರ್)',
+    tankLitresLabel: 'ಸ್ಪ್ರೇಯರ್ ಟ್ಯಾಂಕ್',
     litresUnit: 'ಲೀ',
-    customOption: 'ಇತರೆ ಸಂಖ್ಯೆ',
-    customPlaceholder: 'ಸಂಖ್ಯೆ ನಮೂದಿಸಿ',
-    photoLabel: 'ಕೀಟನಾಶಕ ಬಾಟಲಿ ಲೇಬಲ್ ಫೋಟೋ',
-    takePhotoButton: 'ಲೇಬಲ್ ಫೋಟೋ ತೆಗೆಯಿರಿ / ಆಯ್ಕೆಮಾಡಿ',
-    changePhotoButton: 'ಬೇರೆ ಫೋಟೋ ತೆಗೆಯಿರಿ',
-    resizingPhotoStatus: 'ಫೋಟೋ ಸಿದ್ಧಪಡಿಸಲಾಗುತ್ತಿದೆ...',
-    readLabelButton: 'ಲೇಬಲ್ ಓದಿ ಪರಿಶೀಲಿಸಿ',
-    readingLabelStatus: 'ಲೇಬಲ್ ಓದಲಾಗುತ್ತಿದೆ, ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ...',
+    customOption: 'ಇತರೆ',
+    customPlaceholder: 'ಸಂಖ್ಯೆ',
+    photoLabel: 'ಬಾಟಲಿ ಲೇಬಲ್ ಫೋಟೋ',
+    photoHint: 'ಮುದ್ರಿತ ಘಟಕಾಂಶ, ಶೇಕಡಾವಾರು ಪ್ರಮಾಣ ಮತ್ತು ಕೋಡ್ ಸ್ಪಷ್ಟವಾಗಿ ಕಾಣುವಂತೆ ಫೋಟೋ ತೆಗೆಯಿರಿ.',
+    takePhotoButton: 'ಫೋಟೋ ತೆಗೆಯಿರಿ',
+    chooseGalleryButton: 'ಗ್ಯಾಲರಿ',
+    changePhotoButton: 'ಬೇರೆ ಫೋಟೋ',
+    removePhotoButton: 'ತೆಗೆದುಹಾಕಿ',
+    resizingPhotoStatus: 'ಫೋಟೋ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...',
+    readLabelButton: 'ಮುಂದುವರಿಸಿ',
+    readingLabelStatus: 'ಲೇಬಲ್ ಓದಲಾಗುತ್ತಿದೆ...',
     validationSelectCropPest: 'ದಯವಿಟ್ಟು ಬೆಳೆ ಮತ್ತು ಕೀಟವನ್ನು ಆಯ್ಕೆಮಾಡಿ.',
     validationPlotAcres: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ ಎಕರೆ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
     validationTankLitres: 'ದಯವಿಟ್ಟು ಸರಿಯಾದ ಟ್ಯಾಂಕ್ ಲೀಟರ್ ಸಂಖ್ಯೆಯನ್ನು ನಮೂದಿಸಿ.',
     validationPhotoRequired: 'ದಯವಿಟ್ಟು ಕೀಟನಾಶಕ ಬಾಟಲಿ ಲೇಬಲ್ ಫೋಟೋ ತೆಗೆಯಿರಿ.',
-    step2Title: '2. ಬಾಟಲಿ ಲೇಬಲ್ ದೃಢೀಕರಿಸಿ',
+    step2Title: 'ಬಾಟಲಿ ಲೇಬಲ್ ದೃಢೀಕರಿಸಿ',
     step2Subtitle:
       'ಬಾಟಲಿಯ ಮೇಲೆ ಮುದ್ರಿತ ಹೆಸರು ಮತ್ತು ಶೇಕಡಾವಾರು ಪ್ರಮಾಣ ಕೆಳಗಿನಂತೆ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ. ತಪ್ಪಾಗಿದ್ದರೆ ಹೊಸ ಫೋಟೋ ತೆಗೆಯಿರಿ.',
-    printedCompositionLabel: 'ಮುದ್ರಿತ ಸಂಯೋಜನೆ (Composition Text)',
-    activeIngredientsLabel: 'ಸಕ್ರಿಯ ಘಟಕಾಂಶಗಳು (Active Ingredients)',
-    formulationCodeLabel: 'ವಿಧಾನ ಕೋಡ್ (Formulation)',
-    notDetectedValue: 'ಸ್ಪಷ್ಟವಾಗಿ ಕಂಡುಬಂದಿಲ್ಲ',
+    printedCompositionLabel: 'ಮುದ್ರಿತ ಸಂಯೋಜನೆ',
+    activeIngredientsLabel: 'ಸಕ್ರಿಯ ಘಟಕಾಂಶಗಳು',
+    formulationCodeLabel: 'ವಿಧಾನ ಕೋಡ್',
+    notDetectedValue: 'ಕಂಡುಬಂದಿಲ್ಲ',
     notPesticideWarning: 'ಇದು ಕೀಟನಾಶಕ ಬಾಟಲಿ ಲೇಬಲ್ ಫೋಟೋ ಅಲ್ಲ ಎಂದು ಕಂಡುಬಂದಿದೆ.',
     unreadableWarning:
-      'ಲೇಬಲ್ ಮೇಲಿನ ಅಕ್ಷರಗಳು ಅಸ್ಪಷ್ಟವಾಗಿವೆ. ಹೊಸ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯುವುದು ಉತ್ತಮ.',
+      'ಲೇಬಲ್ ಅಕ್ಷರಗಳು ಅಸ್ಪಷ್ಟವಾಗಿವೆ. ಹೊಸ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ.',
     confirmLabelButton: 'ಸರಿಯಾಗಿದೆ — ಪ್ರಮಾಣ ಲೆಕ್ಕ ಹಾಕಿ',
-    calculatingDoseStatus: 'ಪರಿಶೀಲಿಸಿ ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ...',
-    retakePhotoButton: 'ತಪ್ಪಾಗಿದೆ — ಹೊಸ ಫೋಟೋ ತೆಗೆಯಿರಿ',
-    backToInputsButton: 'ಹಿಂದಕ್ಕೆ ಹೋಗಿ',
+    calculatingDoseStatus: 'ಲೆಕ್ಕ ಹಾಕಲಾಗುತ್ತಿದೆ...',
+    retakePhotoButton: 'ಹೊಸ ಫೋಟೋ ತೆಗೆಯಿರಿ',
+    backToInputsButton: 'ಹಿಂದಕ್ಕೆ',
     approvedHeading: 'ಅನುಮೋದಿತ ಪ್ರಮಾಣ ಮತ್ತು ಬೆರೆಸುವ ವಿಧಾನ',
+    approvedStatusBadge: 'ಅನುಮೋದಿತ',
     refusedHeading: 'ಯಾವುದೇ ಪ್ರಮಾಣ ನೀಡಲಾಗುವುದಿಲ್ಲ',
-    askOfficerCallout: 'ದಯವಿಟ್ಟು ನಿಮ್ಮ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ (Ask your agriculture officer).',
-    totalProductLabel: 'ಒಟ್ಟು ಬೇಕಾಗುವ ಔಷಧ',
-    waitingPeriodLabel: 'ಕಟಾವಿಗೆ ಮುನ್ನ ಕಾಯಬೇಕಾದ ಅವಧಿ',
+    refusedStatusBadge: 'ನಿರಾಕರಿಸಲಾಗಿದೆ',
+    askOfficerCallout: 'ನಿಮ್ಮ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಕೇಳಿ.',
+    totalProductLabel: 'ಒಟ್ಟು ಔಷಧ',
+    waitingPeriodLabel: 'ಕಟಾವಿಗೆ ಮುನ್ನ ಕಾಯುವಿಕೆ',
+    daySingular: 'ದಿನ',
     daysUnit: 'ದಿನಗಳು',
-    granuleNoWaterNotice: 'ಇದು ಹರಳು (Granule) ಕೀಟನಾಶಕ — ನೀರಿನಲ್ಲಿ ಬೆರೆಸುವಂತಿಲ್ಲ.',
-    higherWaterPlanHeading: 'ಹೆಚ್ಚು ನೀರಿನ ಬೆರೆಸುವ ವಿಧಾನ',
-    lowerWaterPlanHeading: 'ಕಡಿಮೆ ನೀರಿನ ಬೆರೆಸುವ ವಿಧಾನ',
-    spokenPlanNote: 'ಧ್ವನಿ ಸಂದೇಶದಲ್ಲಿ ಬಳಸಿದ ವಿಧಾನ',
-    waterRateLabel: 'ನೀರಿನ ಪ್ರಮಾಣ',
+    granuleNoWaterNotice: 'ಹರಳು (Granule) ಕೀಟನಾಶಕ — ನೀರಿನಲ್ಲಿ ಬೆರೆಸುವಂತಿಲ್ಲ.',
+    higherWaterPlanHeading: 'ಹೆಚ್ಚು ನೀರಿನ ವಿಧಾನ',
+    lowerWaterPlanHeading: 'ಕಡಿಮೆ ನೀರಿನ ವಿಧಾನ',
+    spokenPlanNote: 'ಧ್ವನಿ ಸಂದೇಶದಲ್ಲಿ ಬಳಸಲಾಗಿದೆ',
+    waterRateLabel: 'ನೀರಿನ ದರ',
     perHectareSuffix: 'ಲೀ/ಹೆಕ್ಟೇರ್',
-    totalWaterForPlotLabel: 'ಜಮೀನಿಗೆ ಒಟ್ಟು ನೀರು',
+    totalWaterForPlotLabel: 'ಒಟ್ಟು ನೀರು',
+    fullTankSingular: 'ತುಂಬಿದ ಟ್ಯಾಂಕ್',
     fullTanksLabel: 'ತುಂಬಿದ ಟ್ಯಾಂಕ್‌ಗಳು',
-    eachFullTankMixLabel: 'ಪ್ರತಿ ತುಂಬಿದ ಟ್ಯಾಂಕ್‌ಗೆ ಔಷಧ',
-    lastPartTankLabel: 'ಕೊನೆಯ ಟ್ಯಾಂಕ್ (ಉಳಿದ ನೀರು)',
+    eachFullTankMixLabel: 'ಪ್ರತಿ ತುಂಬಿದ ಟ್ಯಾಂಕ್‌ಗೆ',
+    lastPartTankLabel: 'ಕೊನೆಯ ಟ್ಯಾಂಕ್',
     spokenGuidanceLabel: 'ಸೂಚನೆ (ಕನ್ನಡ)',
-    nativeReviewNote: 'ಸ್ಥಳೀಯ ಭಾಷಾ ತಜ್ಞರ ಪರಿಶೀಲನೆ ಅಗತ್ಯವಿದೆ (Needs native-speaker review)',
-    playAudioButton: 'ಧ್ವನಿ ಕೇಳಿ (Play)',
+    nativeReviewNote: 'ಸ್ಥಳೀಯ ಭಾಷಾ ಪರಿಶೀಲನೆ ಅಗತ್ಯವಿದೆ',
+    playAudioButton: 'ಧ್ವನಿ ಕೇಳಿ',
     loadingAudioStatus: 'ಧ್ವನಿ ಸಿದ್ಧವಾಗುತ್ತಿದೆ...',
-    stopAudioButton: 'ನಿಲ್ಲಿಸಿ (Stop)',
-    audioErrorFallback: 'ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮೇಲಿನ ಪಠ್ಯವನ್ನು ಓದಿ.',
+    stopAudioButton: 'ನಿಲ್ಲಿಸಿ',
+    audioErrorFallback: 'ಧ್ವನಿ ಪ್ಲೇ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮೇಲಿನ ಪಠ್ಯವನ್ನು ಓದಿ.',
     startOverButton: 'ಮತ್ತೊಂದು ಬಾಟಲಿ ಪರಿಶೀಲಿಸಿ',
     sourcePrefix: 'ಮೂಲ',
     refusalReasonTitles: {
@@ -238,79 +289,96 @@ export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
       banned_ingredient: 'ಈ ಕೀಟನಾಶಕದ ಘಟಕಾಂಶವು ನಿಷೇಧಿತ ಅಥವಾ ನಿರ್ಬಂಧಿತ ಪಟ್ಟಿಯಲ್ಲಿದೆ.',
       not_pesticide_label: 'ಈ ಫೋಟೋ ಕೀಟನಾಶಕ ಬಾಟಲಿ ಲೇಬಲ್ ಆಗಿಲ್ಲ.',
       label_unreadable: 'ಲೇಬಲ್ ಸ್ಪಷ್ಟವಾಗಿ ಓದಲಾಗುತ್ತಿಲ್ಲ.',
-      composition_mismatch: 'ಮುದ್ರಿತ ಘಟಕಾಂಶ ಮತ್ತು ಶೇಕಡಾವಾರು ಪ್ರಮಾಣ ಸ್ಪಷ್ಟವಾಗಿ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
+      composition_mismatch: 'ಮುದ್ರಿತ ಘಟಕಾಂಶ ಮತ್ತು ಶೇಕಡಾವಾರು ಪ್ರಮಾಣ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ.',
       pest_not_sure: 'ಕೀಟ ಅಥವಾ ರೋಗದ ಹೆಸರು ಖಚಿತವಾಗಿಲ್ಲ.',
-      unapproved_use: 'ಆಯ್ಕೆಮಾಡಿದ ಬೆಳೆ ಮತ್ತು ಕೀಟಕ್ಕೆ ಈ ಕೀಟನಾಶಕ ಅನುಮೋದಿತ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ.',
+      unapproved_use: 'ಈ ಬೆಳೆ ಮತ್ತು ಕೀಟಕ್ಕೆ ಈ ಕೀಟನಾಶಕ ಅನುಮೋದಿತ ಪಟ್ಟಿಯಲ್ಲಿಲ್ಲ.',
       invalid_farm_input: 'ಜಮೀನಿನ ವಿಸ್ತೀರ್ಣ ಅಥವಾ ಟ್ಯಾಂಕ್ ಅಳತೆ ಸರಿಯಾಗಿಲ್ಲ.',
     },
   },
   hi: {
     appSubtitle: 'कीटनाशक लेबल जाँच और मात्रा गणना',
-    languageSelectorLabel: 'भाषा चुनें',
+    languageSelectorLabel: 'भाषा',
     switchLanguageLabel: 'ಕನ್ನಡ',
-    chooseLanguageTitle: 'भाषा चुनें / ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
+    toggleDarkModeLabel: 'डार्क मोड',
+    toggleLightModeLabel: 'लाइट मोड',
+    stepCropPlotLabel: 'फसल और खेत',
+    stepPhotoLabel: 'फोटो',
+    stepResultLabel: 'परिणाम',
+    chooseLanguageTitle: 'भाषा',
     chooseLanguageHint:
       'बोतल के लेबल की फोटो लें और आधिकारिक सूची के अनुसार सही मात्रा जानें।',
     dataNotReadyBanner:
-      'आधिकारिक CIB&RC स्वीकृत सूची अभी जोड़ी नहीं गई है। परीक्षण डेटा के बिना कोई मात्रा नहीं दी जाएगी।',
-    step1Title: '1. फसल, खेत और बोतल की फोटो',
-    cropLabel: 'फसल चुनें',
+      'आधिकारिक CIB&RC स्वीकृत सूची अभी उपलब्ध नहीं है। सत्यापित डेटा के बिना कोई मात्रा नहीं दी जाएगी।',
+    retryLabel: 'पुनः प्रयास',
+    dismissLabel: 'बंद करें',
+    step1Title: 'फसल, खेत और बोतल की फोटो',
+    cropLabel: 'फसल',
     crops: {
       rice: 'धान (Rice)',
       cotton: 'कपास (Cotton)',
     },
-    pestLabel: 'कीट / रोग चुनें',
-    pestOtherOption: 'अन्य / पक्का नहीं (other / not sure)',
-    plotAcresLabel: 'खेत का आकार (एकड़)',
+    pestLabel: 'कीट या रोग',
+    pestSearchPlaceholder: 'कीट या रोग खोजें...',
+    pestNoMatches: 'कोई कीट नहीं मिला',
+    pestOtherOption: 'अन्य / पक्का नहीं (Other / not sure)',
+    plotAcresLabel: 'खेत का आकार',
+    acreSingular: 'एकड़',
     acresUnit: 'एकड़',
-    tankLitresLabel: 'स्प्रेयर टैंक का आकार (लीटर)',
+    tankLitresLabel: 'स्प्रेयर टैंक',
     litresUnit: 'लीटर',
-    customOption: 'अन्य संख्या',
-    customPlaceholder: 'संख्या लिखें',
-    photoLabel: 'कीटनाशक बोतल के लेबल की फोटो',
-    takePhotoButton: 'लेबल की फोटो लें / चुनें',
-    changePhotoButton: 'दूसरी फोटो लें',
-    resizingPhotoStatus: 'फोटो तैयार की जा रही है...',
-    readLabelButton: 'लेबल पढ़ें और जाँचें',
-    readingLabelStatus: 'लेबल पढ़ा जा रहा है, कृपया प्रतीक्षा करें...',
+    customOption: 'अन्य',
+    customPlaceholder: 'संख्या',
+    photoLabel: 'बोतल के लेबल की फोटो',
+    photoHint: 'छपे हुए घटक, प्रतिशत मात्रा और फॉर्मूलेशन कोड साफ दिखाई दें।',
+    takePhotoButton: 'फोटो लें',
+    chooseGalleryButton: 'गैलरी',
+    changePhotoButton: 'फोटो बदलें',
+    removePhotoButton: 'हटाएँ',
+    resizingPhotoStatus: 'फोटो तैयार हो रही है...',
+    readLabelButton: 'आगे बढ़ें',
+    readingLabelStatus: 'लेबल पढ़ा जा रहा है...',
     validationSelectCropPest: 'कृपया फसल और कीट चुनें।',
     validationPlotAcres: 'कृपया सही एकड़ संख्या दर्ज करें।',
     validationTankLitres: 'कृपया सही टैंक लीटर संख्या दर्ज करें।',
     validationPhotoRequired: 'कृपया कीटनाशक बोतल के लेबल की फोटो लें।',
-    step2Title: '2. बोतल के लेबल की पुष्टि करें',
+    step2Title: 'बोतल के लेबल की पुष्टि करें',
     step2Subtitle:
-      'जाँचें कि बोतल पर छपा रासायनिक नाम और प्रतिशत नीचे दिए अनुसार सही है। यदि गलत है, तो नई फोटो लें।',
-    printedCompositionLabel: 'छपी हुई संरचना (Composition Text)',
-    activeIngredientsLabel: 'सक्रिय घटक (Active Ingredients)',
-    formulationCodeLabel: 'फॉर्मूलेशन कोड (Formulation)',
-    notDetectedValue: 'स्पष्ट रूप से नहीं मिला',
+      'जाँचें कि छपा रासायनिक नाम और प्रतिशत बोतल से मेल खाता है। गलत होने पर नई फोटो लें।',
+    printedCompositionLabel: 'छपी हुई संरचना',
+    activeIngredientsLabel: 'सक्रिय घटक',
+    formulationCodeLabel: 'फॉर्मूलेशन कोड',
+    notDetectedValue: 'नहीं मिला',
     notPesticideWarning: 'यह फोटो कीटनाशक बोतल के लेबल की नहीं लगती।',
     unreadableWarning: 'लेबल साफ नहीं पढ़ा जा सका। कृपया नई और साफ फोटो लें।',
-    confirmLabelButton: 'सही है — मात्रा की गणना करें',
-    calculatingDoseStatus: 'जाँच और गणना की जा रही है...',
-    retakePhotoButton: 'गलत है — नई फोटो लें',
-    backToInputsButton: 'वापस जाएँ',
-    approvedHeading: 'स्वीकृत मात्रा और घोल बनाने की विधि',
+    confirmLabelButton: 'पुष्टि करें और मात्रा जानें',
+    calculatingDoseStatus: 'गणना हो रही है...',
+    retakePhotoButton: 'नई फोटो लें',
+    backToInputsButton: 'वापस',
+    approvedHeading: 'स्वीकृत मात्रा और घोल विधि',
+    approvedStatusBadge: 'स्वीकृत',
     refusedHeading: 'कोई मात्रा नहीं दी जा सकती',
-    askOfficerCallout: 'कृपया अपने कृषि अधिकारी से पूछें (Ask your agriculture officer).',
-    totalProductLabel: 'कुल आवश्यक दवा',
-    waitingPeriodLabel: 'कटाई से पहले प्रतीक्षा अवधि',
+    refusedStatusBadge: 'अस्वीकृत',
+    askOfficerCallout: 'अपने कृषि अधिकारी से पूछें।',
+    totalProductLabel: 'कुल दवा',
+    waitingPeriodLabel: 'कटाई पूर्व प्रतीक्षा',
+    daySingular: 'दिन',
     daysUnit: 'दिन',
-    granuleNoWaterNotice: 'यह दानेदार (Granule) दवा है — इसे पानी में न मिलाएं।',
-    higherWaterPlanHeading: 'अधिक पानी वाली घोल विधि',
-    lowerWaterPlanHeading: 'कम पानी वाली घोल विधि',
-    spokenPlanNote: 'आवाज़ संदेश में बताई गई विधि',
+    granuleNoWaterNotice: 'दानेदार (Granule) दवा — इसे पानी में न मिलाएं।',
+    higherWaterPlanHeading: 'अधिक पानी वाली विधि',
+    lowerWaterPlanHeading: 'कम पानी वाली विधि',
+    spokenPlanNote: 'ऑडियो संदेश में शामिल',
     waterRateLabel: 'पानी की दर',
     perHectareSuffix: 'लीटर/हेक्टेयर',
-    totalWaterForPlotLabel: 'खेत के लिए कुल पानी',
-    fullTanksLabel: 'पूरे भरे टैंक',
-    eachFullTankMixLabel: 'प्रति पूरे टैंक में दवा',
-    lastPartTankLabel: 'आखिरी टैंक (बचा हुआ पानी)',
+    totalWaterForPlotLabel: 'कुल पानी',
+    fullTankSingular: 'पूरा टैंक',
+    fullTanksLabel: 'पूरे टैंक',
+    eachFullTankMixLabel: 'प्रति पूरे टैंक में',
+    lastPartTankLabel: 'आखिरी टैंक',
     spokenGuidanceLabel: 'संदेश (हिन्दी)',
-    nativeReviewNote: 'मूल भाषी विशेषज्ञ द्वारा समीक्षा आवश्यक (Needs native-speaker review)',
-    playAudioButton: 'आवाज़ सुनें (Play)',
-    loadingAudioStatus: 'आवाज़ तैयार हो रही है...',
-    stopAudioButton: 'रोकें (Stop)',
+    nativeReviewNote: 'मूल भाषी समीक्षा आवश्यक',
+    playAudioButton: 'आवाज़ सुनें',
+    loadingAudioStatus: 'ऑडियो तैयार हो रहा है...',
+    stopAudioButton: 'रोकें',
     audioErrorFallback: 'ऑडियो नहीं चल सका। कृपया ऊपर लिखा संदेश पढ़ें।',
     startOverButton: 'दूसरी बोतल जाँचें',
     sourcePrefix: 'स्रोत',
@@ -319,13 +387,38 @@ export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
       banned_ingredient: 'इस कीटनाशक का घटक प्रतिबंधित या नियंत्रित सूची में है।',
       not_pesticide_label: 'यह फोटो कीटनाशक के लेबल की नहीं है।',
       label_unreadable: 'लेबल साफ तौर पर पढ़ा नहीं जा सका।',
-      composition_mismatch: 'लेबल पर छपी संरचना और प्रतिशत मात्रा मेल नहीं खा रही है।',
+      composition_mismatch: 'छपी संरचना और प्रतिशत मात्रा मेल नहीं खा रही है।',
       pest_not_sure: 'कीट या रोग की पहचान निश्चित नहीं है।',
-      unapproved_use: 'चुनी गई फसल और कीट के लिए यह कीटनाशक आधिकारिक स्वीकृत सूची में नहीं है।',
+      unapproved_use: 'इस फसल और कीट के लिए यह कीटनाशक स्वीकृत सूची में नहीं है।',
       invalid_farm_input: 'खेत का आकार या टैंक का माप सही नहीं है।',
     },
   },
 };
+
+/**
+ * Formats an acre quantity with grammatically correct singular/plural unit text
+ * (e.g. "1 acre" vs "0.5 acres", "2 acres" in English).
+ */
+export function formatAcresLabel(value: number, strings: LocalizedStrings): string {
+  const unit = Math.abs(value - 1) < 1e-6 ? strings.acreSingular : strings.acresUnit;
+  return `${value} ${unit}`;
+}
+
+/**
+ * Formats a waiting period in days with grammatically correct singular/plural unit text.
+ */
+export function formatDaysLabel(days: number, strings: LocalizedStrings): string {
+  const rounded = Math.round(days);
+  const unit = rounded === 1 ? strings.daySingular : strings.daysUnit;
+  return `${rounded} ${unit}`;
+}
+
+/**
+ * Returns the localized label for 1 full tank vs multiple full tanks.
+ */
+export function getFullTanksHeading(count: number, strings: LocalizedStrings): string {
+  return count === 1 ? strings.fullTankSingular : strings.fullTanksLabel;
+}
 
 /**
  * Returns localized UI strings for the selected language.

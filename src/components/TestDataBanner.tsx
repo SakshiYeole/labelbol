@@ -9,7 +9,7 @@ export interface TestDataBannerProps {
 }
 
 /**
- * Renders a prominent sticky warning bar at the top of the viewport if test data is active.
+ * Renders a compact, unmistakable sticky warning bar when non-production test data is active.
  */
 export function TestDataBanner({ visible }: TestDataBannerProps) {
   if (!visible) {
@@ -19,7 +19,7 @@ export function TestDataBanner({ visible }: TestDataBannerProps) {
   return (
     <div
       role="alert"
-      className="sticky top-0 z-50 w-full bg-amber-400 text-neutral-950 border-b-2 border-neutral-950 px-4 py-3 text-center font-bold text-base sm:text-lg tracking-wide"
+      className="sticky top-0 z-50 w-full border-b border-[var(--status-warning-border)] bg-amber-400 px-4 py-2 text-center text-xs sm:text-sm font-bold tracking-wide text-slate-950"
     >
       TEST DATA - do not use
     </div>

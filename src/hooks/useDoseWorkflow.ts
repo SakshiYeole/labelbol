@@ -4,7 +4,7 @@
  * language changes.
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { FarmInputValues } from '../features/farm-input/FarmInputForm.tsx';
 import type { ResizedPhoto } from '../lib/imageResize.ts';
 import { getMetadata, postCalculateDose, postReadLabel } from '../services/api.ts';
@@ -18,18 +18,22 @@ import type {
   SupportedLanguage,
 } from '../types.ts';
 
-type FlowStep = 'inputs' | 'confirm' | 'result';
+export type FlowStep = 'inputs' | 'confirm' | 'result';
 
 export const DEFAULT_PESTS: Record<SupportedCrop, string[]> = {
   rice: ['other / not sure'],
   cotton: ['other / not sure'],
 };
 
+/**
+ * Manages the 3-step farmer workflow state and backend API requests.
+ */
 export function useDoseWorkflow() {
   const [language, setLanguage] = useState<SupportedLanguage>('en');
   const [step, setStep] = useState<FlowStep>('inputs');
 
   const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
+  const [metadataFailed, setMetadataFailed] = useState<boolean>(false);
   const [serverError, setServerError] = useState<string | null>(null);
 
   const [crop, setCrop] = useState<SupportedCrop>('rice');
@@ -43,38 +47,33 @@ export function useDoseWorkflow() {
   const [doseResult, setDoseResult] = useState<CalculateDoseResponse | null>(null);
   const [isBusy, setIsBusy] = useState<boolean>(false);
 
-  useEffect(() => {
-    let cancelled = false;
-
-    async function fetchMetadata(): Promise<void> {
-      try {
-        const res = await getMetadata();
-        const body = await res.json();
-        if (!res.ok) {
-          if (!cancelled) {
-            setServerError(body?.error ?? `Server returned ${res.status}`);
-          }
-          return;
-        }
-        if (!cancelled) {
-          const typed = body as MetadataResponse;
-          setMetadata(typed);
-          const initialRiceList = typed.pestsByCrop?.rice ?? DEFAULT_PESTS.rice;
-          setPest(initialRiceList[0] ?? 'other / not sure');
-          setServerError(null);
-        }
-      } catch {
-        if (!cancelled) {
-          setServerError('Unable to reach LabelBol server.');
-        }
+  /**
+   * Loads available crops, pests, and data-readiness flags from GET /api/metadata.
+   */
+  const fetchMetadata = useCallback(async (): Promise<void> => {
+    try {
+      const res = await getMetadata();
+      const body = await res.json();
+      if (!res.ok) {
+        setMetadataFailed(true);
+        setServerError(body?.error ?? `Server returned ${res.status}`);
+        return;
       }
+      const typed = body as MetadataResponse;
+      setMetadata(typed);
+      setMetadataFailed(false);
+      const initialRiceList = typed.pestsByCrop?.rice ?? DEFAULT_PESTS.rice;
+      setPest(initialRiceList[0] ?? 'other / not sure');
+      setServerError(null);
+    } catch {
+      setMetadataFailed(true);
+      setServerError('Unable to reach LabelBol server.');
     }
-
-    void fetchMetadata();
-    return () => {
-      cancelled = true;
-    };
   }, []);
+
+  useEffect(() => {
+    void fetchMetadata();
+  }, [fetchMetadata]);
 
   /**
    * Switches UI language (English, Kannada, or Hindi). If currently viewing a result,
@@ -115,6 +114,7 @@ export function useDoseWorkflow() {
    */
   async function handleReadLabelSubmit(values: FarmInputValues): Promise<void> {
     setServerError(null);
+    setMetadataFailed(false);
     setCrop(values.crop);
     setPest(values.pest);
     setPlotAcres(values.plotAcres);
@@ -151,6 +151,7 @@ export function useDoseWorkflow() {
       return;
     }
     setServerError(null);
+    setMetadataFailed(false);
     setIsBusy(true);
 
     try {
@@ -199,10 +200,18 @@ export function useDoseWorkflow() {
     setStep('inputs');
   }
 
+  /**
+   * Dismisses the current server error alert banner.
+   */
+  function dismissServerError(): void {
+    setServerError(null);
+  }
+
   return {
     language,
     step,
     metadata,
+    metadataFailed,
     serverError,
     crop,
     pest,
@@ -212,6 +221,8 @@ export function useDoseWorkflow() {
     signedReading,
     doseResult,
     isBusy,
+    retryMetadata: fetchMetadata,
+    dismissServerError,
     handleLanguageChange,
     handleReadLabelSubmit,
     handleConfirmReading,
