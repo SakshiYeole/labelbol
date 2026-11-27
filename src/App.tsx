@@ -27,7 +27,7 @@ import type {
 } from './shared/types.ts';
 import type { ResizedPhoto } from './utils/imageResize.ts';
 
-type FlowStep = 'language' | 'inputs' | 'confirm' | 'result';
+type FlowStep = 'inputs' | 'confirm' | 'result';
 
 const DEFAULT_PESTS: Record<SupportedCrop, string[]> = {
   rice: ['other / not sure'],
@@ -38,8 +38,8 @@ const DEFAULT_PESTS: Record<SupportedCrop, string[]> = {
  * Renders the single-column LabelBol web application.
  */
 export default function App() {
-  const [language, setLanguage] = useState<SupportedLanguage>('kn');
-  const [step, setStep] = useState<FlowStep>('language');
+  const [language, setLanguage] = useState<SupportedLanguage>('en');
+  const [step, setStep] = useState<FlowStep>('inputs');
 
   const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -91,20 +91,14 @@ export default function App() {
   const strings = getStrings(language);
 
   /**
-   * Selects initial language and advances to the farm input screen.
-   */
-  function handlePickLanguage(picked: SupportedLanguage): void {
-    setLanguage(picked);
-    setStep('inputs');
-  }
-
-  /**
-   * Switches UI language between Kannada and Hindi. If currently viewing a result,
+   * Switches UI language (English, Kannada, or Hindi). If currently viewing a result,
    * re-calculates the signed spoken text in the newly chosen language if the signed
    * label reading is still valid.
    */
-  async function handleToggleLanguage(): Promise<void> {
-    const nextLang: SupportedLanguage = language === 'kn' ? 'hi' : 'kn';
+  async function handleLanguageChange(nextLang: SupportedLanguage): Promise<void> {
+    if (nextLang === language) {
+      return;
+    }
     setLanguage(nextLang);
 
     if (step === 'result' && signedReading) {
@@ -229,29 +223,25 @@ export default function App() {
       <TestDataBanner visible={Boolean(metadata?.isTestData)} />
 
       <main className="max-w-lg mx-auto px-4 py-6 space-y-5">
-        {/* Clean 2-element single-row top bar: Wordmark + Language toggle */}
+        {/* Clean 2-element single-row top bar: Wordmark + Language dropdown */}
         <header className="flex items-center justify-between gap-4 border-b border-[#D6D5CE] pb-4">
           <button
             type="button"
-            onClick={() => setStep('language')}
+            onClick={() => setStep('inputs')}
             className="text-2xl font-bold tracking-tight text-[#141615] whitespace-nowrap shrink-0 text-left"
           >
             LabelBol
           </button>
 
-          {step !== 'language' && (
-            <button
-              type="button"
-              disabled={isBusy}
-              onClick={() => void handleToggleLanguage()}
-              className="min-h-[44px] rounded-xl border border-[#D6D5CE] bg-white px-4 py-2 text-sm font-semibold text-[#141615] hover:bg-neutral-100 whitespace-nowrap shrink-0"
-            >
-              {strings.switchLanguageLabel}
-            </button>
-          )}
+          <LanguagePicker
+            language={language}
+            label={strings.languageSelectorLabel}
+            disabled={isBusy}
+            onChange={(nextLang) => void handleLanguageChange(nextLang)}
+          />
         </header>
 
-        {metadata && !metadata.dataReady && step !== 'language' && (
+        {metadata && !metadata.dataReady && (
           <div
             role="status"
             className="rounded-xl border border-[#B45309] bg-[#FFFBEB] p-3.5 text-sm font-medium text-[#92400E]"
@@ -267,10 +257,6 @@ export default function App() {
           >
             {serverError}
           </section>
-        )}
-
-        {step === 'language' && (
-          <LanguagePicker onSelectLanguage={handlePickLanguage} />
         )}
 
         {step === 'inputs' && (

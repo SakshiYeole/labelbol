@@ -4,7 +4,7 @@
  * label readings, deterministic safety refusals, tank mixing plans, and signed TTS.
  */
 
-export type SupportedLanguage = 'kn' | 'hi';
+export type SupportedLanguage = 'en' | 'kn' | 'hi';
 
 export type SupportedCrop = 'rice' | 'cotton';
 
@@ -36,7 +36,7 @@ export interface LabelReading {
 export interface SpeechPayload {
   text: string;
   language: SupportedLanguage;
-  needsNativeSpeakerReview: true;
+  needsNativeSpeakerReview: boolean;
 }
 
 export interface SignedEnvelope<TPayload> {

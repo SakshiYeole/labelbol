@@ -1,7 +1,7 @@
 # LabelBol project rules
 
 ## Stack
-* Mobile-first web app: React front end, Node.js server, one Cloud Run service. No native app, login or database.
+* Mobile-first web app: React front end, Python (FastAPI) server, one Cloud Run service. No native app, login or database.
 * Starting models: gemini-4-hydrogen (label reading), gemini-decision-1 (readability check), gemini-3.8-flash-tts (speech). Keep them in one config file, overridable by environment variables. These names are valid; do not replace them without my approval. I will choose the final models after testing on the label photos.
 * Send Gemini requests with store set to false.
 * Limit request rate and upload size.

@@ -14,6 +14,7 @@ import type {
 
 export interface LocalizedStrings {
   appSubtitle: string;
+  languageSelectorLabel: string;
   switchLanguageLabel: string;
   chooseLanguageTitle: string;
   chooseLanguageHint: string;
@@ -79,8 +80,91 @@ export interface LocalizedStrings {
 }
 
 export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
+  en: {
+    appSubtitle: 'Pesticide label check and dose calculator',
+    languageSelectorLabel: 'Select language',
+    switchLanguageLabel: 'English',
+    chooseLanguageTitle: 'Select Language',
+    chooseLanguageHint:
+      'Take a photo of the bottle label to check the approved dose from official records.',
+    dataNotReadyBanner:
+      'Official CIB&RC approved data tables are not loaded yet. No dose can be given until official data is added.',
+    step1Title: '1. Crop, Plot & Bottle Photo',
+    cropLabel: 'Select crop',
+    crops: {
+      rice: 'Rice',
+      cotton: 'Cotton',
+    },
+    pestLabel: 'Select pest / disease',
+    pestOtherOption: 'Other / not sure',
+    plotAcresLabel: 'Plot size (acres)',
+    acresUnit: 'acres',
+    tankLitresLabel: 'Sprayer tank size (litres)',
+    litresUnit: 'L',
+    customOption: 'Custom',
+    customPlaceholder: 'Enter number',
+    photoLabel: 'Pesticide bottle label photo',
+    takePhotoButton: 'Take / choose label photo',
+    changePhotoButton: 'Take another photo',
+    resizingPhotoStatus: 'Preparing photo...',
+    readLabelButton: 'Read & check label',
+    readingLabelStatus: 'Reading label, please wait...',
+    validationSelectCropPest: 'Please select a crop and pest.',
+    validationPlotAcres: 'Please enter a valid plot size in acres.',
+    validationTankLitres: 'Please enter a valid sprayer tank size in litres.',
+    validationPhotoRequired: 'Please take or choose a photo of the pesticide bottle label.',
+    step2Title: '2. Confirm Bottle Label',
+    step2Subtitle:
+      'Check that the printed chemical name and percentage below match the bottle. If anything is wrong, retake the photo.',
+    printedCompositionLabel: 'Printed Composition Text',
+    activeIngredientsLabel: 'Active Ingredients',
+    formulationCodeLabel: 'Formulation Code',
+    notDetectedValue: 'Not clearly detected',
+    notPesticideWarning: 'This photo does not appear to be a pesticide bottle label.',
+    unreadableWarning:
+      'The label text is unclear. Please retake a sharper, closer photo.',
+    confirmLabelButton: 'Looks right — calculate dose',
+    calculatingDoseStatus: 'Checking safety and calculating...',
+    retakePhotoButton: 'Not right — retake photo',
+    backToInputsButton: 'Go back',
+    approvedHeading: 'Approved Dose & Mixing Plan',
+    refusedHeading: 'No Dose Can Be Given',
+    askOfficerCallout: 'Please ask your agriculture officer.',
+    totalProductLabel: 'Total product needed',
+    waitingPeriodLabel: 'Waiting period before harvest',
+    daysUnit: 'days',
+    granuleNoWaterNotice: 'This is a granule formulation — do not mix in water.',
+    higherWaterPlanHeading: 'Higher-water mixing plan',
+    lowerWaterPlanHeading: 'Lower-water mixing plan',
+    spokenPlanNote: 'Used in audio guidance',
+    waterRateLabel: 'Water rate',
+    perHectareSuffix: 'L/ha',
+    totalWaterForPlotLabel: 'Total water for plot',
+    fullTanksLabel: 'Full tanks',
+    eachFullTankMixLabel: 'Product per full tank',
+    lastPartTankLabel: 'Last tank (remaining water)',
+    spokenGuidanceLabel: 'Guidance (English)',
+    nativeReviewNote: '',
+    playAudioButton: 'Play Audio',
+    loadingAudioStatus: 'Preparing audio...',
+    stopAudioButton: 'Stop Audio',
+    audioErrorFallback: 'Audio playback is unavailable. Please read the guidance shown above.',
+    startOverButton: 'Check another bottle',
+    sourcePrefix: 'Source',
+    refusalReasonTitles: {
+      data_unavailable: 'Official approved pesticide data tables are not available yet.',
+      banned_ingredient: 'This pesticide ingredient is on the banned or restricted list.',
+      not_pesticide_label: 'This photo does not show a pesticide bottle label.',
+      label_unreadable: 'The label could not be read clearly.',
+      composition_mismatch: 'The printed ingredient name and strength percentage could not be verified.',
+      pest_not_sure: 'The pest or disease is not certain.',
+      unapproved_use: 'This pesticide is not in the official approved list for the selected crop and pest.',
+      invalid_farm_input: 'The plot size or sprayer tank size is not valid.',
+    },
+  },
   kn: {
     appSubtitle: 'ಕೀಟನಾಶಕ ಲೇಬಲ್ ಪರಿಶೀಲನೆ ಮತ್ತು ಪ್ರಮಾಣ ಲೆಕ್ಕಾಚಾರ',
+    languageSelectorLabel: 'ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ',
     switchLanguageLabel: 'हिन्दी',
     chooseLanguageTitle: 'ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ / भाषा चुनें',
     chooseLanguageHint:
@@ -162,6 +246,7 @@ export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
   },
   hi: {
     appSubtitle: 'कीटनाशक लेबल जाँच और मात्रा गणना',
+    languageSelectorLabel: 'भाषा चुनें',
     switchLanguageLabel: 'ಕನ್ನಡ',
     chooseLanguageTitle: 'भाषा चुनें / ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ',
     chooseLanguageHint:

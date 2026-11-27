@@ -132,7 +132,13 @@ export function ResultView({ strings, result, onStartOver }: ResultViewProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Cleanup any playing audio and object URL when result changes or component unmounts
+    setCachedAudioUrl(null);
+    setIsPlayingAudio(false);
+    setAudioError(null);
+  }, [result]);
+
+  useEffect(() => {
+    // Cleanup any playing audio and object URL when audio changes or component unmounts
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
@@ -142,7 +148,7 @@ export function ResultView({ strings, result, onStartOver }: ResultViewProps) {
         URL.revokeObjectURL(cachedAudioUrl);
       }
     };
-  }, [cachedAudioUrl, result]);
+  }, [cachedAudioUrl]);
 
   /**
    * Stops currently playing speech audio, if any.
@@ -212,7 +218,10 @@ export function ResultView({ strings, result, onStartOver }: ResultViewProps) {
       >
         <div className="space-y-1">
           <p className="text-xs font-medium text-neutral-600">
-            {strings.spokenGuidanceLabel} · {strings.nativeReviewNote}
+            {strings.spokenGuidanceLabel}
+            {result.signedSpeech.payload.needsNativeSpeakerReview && strings.nativeReviewNote
+              ? ` · ${strings.nativeReviewNote}`
+              : ''}
           </p>
           <p className="text-lg font-semibold text-[#141615] leading-relaxed">
             {result.signedSpeech.payload.text}
