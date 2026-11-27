@@ -1,92 +1,203 @@
 # LabelBol — Design & Architecture
 
-## 1. Purpose & Core Safety Principle
-LabelBol is a mobile-first single-column web application for rice and cotton farmers in India. Unlike crop-symptom tools, LabelBol starts from the pesticide bottle already in the farmer's hand:
-1. **Gemini only reads printed label text** (`gemini-4-hydrogen`, `store: false`, structured `response_format`). It is forbidden from filling gaps from memory of a brand name.
-2. **Farmer confirms read-only English label fields** (`composition_text`, `active_ingredients`, `formulation_code`) or retakes the photo—no manual text editing is allowed.
-3. **Deterministic server code verifies safety & calculates doses** against local CIB&RC CSV files (`data/banned.csv` and `data/approved_uses.csv`).
-4. **Fixed Kannada and Hindi templates** (marked as needing native-speaker review) are filled by code, HMAC-signed, shown on screen, and spoken aloud via `gemini-3.8-flash-tts` (`store: false`).
+## 1. Purpose and core safety principle
+
+LabelBol is a mobile-first, single-column web app for rice and cotton farmers in India. It starts from the pesticide bottle the farmer already holds.
+
+1. **Gemini only reads the label.** The label reader is told never to fill gaps from memory of a brand name.
+2. **The farmer confirms what was read.** The fields are read-only: confirm, or retake the photo.
+3. **Plain Python code checks safety and calculates the dose**, using `banned.csv` and `approved_uses.csv`.
+4. **Output text comes from fixed templates** (English, Kannada, Hindi), with numbers filled in by code. Gemini TTS only speaks that text.
+
+If anything is missing or unclear, the app gives no dose, says why, and says to ask an agriculture officer.
 
 ---
 
-## 2. End-to-End Data Flow & Trust Boundaries
+## 2. Architecture
+
+One Cloud Run service: a Python 3.12 FastAPI server that serves both `/api/*` and the built React app (`dist/`). There is no database, login or saved user data.
 
 ```
-[Phone Camera / File Input]
-       |
-       v
-src/utils/imageResize.ts (<= 2048px longest edge, JPEG quality 0.9)
-       |
-       | POST /api/read-label { imageBase64, mimeType }
-       v
-server/labelReader.ts -> gemini-4-hydrogen (Interactions API, store: false)
-       |
-       | server/signer.ts signs payload under domain "label-reading" + TTL
-       v
-src/components/LabelConfirmCard.tsx (Read-only confirmation; no editing)
-       |
-       | POST /api/calculate-dose { signedReading, crop, pest, plotAcres, tankLitres, language }
-       v
-server/app.ts -> verifySignedPayload("label-reading") [403 on tamper/expiry]
-       |
-       v
-server/csvLoader.ts -> server/safetyChecker.ts (Strict check order):
-  0. Are both approved_uses.csv and banned.csv valid & non-empty?
-  1. Whole-word match of any banned/refused/restricted ingredient?
-  2. Readable pesticide label AND ingredient name + numeric % in composition_text?
-  3. Exact match of ingredients + % + formulation + crop + pest in approved_uses.csv?
-       |
-       +--> [Refused]  -> server/templates.ts (reason + "ask your agriculture officer")
-       |
-       +--> [Approved] -> server/doseCalculator.ts:
-              - 1 ha = 2.47105 acres; unrounded intermediate math
-              - Product rounded DOWN to 0.1 (never up); water rounded to 1 decimal
-              - Separate plans for min/max water/ha; speaks ONLY higher-water plan
-              - Handles < 1 tank, exact full-tank multiples, dose ranges, granules
-       |
-       | server/signer.ts signs SpeechPayload under domain "speech-text" + TTL
-       v
-src/components/ResultView.tsx (Displays text + mixing cards + Play button)
-       |
-       | POST /api/speak { signedSpeech }
-       v
-server/ttsService.ts -> verifySignedPayload("speech-text") [403 on tamper/expiry]
-       |
-       v
-gemini-3.8-flash-tts (Interactions API, store: false, audio/wav) -> Browser Audio
+Phone browser (React 19 + Tailwind)
+  | photo resized in the browser: longest edge <= 2048px, JPEG 0.9
+  |
+  |  POST /api/read-label        { imageBase64, mimeType }
+  v
+FastAPI ---> Gemini label model (structured output, store=false)
+  |          reading is HMAC-signed, domain "label-reading"
+  v
+Farmer confirms the reading (read-only)
+  |
+  |  POST /api/calculate-dose    { signedReading, crop, pest,
+  |                                plotAcres, tankLitres, language }
+  v
+verify signature --> check farm input --> load CSVs --> safety gate
+  |                                                       |
+  |                                          refused -----+----- approved
+  |                                             |                   |
+  |                                      refusal template     dose calculator
+  |                                             |             + dose template
+  |          text is HMAC-signed, domain "speech-text"
+  v
+Result screen: text, mixing cards or refusal, Play button
+  |
+  |  POST /api/speak             { signedSpeech }
+  v
+verify signature ---> Gemini TTS model (store=false) ---> audio/wav
 ```
+
+### Trust boundaries
+
+- The browser is not trusted. It can send back only a reading and a text that the server signed; edited or expired ones get `403`. Signatures last 15 minutes (`HMAC_TTL_MS`).
+- The two signature domains are separate, so a signed reading cannot be used as speech text.
+- Crop, pest, plot size and tank size come from the browser and are checked on each request (plot up to 10,000 acres, tank up to 5,000 L).
+- The Gemini key and the signing secret stay on the server.
 
 ---
 
-## 3. Module Inventory (One File Per Feature)
+## 3. Safety gate (`backend/safety_checker.py`)
 
-### Server (`server/` & `server.ts`)
-- `server.ts`: HTTP entrypoint (`tsx server.ts` with Vite middleware in dev; `node server.ts` serving `dist/` in Cloud Run production).
-- `server/config.ts`: Centralized settings & model names (`LABEL_MODEL`, `DECISION_MODEL`, `TTS_MODEL`, `DATA_DIR`, `HMAC_SECRET`, rate/upload caps).
-- `server/logger.ts`: Structured JSON audit logger for function calls and Gemini calls; strips base64 media, API keys, HMAC secrets, and client IPs.
-- `server/signer.ts`: Domain-separated (`label-reading` vs `speech-text`) canonical JSON HMAC-SHA256 signing and timing-safe verification with expiry.
-- `server/rateLimiter.ts`: Per-IP sliding-minute limiter (`PER_IP_MAX_RPM=60`) via `trust proxy: 1` + hourly resetting instance cap (`INSTANCE_MAX_REQUESTS=500`).
-- `server/csvLoader.ts`: RFC-4180 CSV parser and strict schema validator for `approved_uses.csv` and `banned.csv`.
-- `server/safetyChecker.ts`: Deterministic 4-stage safety gate (CSV readiness -> whole-word banned check -> literal `composition_text` check -> exact approved-use match).
-- `server/doseCalculator.ts`: Pure tank-math calculator (`ACRES_PER_HECTARE = 2.47105`, `floorProductToTenths`, `roundWaterToTenths`).
-- `server/templates.ts`: Fixed Kannada (`kn`) and Hindi (`hi`) approved and refusal templates marked for native-speaker review.
-- `server/geminiClient.ts`: Server-only `@google/genai` client factory (`v1` Interactions client + `v1beta` Decisions client).
-- `server/labelReader.ts`: Structured `gemini-4-hydrogen` label reader (`store: false`).
-- `server/ttsService.ts`: HMAC-verified `gemini-3.8-flash-tts` unary WAV speech synthesizer (`store: false`).
-- `server/app.ts`: Express 5 route wiring, restricted static path blocker (`/data/*`, `/public/*`, `/assets/aistudio/*` -> `404`), and upload byte guards.
+Checks run in this order. The first failure refuses.
 
-### Client (`src/`)
-- `src/shared/types.ts`: Shared TypeScript contracts across client and server.
-- `src/i18n/uiStrings.ts`: Kannada and Hindi UI dictionary (chemical names and formulation codes remain in English).
-- `src/utils/imageResize.ts`: Browser `<canvas>` resizer (`<= 2048px`, JPEG `0.9`).
-- `src/components/TestDataBanner.tsx`: High-contrast `TEST DATA - do not use` banner when `DATA_DIR !== "data"`.
-- `src/components/LanguagePicker.tsx`: Opening Kannada / Hindi selector card.
-- `src/components/FarmInputForm.tsx`: Crop, dynamic pest select, plot/tank presets + custom inputs, and camera capture button.
-- `src/components/LabelConfirmCard.tsx`: Read-only bottle confirmation card.
-- `src/components/ResultView.tsx`: Approved mixing plan cards or refusal alert + signed WAV audio player.
-- `src/App.tsx`: Single-column step coordinator.
+| # | Check | Reason code |
+|---|-------|-------------|
+| 0 | Both CSVs exist, are valid and have at least one row | `data_unavailable` |
+| 1 | No ingredient name contains a name in `banned.csv` (whole word, any case) | `banned_ingredient` |
+| 2 | The photo is a pesticide label | `not_pesticide_label` |
+| 3 | Readable, with composition text, ingredients and formulation code | `label_unreadable` |
+| 4 | Each ingredient name and strength number appears in the composition text | `composition_mismatch` |
+| 5 | A specific pest was chosen | `pest_not_sure` |
+| 6 | Exactly one approved row matches crop, pest, formulation, ingredients and strengths | `unapproved_use` |
 
-### Verification & Tooling (`tests/`, `scripts/`)
-- `tests/step1Server.test.ts`: Security, rate-limit, redaction, path-blocking, and `node server.ts` production boot tests.
-- `tests/safetyAndDose.test.ts`: Safety gate, dose math edge cases, HMAC tamper/expiry checks, and live Gemini API smoke tests.
-- `scripts/evalPhotos.ts`: Non-destructive CLI evaluator comparing real label photos against `data/photos/expected.csv`.
+Invalid farm input is refused before the gate with `invalid_farm_input`.
+
+Every row in `banned.csv` refuses, whatever its status (banned, refused or restricted). Formulation-specific or crop-specific restrictions are not distinguished.
+
+---
+
+## 4. Dose calculation (`backend/dose_calculator.py`)
+
+- `1 ha = 2.47105 acres`. Intermediate values are not rounded.
+- Product amounts are rounded **down** to 0.1, never up. Water is rounded to 1 decimal.
+- A range of water per hectare gives two separate plans. They are never mixed. Only the higher-water plan is spoken.
+- Handles less than one tank, an exact number of full tanks, a part-filled last tank, dose ranges, and granules used without water (both water values `0`).
+
+---
+
+## 5. Data files
+
+Read from `DATA_DIR` (default `data`) on each request that needs them. Any `DATA_DIR` other than `data` shows a `TEST DATA - do not use` banner.
+
+**`approved_uses.csv`**
+
+```
+ingredients,formulation,crop,pest,dose_min_per_ha,dose_max_per_ha,dose_unit,water_min_l_per_ha,water_max_l_per_ha,waiting_days,source
+```
+
+- `ingredients`: `Name 25%`, or `Name 50% + Other 1.8%` for combinations.
+- Doses are of the formulated product per hectare. `dose_unit` is `ml` or `g`. `crop` is `rice` or `cotton`.
+- All numeric columns are required, including water and waiting days.
+- One invalid row makes the whole dataset unavailable.
+
+**`banned.csv`**
+
+```
+ingredient,status,note,source
+```
+
+`ingredient`, `status` and `source` are required.
+
+**Current state:** both files in `data/` contain only the header row, so the app refuses every bottle with `data_unavailable`. Rows must come from the official documents and be checked by hand. `tests/fixtures/` holds unverified sample rows for testing only.
+
+---
+
+## 6. Gemini use
+
+All calls go through `backend/gemini_client.py` (Interactions API, `store` forced to `false`).
+
+| Job | Default model | Environment variable |
+|-----|---------------|----------------------|
+| Read the label | `gemini-4-hydrogen` | `LABEL_MODEL` |
+| Speak the result (voice `Kore`; `en-IN`, `kn-IN`, `hi-IN`) | `gemini-3.8-flash-tts` | `TTS_MODEL` |
+| Readability gate (**not built yet**) | `gemini-decision-1` | `DECISION_MODEL` |
+
+---
+
+## 7. API
+
+| Endpoint | Purpose |
+|----------|---------|
+| `GET /api/health` | Status flags: production, test data, secrets configured |
+| `GET /api/metadata` | Crops, pests per crop, whether data is ready |
+| `POST /api/read-label` | Photo to signed label reading |
+| `POST /api/calculate-dose` | Signed reading to dose or refusal, plus signed text |
+| `POST /api/speak` | Signed text to WAV audio |
+
+---
+
+## 8. Security and limits
+
+- Per-IP limit of 60 requests a minute (`PER_IP_MAX_RPM`), using the last `X-Forwarded-For` entry.
+- Per-instance limit of 500 requests an hour (`INSTANCE_MAX_REQUESTS`).
+- Both limits cover every `/api/*` route except health. They are held in memory, so each instance counts separately.
+- Photos: JPEG, PNG or WebP, up to 4 MiB (`MAX_UPLOAD_BYTES`).
+- In production `HMAC_SECRET` must be at least 32 characters, or `/api/*` (except health) returns `503`. In development a fixed local fallback is used.
+- `/data/*`, `/public/*` and `/assets/aistudio/*` return `404`.
+- Logs are JSON lines. Image and audio data and secret-named fields are removed.
+
+---
+
+## 9. Modules
+
+**Server (`backend/`)**
+
+| File | Role |
+|------|------|
+| `main.py` | Uvicorn entry point, loads `.env` |
+| `app.py` | Routes, request checks, static files |
+| `config.py` | Settings and model names |
+| `label_reader.py` | Label reading prompt and response schema |
+| `safety_checker.py` | Safety gate |
+| `dose_calculator.py` | Tank arithmetic |
+| `csv_loader.py` | CSV parsing and validation |
+| `templates.py` | Fixed EN/KN/HI result and refusal sentences |
+| `tts_service.py` | Speech from signed text |
+| `signer.py` | HMAC signing and verification |
+| `rate_limiter.py` | Request limits |
+| `gemini_client.py` | Gemini client |
+| `logger.py` | Redacting logger |
+
+**Client (`src/`)**
+
+| File | Role |
+|------|------|
+| `App.tsx` | Three steps: inputs, confirm, result |
+| `components/LanguagePicker.tsx` | Header dropdown (English by default) |
+| `components/FarmInputForm.tsx` | Crop, pest, plot, tank, photo |
+| `components/LabelConfirmCard.tsx` | Read-only confirmation |
+| `components/ResultView.tsx` | Result text, mixing plans or refusal, audio |
+| `components/TestDataBanner.tsx` | Test data warning |
+| `utils/imageResize.ts` | Photo resize in the browser |
+| `i18n/uiStrings.ts` | Screen text in EN/KN/HI |
+| `shared/types.ts` | Types for API responses |
+
+Chemical names, pest names, formulation codes and the detailed refusal reason are shown in English in every language.
+
+---
+
+## 10. Build, run and test
+
+- **Development:** FastAPI on port 8000; Vite on port 3000, which proxies `/api` to it.
+- **Container:** `Dockerfile` builds the React app with Node 22, then runs Uvicorn on Python 3.12 (port 8080, `APP_ENV=production`). `data/files/`, `data/photos/` and `public/` are left out of the image.
+- **Tests:** `uv run pytest` runs `tests/test_server.py` and `tests/test_safety_and_dose.py`. On 27 Nov 2026: 13 passed, 1 skipped (the live Gemini test, which needs `GEMINI_API_KEY`).
+- **Photo evaluation:** `uv run python scripts/eval_photos.py` compares photos with `data/photos/expected.csv`, which has no rows yet. It exits with an error on any wrong dose. It compares the total product amount, not the per-tank plan.
+
+---
+
+## 11. Not done yet
+
+- Official rows in `approved_uses.csv` and `banned.csv`.
+- Live Gemini label reading and speech, tested on real bottle photos.
+- Native-speaker review of all Kannada and Hindi text.
+- Readability gate using the decision model (`ENABLE_DECISION_CHECK` has no effect).
+- Spoken input and guided retake.
