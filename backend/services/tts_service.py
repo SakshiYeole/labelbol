@@ -122,6 +122,7 @@ def synthesize_signed_speech(
                 "response_format": {"type": "audio"},
                 "generation_config": generation_config,
             },
+            api_version="v1beta",
         )
         audio_base64, mime_type = _extract_audio_base64(interaction)
         wav_bytes = base64.b64decode(audio_base64)

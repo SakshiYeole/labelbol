@@ -13,7 +13,6 @@ import { InlineAlert } from './components/InlineAlert.tsx';
 import { LanguagePicker } from './components/LanguagePicker.tsx';
 import { StepIndicator } from './components/StepIndicator.tsx';
 import type { ActiveStepNumber } from './components/StepIndicator.tsx';
-import { TestDataBanner } from './components/TestDataBanner.tsx';
 import { FarmInputForm } from './features/farm-input/FarmInputForm.tsx';
 import { LabelConfirmCard } from './features/label-confirm/LabelConfirmCard.tsx';
 import { ResultView } from './features/result/ResultView.tsx';
@@ -90,8 +89,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      <TestDataBanner visible={Boolean(metadata?.isTestData)} />
-
       {/* Top Navigation Bar */}
       <header className="border-b border-[var(--border-subtle)] bg-[var(--bg-surface)]">
         <div className="mx-auto flex h-14 max-w-xl items-center justify-between gap-4 px-4">

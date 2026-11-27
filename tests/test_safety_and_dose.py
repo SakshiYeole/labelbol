@@ -28,9 +28,17 @@ from backend.services.tts_service import synthesize_signed_speech
 TEST_SECRET = "0123456789abcdef0123456789abcdef-strong-secret"
 
 
-def test_header_only_data_csvs_refuse_every_dose() -> None:
-    prod_dataset = load_csv_dataset("data")
-    assert prod_dataset.ready is False
+def test_header_only_data_csvs_refuse_every_dose(tmp_path: Path) -> None:
+    (tmp_path / "approved_uses.csv").write_text(
+        "ingredients,formulation,crop,pest,dose_min_per_ha,dose_max_per_ha,dose_unit,water_min_l_per_ha,water_max_l_per_ha,waiting_days,source\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "banned.csv").write_text(
+        "ingredient,status,note,source\n",
+        encoding="utf-8",
+    )
+    empty_dataset = load_csv_dataset(str(tmp_path))
+    assert empty_dataset.ready is False
 
     valid_reading = {
         "is_pesticide_label": True,
@@ -41,7 +49,7 @@ def test_header_only_data_csvs_refuse_every_dose() -> None:
     }
 
     outcome = check_safety_and_match(
-        dataset=prod_dataset,
+        dataset=empty_dataset,
         reading=valid_reading,
         crop="rice",
         pest="Brown Planthopper",

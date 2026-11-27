@@ -1,1 +1,405 @@
 ingredients,formulation,crop,pest,dose_min_per_ha,dose_max_per_ha,dose_unit,water_min_l_per_ha,water_max_l_per_ha,waiting_days,source
+Acephate 50% + Imidacloprid 1.8%,SP,cotton,"Aphid, Jassids, Thrips, Whitefly, Bollworms",1000,1000,g,500,500,40,CIB&RC MUP Insecticides (30.09.2026) p.55
+Acephate 50% + Imidacloprid 5%,WG,cotton,"Jassids, Aphids, Thrips, White fly, Bollworms (Pectinophora gossypiella, Helicoverpa armigera, Earias vitelli)",1000,1000,g,500,500,53,CIB&RC MUP Insecticides (30.09.2026) p.55
+Acephate 75%,SP,cotton,Bollworms,780,780,g,500,1000,15,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acephate 75%,SP,cotton,Jassids,390,390,g,500,1000,15,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acephate 95%,SG,cotton,Jassids,790,790,g,500,500,18,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acephate 97%,DF,cotton,Jassids & Boll worm complex,450,600,g,500,500,48,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acetamiprid 20%,SP,cotton,"Aphids, Jassids",50,50,g,500,600,15,CIB&RC MUP Insecticides (30.09.2026) p.3
+Acetamiprid 20%,SP,cotton,Whiteflies,100,100,g,500,600,15,CIB&RC MUP Insecticides (30.09.2026) p.3
+Acetamiprid 25% + Bifenthrin 25%,WG,cotton,"Jassid, aphids, thrips, whiteflies, Pectinophora gossypiella, Helicoverpa armigera, Earias vitella",160,160,g,500,500,33,CIB&RC MUP Insecticides (30.09.2026) p.3
+Acynonapyr 18.19%,SC,cotton,"Whitefly, Jassids",1000,1000,ml,500,750,25,CIB&RC MUP Insecticides (30.09.2026) p.3
+Beta-cyfluthrin 8.49% + Imidacloprid 19.81%,OD,cotton,Jassid Whitefly,200,200,ml,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.58
+Bifenthrin 10%,EC,cotton,"Bollworms, Whitefly",800,800,ml,500,500,15,CIB&RC MUP Insecticides (30.09.2026) p.6
+Bifenthrin 25% + Thiamethoxam 25%,WG,cotton,"Jassids, Aphids, Thrips White fly, American Bollworm, Pink Bollworm, Spotted Bollworm.",200,200,g,500,500,42,CIB&RC MUP Insecticides (30.09.2026) p.59
+Bifenthrin 8% + Clothianidin 10%,SC,cotton,"Grey weevil, mealy bug, jassids, whitefly, aphids and thrips",1000,1000,ml,1000,1000,73,CIB&RC MUP Insecticides (30.09.2026) p.58
+Buprofezin 15% + Acephate 35%,WP,cotton,"Jassids, Thrips & White fly",1250,1250,g,500,500,48,CIB&RC MUP Insecticides (30.09.2026) p.59
+Buprofezin 20% + Acephate 50%,WP,cotton,"Thrips, Jassids, Mealy bug",1250,1250,g,500,500,15,CIB&RC MUP Insecticides (30.09.2026) p.59
+Carbendazim 12% + Mancozeb 63%,WP,cotton,Alternaria leaf spot & Grey mildew,1500,1500,g,500,500,71,CIB&RC MUP Fungicides (30.09.2026) p.55
+Chlorantraniliprole 12% + Fipronil 30%,GR,cotton,"Thrips (Thrips tabaci), Aphids (Aphis gosypii), American bollworm (Helicoverpa armigera), Pink bollworm (Pectinophora gossypiella)",250,250,g,500,500,41,CIB&RC MUP Insecticides (30.09.2026) p.62
+Chlorantraniliprole 9.3% + Lambda-cyhalothrin 4.6%,ZC,cotton,Bollworms complex,250,250,ml,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.63
+Chlorfenapyr 10%,SC,cotton,Spodoptera litura and Thrips,312.5,425,ml,500,500,48,CIB&RC MUP Insecticides (30.09.2026) p.15
+Chlorfluazuron 5.4%,EC,cotton,"American bollworm, Tobacco leaf eating caterpillar",1500,2000,ml,500,500,10,CIB&RC MUP Insecticides (30.09.2026) p.15
+Chlorpyrifos 50%,EC,cotton,Bollworms,1000,1200,ml,500,1000,30,CIB&RC MUP Insecticides (30.09.2026) p.17
+Chlorpyrifos 50% + Cypermethrin 5%,EC,cotton,"Aphid, Jassids, Thrips,Whitefly, Spodoptera litura, Spotted bollworm, Pink bollworm, American bollworm",1000,1000,ml,500,1000,15,CIB&RC MUP Insecticides (30.09.2026) p.65
+Chlorpyriphos 16% + Alphacypermethrin 1%,EC,cotton,"Spotted bollworm, Pink bollworm, American bollworm",2500,2500,ml,500,750,15,CIB&RC MUP Insecticides (30.09.2026) p.66
+Clethodim 13%,EC,cotton,"Echinochloa colona, Digitaria sanguinalis, Brachiaria reptans, Dinebra arabica, Dactyloctenium aegyptium",1000,1000,ml,500,500,135,CIB&RC MUP Herbicides (30.09.2026) p.7
+Clothianidin 3.5% + Pyriproxyfen 8%,SE,cotton,"Whitefly, Jassid, Thrips and Aphids",1250,1500,ml,500,500,60,CIB&RC MUP Insecticides (30.09.2026) p.66
+Clothianidin 50%,WDG,cotton,Jassids,30,40,g,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.17
+Clothianidin 50%,WDG,cotton,"Jassids, Aphids, Thrips, Whitefly",200,250,g,1000,1000,76,CIB&RC MUP Insecticides (30.09.2026) p.17
+Clothianidin 50%,WDG,cotton,Whitefly,40,50,g,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.17
+Cyantraniliprole 10.26%,OD,cotton,Whitefly- Bemisia tabaci Aphids- Aphis gossypii Thrips- Thrips tabaci Tobacco caterpillar- Spodoptera litura Bollworms- Helicoverpa armigera & Earias vitella,900,900,ml,500,500,7,CIB&RC MUP Insecticides (30.09.2026) p.19
+Cyantraniliprole 16.9% + Lufenuron 16.9%,SC,cotton,Pink boll Worm: Pectinophora gossypiella Leaf worm: Spodoptera litura American Bollworm: Helicoverpa armigera Thrips: Thrips tabaci,250,250,ml,500,500,25,CIB&RC MUP Insecticides (30.09.2026) p.66
+Cyantraniliprole 7.3% + Diafenthiuron 36.4%,SC,cotton,"Jassids, Whitefly, Thrips, Aphids, Pink bollworm",625,625,ml,500,500,29,CIB&RC MUP Insecticides (30.09.2026) p.66
+Deltamethrin 1.8%,EC,cotton,Bollworms,781,781,ml,400,600,30,CIB&RC MUP Insecticides (30.09.2026) p.22
+Deltamethrin 1.8%,EC,cotton,Sucking insects,625,625,ml,400,600,30,CIB&RC MUP Insecticides (30.09.2026) p.22
+Deltamethrin 11%,EC,cotton,Bollworms,50,50,ml,400,600,30,CIB&RC MUP Insecticides (30.09.2026) p.22
+Diafenthiuron 30% + Pyriproxyfen 8%,SC,cotton,Whitefly,1000,1000,ml,500,500,35,CIB&RC MUP Insecticides (30.09.2026) p.68
+Diafenthiuron 47% + Bifenthrin 9.4%,SC,cotton,"Thrips (Thrips tabaci), Leaf hopper (Amrasca devastans), Whitefly (Bemisia tabaci), Aphid (Aphis gossypii)",625,625,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.68
+Diafenthiuron 47.8%,SC,cotton,"Whiteflies, Aphids, Thrips, Jassids",500,500,ml,500,500,41,CIB&RC MUP Insecticides (30.09.2026) p.23
+Diafenthiuron 48% + Dinotefuran 8%,WG,cotton,"Thrips (Thrips palmi), Jassids (Amrasca bigutulla bigutulla), Whiteflies (Bemisia tabaci), Mites (Tetranychus urticae)",625,625,g,500,500,43,CIB&RC MUP Insecticides (30.09.2026) p.68
+Diafenthiuron 50%,WP,cotton,"Whiteflies, Aphids, Thrips, Jassids",600,600,g,500,1000,21,CIB&RC MUP Insecticides (30.09.2026) p.23
+Dimethoate 30%,EC,cotton,"Aphis, Jassids, Thrips",660,660,ml,500,1000,24,CIB&RC MUP Insecticides (30.09.2026) p.24
+Dinotefuran 20%,SG,cotton,"Whitefly, Jassids, Aphids & Thrips",125,150,g,500,500,15,CIB&RC MUP Insecticides (30.09.2026) p.25
+Dinotefuran 4% + Acephate 50%,SG,cotton,"Aphids, Jassids, Thrips & White flies.",880,880,g,500,500,10,CIB&RC MUP Insecticides (30.09.2026) p.69
+Dinotefuran 70%,WG,cotton,"Aphids, Whitefly, Leaf Hopper",87,87,g,500,500,17,CIB&RC MUP Insecticides (30.09.2026) p.25
+Emamectin benzoate 1.9%,EC,cotton,Boll worms,580,580,ml,500,500,15,CIB&RC MUP Insecticides (30.09.2026) p.25
+Emamectin benzoate 5%,SG,cotton,Boll worms,190,220,g,500,500,10,CIB&RC MUP Insecticides (30.09.2026) p.25
+Ethalfluralin 35.65%,EC,cotton,"Echinochloa colona, Dactyloctenium aegyptium, Chenopodium album",2000,2000,ml,500,500,107,CIB&RC MUP Herbicides (30.09.2026) p.14
+Fenazaquin 10% + Bifenthrin 4%,EC,cotton,Whitefly and Mites,1250,1250,ml,500,500,74,CIB&RC MUP Insecticides (30.09.2026) p.72
+Fenoxaprop-p-ethyl 9.3%,EC,cotton,Echinochloa sp. Eluesine indica Dactylocteneum aegyptium Eragrostit minor,750,750,ml,375,500,87,CIB&RC MUP Herbicides (30.09.2026) p.15
+Fenpropathrin 10%,EC,cotton,"Pink boll worm, Spotted boll worm, American boll worm",750,1000,ml,750,1000,14,CIB&RC MUP Insecticides (30.09.2026) p.28
+Fenpropathrin 30%,EC,cotton,"Pink boll worm, Spotted boll worm, American boll worm, White fly",250,340,ml,750,1000,14,CIB&RC MUP Insecticides (30.09.2026) p.28
+Fenpyroximate 5%,EC,cotton,"Jassids, Mites",750,750,ml,500,500,15,CIB&RC MUP Insecticides (30.09.2026) p.28
+Fenvalerate 0.4%,DP,cotton,"Spotted Bollworm, Pink Bollworm",20000,25000,g,0,0,7,CIB&RC MUP Insecticides (30.09.2026) p.29
+Fenvalerate 20%,EC,cotton,"Aphids, Jassids, Thrips",125,200,ml,250,400,7,CIB&RC MUP Insecticides (30.09.2026) p.29
+Fenvalerate 20%,EC,cotton,Boll worm,375,500,ml,700,900,7,CIB&RC MUP Insecticides (30.09.2026) p.29
+Fipronil 10% + Diafenthiuron 30%,WG,cotton,"Jassids (Amrasca bigutulla bigutulla), thrips (Thrips tabaci), Pink bollworm (Pectinophora gossipiella)",750,750,g,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.73
+FIPRONIL 12.5% + LAMBDA-CYHALOTHRIN 5%,ZC,cotton,"Thrips, Leaf hoppers, Aphids & Pink bollworm",400,400,ml,500,500,35,CIB&RC MUP Insecticides (30.09.2026) p.73
+Fipronil 15% + Flonicamid 15%,WDG,cotton,"Aphid, Jassid, thrips, whitefly, mealy bug and bollworm",400,400,g,500,500,33,CIB&RC MUP Insecticides (30.09.2026) p.76
+Fipronil 15% + Imidacloprid 5%,SC,cotton,"Aphids, Jassids, Thrips",500,500,ml,500,500,6,CIB&RC MUP Insecticides (30.09.2026) p.75
+Fipronil 18.87%,SC,cotton,Thrips,375,375,ml,375,500,21,CIB&RC MUP Insecticides (30.09.2026) p.30
+Fipronil 4% + Acetamiprid 4%,SC,cotton,"Aphid, Jassids, Whitefly",1000,1000,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.75
+Fipronil 40% + Imidacloprid 40%,WG,cotton,Jassids and Thrips,125,125,g,500,500,36,CIB&RC MUP Insecticides (30.09.2026) p.75
+Fipronil 5%,SC,cotton,"Aphid, Jassid, Thrips, White fly",1500,2000,ml,500,500,6,CIB&RC MUP Insecticides (30.09.2026) p.30
+Fipronil 5%,SC,cotton,Boll worms,2000,2000,ml,500,500,7,CIB&RC MUP Insecticides (30.09.2026) p.30
+Fipronil 5% + Buprofezin 20%,SC,cotton,"Jassids, Thrips. Aphid",1000,1000,ml,500,500,6,CIB&RC MUP Insecticides (30.09.2026) p.72
+Flonicamid 11.7% + Diafenthiuron 36%,WG,cotton,"White fly, Aphids, Jassids",625,625,g,500,500,80,CIB&RC MUP Insecticides (30.09.2026) p.76
+Flonicamid 20% + Fipronil 8%,SC,cotton,"Aphids, Jassids, Thrips & White fly",375,375,ml,500,500,35,CIB&RC MUP Insecticides (30.09.2026) p.76
+Fluazifop-p-butyl 13.4%,EC,cotton,"Echinochloa colonum, Digitaria longiflora, Eleusine indica, Dactyloctenium aegyptium, Bracharia reptans, Dinebra arabica",1250,1250,ml,500,500,104,CIB&RC MUP Herbicides (30.09.2026) p.16
+Flubendiamide 20%,WG,cotton,American bollworm,250,250,g,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.32
+Flubendiamide 39.35%,SC,cotton,Bollworms (American & Spotted bollworm),100,125,ml,375,500,25,CIB&RC MUP Insecticides (30.09.2026) p.32
+Fluchloralin 45%,EC,cotton,"Acanthospermum hispidum, Cleome enticu, Datura sp. Trianthema monogyna Tridax procumbens, Cynodon dactylon (germinating) Amaranthus spp., Portulaca spp, Achyranthus aspera, Euphorbia hirta, Cenchrus cathorticus, Digitaria sanguinalis, Eleusine sp, Panicum sp, Lagasca mollis, Gynandropsis pentaphylla, Achalypha indica",2,2.68,ml,500,800,180,CIB&RC MUP Herbicides (30.09.2026) p.17
+Fluvalinate 25%,EC,cotton,"Aphids, Jassids, Red cotton bug",200,400,ml,500,1000,7,CIB&RC MUP Insecticides (30.09.2026) p.34
+Fluvalinate 25%,EC,cotton,Bollworm,200,400,ml,500,1000,7,CIB&RC MUP Insecticides (30.09.2026) p.34
+Fluxapyroxad 9.81% + Azoxystrobin 16.36%,SC,cotton,Alternaria leaf,300,300,ml,500,500,27,CIB&RC MUP Fungicides (30.09.2026) p.65
+Glufosinate ammonium 11.65% + Metolachlor 27.3%,EW,cotton,"Grasses: Jungle grass (Echinochloa colona), Large crab grass (Digitaria sanguinalis), Viper grass (Dinebra retroflexa), Broad Leaf Weeds: Stonebreaker (Phyllathus niruri), False amaranth (Digera arvensis), Asthama herb (Euphorbia hirta), Tropical spiderwort (Commelina bengalensis), Cotton weed (Corchorus trilocularis), Sedges: Purple nutsedge (Cyperus rotundus)",3300,3300,ml,500,500,142,CIB&RC MUP Herbicides (30.09.2026) p.58
+Glufosinate Ammonium 13.5%,SL,cotton,Echinochloa sp. Cynodon dactylon Cyperus rotundus Digitaria marginata Dactylocteneum aegyptium,2.5,3,ml,500,500,96,CIB&RC MUP Herbicides (30.09.2026) p.19
+Haloxyfop R Methyl 10.5%,EC,cotton,Echinochloa colona Cynodon dactylon Dactyloctenium aegyptium,1000,1000,ml,375,375,86,CIB&RC MUP Herbicides (30.09.2026) p.24
+Hexaconazole 4% + Zineb 68%,WP,cotton,Leaf Spot and Boll rot,1250,1250,g,500,500,23,CIB&RC MUP Fungicides (30.09.2026) p.67
+Imidacloprid 17.1%,SL,cotton,"Aphid, Whitefly, Jassids, Thrips",250,250,ml,500,500,50,CIB&RC MUP Insecticides (30.09.2026) p.37
+Imidacloprid 70%,WG,cotton,"Jassids, Aphids, Thrips",30,35,g,375,500,7,CIB&RC MUP Insecticides (30.09.2026) p.35
+Indoxacarb 14.5%,SC,cotton,Bollworm,500,500,ml,600,1000,16,CIB&RC MUP Insecticides (30.09.2026) p.37
+Indoxacarb 14.5% + Acetamiprid 7.7%,SC,cotton,"Jassids, Whitefly, Bollworms",400,500,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.78
+Indoxacarb 15.8%,EC,cotton,Bollworms (Helicoverpa armigera),500,500,ml,500,1000,14,CIB&RC MUP Insecticides (30.09.2026) p.37
+Kresoxim-methyl 44.3%,SC,cotton,"Leaf spot, Grey mildew",500,500,ml,500,500,26,CIB&RC MUP Fungicides (30.09.2026) p.17
+Lufenuron 5.4%,EC,cotton,American bollworm,600,600,ml,500,750,48,CIB&RC MUP Insecticides (30.09.2026) p.39
+Mancozeb 10.16% + Thiophanate Methyl 10.16% + Thiamethoxam 20.32%,FS,cotton,Grey Mildew,400,500,ml,500,500,38,CIB&RC MUP Fungicides (30.09.2026) p.73
+Metiram 55% + Pyraclostrobin 5%,WG,cotton,Alternaria leaf spot,1500,1750,g,500,500,45,CIB&RC MUP Fungicides (30.09.2026) p.75
+Metiram 70%,WG,cotton,"Alternaria leaf spot, Grey Mildew",1250,1500,g,500,500,27,CIB&RC MUP Fungicides (30.09.2026) p.21
+Metolachlor 39.37% + Oxyfluorfen 3.94%,EC,cotton,"Grasses: Jungle grass (Echinochloa colona), Large crab grass (Digitaria sanguinalis), Viper grass (Dinebra retroflexa), Broad Leaf Weeds: Tropical spiderwort (Commelina bengalensis), False amaranth (Digera arvensis), Asthama herb (Euphorbia hirta), Horse purslane (Trianthema portulacastrum), Slender amaranth (Amaranthus viridis) Congress grass (Parthenium hysterophorus) Sedges: Ricefield flatsedge",3000,3000,ml,450,450,124,CIB&RC MUP Herbicides (30.09.2026) p.63
+Metolachlor 50%,EC,cotton,"Echinochloa colona, Digitaria sanguinalis, Eleusine indica, Dinebra arabica, Dactyloctenium aegyptium and Phyllanthus niruri",2000,2000,g,500,500,128,CIB&RC MUP Herbicides (30.09.2026) p.28
+Monocrotophos 15%,SG,cotton,"Aphids, Jassids, Thrips, Whiteflies",1333,1333,g,500,1000,58,CIB&RC MUP Insecticides (30.09.2026) p.41
+Nitenpyram 15% + Fipronil 20%,WP,cotton,Thrips (Thrips tabaci) and Leaf hoppers (Amrasca biguttula biguttula),400,400,g,500,500,70,CIB&RC MUP Insecticides (30.09.2026) p.79
+Nitenpyram 25%,SP,cotton,Jassids and Whiteflies,320,320,g,500,500,92,CIB&RC MUP Insecticides (30.09.2026) p.41
+Novaluron 10%,EC,cotton,American Bollworm,1000,1000,ml,500,1000,40,CIB&RC MUP Insecticides (30.09.2026) p.41
+Novaluron 8.8%,SC,cotton,"American boll worm (Helicoverpa armigera), Tobacco caterpillar (Spodoptera litura)",1000,1000,ml,500,1000,20,CIB&RC MUP Insecticides (30.09.2026) p.41
+Paraquat dichloride 24%,SL,cotton,"Digera arvensis, Cyperus iria, Trianthema monogyna, Corchorus spp., Leucas aspera, Euphorbia spp.",1.25,2,ml,500,500,150,CIB&RC MUP Herbicides (30.09.2026) p.33
+Pendimethalin 30%,EC,cotton,Echinochloa spp. Euphorbia hirta Amarnanthus viridisPortulaca oleraceaTrianthema spp. Eleusine indica,2.5,4.165,ml,500,700,150,CIB&RC MUP Herbicides (30.09.2026) p.35
+Pendimethalin 38.7%,CS,cotton,"Digitaria sanguinalis, Echinochloa colonum, Dinebra arabica, Brachiaria mutica, Eragrostis minor, Lantana camara, Portulaca oleracea, Commelina communis, Amaranthus spp., Parthenium hysterophorus",1500,1750,ml,500,500,101,CIB&RC MUP Herbicides (30.09.2026) p.36
+Phosmet 50%,WP,cotton,"Jassid, Aphids, Whitefly & Bollworms",1200,1200,g,500,500,47,CIB&RC MUP Insecticides (30.09.2026) p.43
+Picoxystrobin 7.05% + Propiconazole 11.71%,SC,cotton,Alternaria leaf spot (Alternaria sp.) Grey mildew (Ramularia areola),1000,1000,ml,500,500,61,CIB&RC MUP Fungicides (30.09.2026) p.79
+Profenofos 50%,EC,cotton,Bollworm,1500,2000,ml,500,1000,15,CIB&RC MUP Insecticides (30.09.2026) p.43
+Profenofos 50%,EC,cotton,"Jassids, Aphids, Thrips, Whiteflies",1000,1000,ml,500,1000,15,CIB&RC MUP Insecticides (30.09.2026) p.43
+Propaquizafop 10%,EC,cotton,"Echinochloa colonum, Digitaria sanguinalis, Dactyloctenium aegyptium, Cynodon dactylon",625,625,ml,500,500,115,CIB&RC MUP Herbicides (30.09.2026) p.39
+Propiconazole 25%,EC,cotton,Alternaria leaf spot,500,500,g,500,500,23,CIB&RC MUP Fungicides (30.09.2026) p.25
+Propineb 70%,WP,cotton,Alternaria leaf spot,1250,1500,g,500,500,27,CIB&RC MUP Fungicides (30.09.2026) p.26
+Pyraclostrobin 20%,WG,cotton,Alternaria Leaf blight,500,500,g,500,500,14,CIB&RC MUP Fungicides (30.09.2026) p.26
+Pyraflufen-ethyl 2.5%,EC,cotton,Defoliant for better and uniform boll opening and easy picking and also to facilitate for mechanical harvesting,160,160,ml,500,500,20,CIB&RC MUP Herbicides (30.09.2026) p.41
+Pyridaben 20%,WP,cotton,White fly,500,500,g,500,500,28,CIB&RC MUP Insecticides (30.09.2026) p.44
+Pyridalyl 10%,EC,cotton,"American bollworm, Pink Bollworm, Spotted bollworm",1750,2500,ml,750,1000,7,CIB&RC MUP Insecticides (30.09.2026) p.45
+Pyridalyl 10%,EC,cotton,Bollworms,750,1000,ml,500,750,7,CIB&RC MUP Insecticides (30.09.2026) p.44
+Pyrifluinazon 20%,WG,cotton,White fly (Bemisia tabaci),375,500,g,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.44
+Pyrifluquinazon 6% + Buprofezin 30%,SC,cotton,Whiteflies and Jassids,1000,1000,ml,500,500,14,CIB&RC MUP Insecticides (30.09.2026) p.83
+Pyriproxyfen 10%,EC,cotton,Whitefly,1000,1000,ml,500,500,31,CIB&RC MUP Insecticides (30.09.2026) p.44
+Pyriproxyfen 10%,EW,cotton,"Whitefly (Bemisia tabaci), Jassid (Amrasca biguttula) and thrips (Thrips tabaci)",1000,2500,ml,500,500,38,CIB&RC MUP Insecticides (30.09.2026) p.44
+Pyriproxyfen 10% + Bifenthrin 10%,EC,cotton,Whitefly,600,600,ml,500,500,19,CIB&RC MUP Insecticides (30.09.2026) p.84
+Pyriproxyfen 5% + Diafenthiuron 25%,SE,cotton,"Whitefly (Bemisia tabaci), Thrips (Thrips tabaci), Jassid (Amrasca biguttula biguttula), Aphid (Aphis gossypi)",1000,1250,ml,500,500,35,CIB&RC MUP Insecticides (30.09.2026) p.84
+Pyriproxyfen 5% + Fenpropathrin 15%,EC,cotton,Bollworms,500,750,ml,500,750,14,CIB&RC MUP Insecticides (30.09.2026) p.84
+Pyriproxyfen 5% + Fenpropathrin 15%,EC,cotton,Whitefly,600,600,ml,500,500,19,CIB&RC MUP Insecticides (30.09.2026) p.84
+Pyriproxyfen 8% + Dinotefuran 5% + Diafenthiuron 18%,SC,cotton,"Whitefly, Jassids, Thrips and Aphids",600,600,ml,500,500,48,CIB&RC MUP Insecticides (30.09.2026) p.84
+Pyrithiobac Sodium 10%,EC,cotton,Trianthema Spp Amaranthus Spp Chenopodium Spp Digera Spp Celosia argentia,625,750,ml,500,500,160,CIB&RC MUP Herbicides (30.09.2026) p.40
+Pyrithiobac Sodium 3.1% + Pendimethalin 34%,ZC,cotton,"Digitaria sanguinalis, Commelina benghalensis, Amaranthus viridis, Parthenium hysterophorus, Celosia argentia",1.75,2,ml,500,500,152,CIB&RC MUP Herbicides (30.09.2026) p.74
+Pyrithiobac Sodium 6% + Quizalofop-ethyl 4%,EC,cotton,Trianthema spp Digera spp Celosia argentia Dinebra retroflexa Digitaria marginata,1,1.25,ml,500,500,160,CIB&RC MUP Herbicides (30.09.2026) p.74
+Quizalofop-ethyl 5%,EC,cotton,"Echinolchloa crusgalli, Echinochloa colonum, Dinebra retroflexa Digiteria marginata",1000,1000,ml,500,500,94,CIB&RC MUP Herbicides (30.09.2026) p.41
+Spinetoram 11.7%,SC,cotton,Thrips,420,420,ml,500,1000,30,CIB&RC MUP Insecticides (30.09.2026) p.46
+Spiropidon 30% + Acetamiprid 24%,WG,cotton,"Mealy bugs (Phenococcus solenopsis, Thrips (Thips tabaci), Jassids (Amrasca devastans)",200,250,g,500,500,85,CIB&RC MUP Insecticides (30.09.2026) p.85
+Spirotetramat 11.01% + Imidacloprid 11.01%,SC,cotton,Mealy bug,625,625,ml,500,500,22,CIB&RC MUP Insecticides (30.09.2026) p.85
+Tebuconazole 50% + Trifloxystrobin 25%,WG,cotton,Alternaria leaf spot,300,300,g,500,500,28,CIB&RC MUP Fungicides (30.09.2026) p.87
+Thiamethoxam 12.6% + Lambda-cyhalothrin 9.5%,ZC,cotton,"Jassids, Aphids, Thrips, Bollworms",200,200,ml,500,500,26,CIB&RC MUP Insecticides (30.09.2026) p.86
+Thiamethoxam 25%,WG,cotton,"Jassid, Aphid, Thrips",100,100,g,500,750,21,CIB&RC MUP Insecticides (30.09.2026) p.52
+Thiamethoxam 25%,WG,cotton,Whitefly,200,200,g,500,750,21,CIB&RC MUP Insecticides (30.09.2026) p.52
+Thiophanate Methyl 70%,WP,cotton,Alternaria Leaf spot and Grey Mildew,750,1000,g,500,500,47,CIB&RC MUP Fungicides (30.09.2026) p.40
+Tolfenpyrad 15%,EC,cotton,"Aphids, Jassid s, Thrips, Whitefly",1000,1000,ml,500,500,26,CIB&RC MUP Insecticides (30.09.2026) p.53
+"2, 4-D Sodium 95%",WDG,rice,"Eclipta alba, Monochoria vaginalis, Cyperus iria, Ludwigia parviflora, Cyperus difformis",1250,1250,g,500,500,90,CIB&RC MUP Herbicides (30.09.2026) p.11
+Acephate 75%,SP,rice,"Yellow stem borer, Leaf folder, Plant Hoppers, Green leaf hopper",666,1000,g,300,500,15,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acephate 95%,SG,rice,"Stem borer, Leaf folder, Brown plant hopper",592,592,g,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acephate 97%,DF,rice,"Yellow stem borer, Leaf folder, Plant hoppers, Green leaf hopper",750,750,g,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.2
+Acetamiprid 20%,SP,rice,Brown plant hopper,50,100,g,500,600,7,CIB&RC MUP Insecticides (30.09.2026) p.3
+Anilofos 30%,EC,rice,"Echinochloa crusgalli Echinochloa colonum Cyperus difformis, Cyperus iria, Eclipta alba Ischaemum rugosum Fimbristylis sp. Marsilea quadrifoliata",1,1.5,ml,375,500,30,CIB&RC MUP Herbicides (30.09.2026) p.2
+Anilophos 2%,GR,rice,"Echinochloa crusgalli Echinochloa colonum Ischaemum rugosum Cyperus iria, Cyperus difformis, Fimbristylis sp.",20000,25000,g,0,0,30,CIB&RC MUP Herbicides (30.09.2026) p.2
+Azimsulfuron 50%,DF,rice,"Enchinochloa colonum, E. crusgalli, Cyperus spp., Fimbristylis miliacea, Ludwigia parviflora, Eclipta alba, Bergia capensis, Marsilea quadrifoliata, Ammania baccifera, Sphenoclea zeylanica",70,70,g,300,300,59,CIB&RC MUP Herbicides (30.09.2026) p.3
+Azoxystrobin 10% + Fipronil 5%,SC,rice,Sheath blight & Leaf blast,1250,1250,ml,500,500,53,CIB&RC MUP Fungicides (30.09.2026) p.48
+Azoxystrobin 12.5% + Tebuconazole 12.5%,SC,rice,Blast and Sheath blight,830,830,ml,500,500,24,CIB&RC MUP Fungicides (30.09.2026) p.51
+Azoxystrobin 12.5% + Tebuconazole 12.5%,SC,rice,sheath blight and blast,1000,1000,ml,500,500,25,CIB&RC MUP Fungicides (30.09.2026) p.51
+Azoxystrobin 14% + Epoxiconazole 9%,SC,rice,Sheath blight,750,750,ml,375,375,28,CIB&RC MUP Fungicides (30.09.2026) p.48
+Azoxystrobin 16.7% + Tricyclazole 33.3%,SC,rice,"Sheath blight, Blast, Brown spot",500,500,ml,500,500,24,CIB&RC MUP Fungicides (30.09.2026) p.53
+Azoxystrobin 18.75% + Tricyclazole 37.5%,WG,rice,"Blast (Magnaporthe grisea), Sheath blight (Thanatephorus cucumeris)",450,450,g,500,500,24,CIB&RC MUP Fungicides (30.09.2026) p.51
+Azoxystrobin 4% + Isoprothiolane 12% + Mancozeb 30%,WP,rice,sheath blight and blast,2500,2500,g,500,500,25,CIB&RC MUP Fungicides (30.09.2026) p.48
+Azoxystrobin 5.1% + Tebuconazole 9.1% + Prochloraz 18.2%,EC,rice,Blast (Pyricularia oryaze) &,1750,1750,ml,500,500,40,CIB&RC MUP Fungicides (30.09.2026) p.51
+Azoxystrobin 6% + Isoprothiolane 18% + Tebuconazole 6%,EC,rice,"Sheath blight, Blast, False smut and Dirty Panicles- Grain discoloration",1250,1250,ml,500,500,32,CIB&RC MUP Fungicides (30.09.2026) p.48
+Azoxystrobin 7.1% + Propiconazole 11.9%,SE,rice,Sheath Blight,500,500,ml,500,500,43,CIB&RC MUP Fungicides (30.09.2026) p.50
+Azoxystrobin 8.3% + Mancozeb 66.7%,WG,rice,"Sheath blight, Dirty panicle, Brown spot and Blast",1500,1500,g,500,500,23,CIB&RC MUP Fungicides (30.09.2026) p.49
+Beflubutamid 2.5%,GR,rice,"Ludwigia parviflora, Sphenoclea zeylanica, Eclipta alba, Ammannia baccifera, Cyperus difformis, Cyperus iria, Leptochloa chinensis, Echinochloa crusgalli",10000,12000,g,0,0,87,CIB&RC MUP Herbicides (30.09.2026) p.3
+Benfuracarb 3%,GR,rice,"Stem borer, Leaf folder, Brown plant hopper",33000,33000,g,0,0,20,CIB&RC MUP Insecticides (30.09.2026) p.6
+Bensulfuron Methyl 60%,DF,rice,Ammania baccifera Cyperus differmis Cyperus iria Eclipta alba Fimbristylis miliacca Ludwigia parviflora Marsilea quadrifoliata Monochoria vaginalis Alternanthera sessillis Scirpus royeli Sphenoclea zeylenica,100,100,g,300,300,71,CIB&RC MUP Herbicides (30.09.2026) p.4
+Bensulfuron Methyl 60%,DF,rice,Cyperus rotundus Cyperus diformis Ludwigia sps. Eclipla alba Echinocloa colanum Echinocloa crusgali,2000,2000,g,500,500,71,CIB&RC MUP Herbicides (30.09.2026) p.4
+Bensulfuron Methyl 60%,DF,rice,"Marsilea quadrifoliata Eclipta alba, Ammania baccifera Ludwigia parviflora Sphenoclea Zeylenica, Monochoria vaginalis, Alternanthera sessillis Cyperus iria, Cyperus difformis, Fimbristylis miliacea, Scirpus royeli",100,100,g,300,300,88,CIB&RC MUP Herbicides (30.09.2026) p.4
+Bensulfuron-Methyl 4.8% + Pretilachlor 48%,OD,rice,"Echinochloa crusgalli, Echinochloa colonum, Cynodon doctylon, Cyperus iria, Cyperus difformis, Ludwigia parviflora, Eclipta alba, Monochoria vaginalis, Ammania boccifera",1250,1250,ml,375,375,102,CIB&RC MUP Herbicides (30.09.2026) p.47
+Benzpyrimoxan 10%,SC,rice,"Brown Plant Hopper, White Backed Plant Hopper",750,1000,ml,500,500,31,CIB&RC MUP Insecticides (30.09.2026) p.6
+Beta-cyfluthrin 8.49% + Imidacloprid 19.81%,OD,rice,"Stem borer, Leaf folder",800,1000,ml,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.58
+Bifenthrin 10%,EC,rice,"Stem borer, Leaf folder, Green leaf hopper",500,500,ml,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.6
+Bifenthrin 10% + Thiamethoxam 5%,SE,rice,"Stem Borer , Leaf Folder, Gall Midge & Brown Plant Hopper",500,500,ml,500,500,39,CIB&RC MUP Insecticides (30.09.2026) p.59
+Bifenthrin 25% + Thiamethoxam 25%,WG,rice,"Stem borer, Leaf folder, Hispa, Brown plant hopper, Green leaf hopper.",200,200,g,500,500,25,CIB&RC MUP Insecticides (30.09.2026) p.59
+Bifenthrin 8.8%,CS,rice,"Stem borer, Leaf folder",500,500,ml,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.6
+Bispyribac Sodium 0.25% + Penoxsulam 0.25% + Pyrazosulfuron Ethyl 0.2%,GR,rice,"Cyperus iria, Cyperus difformis, Fimbristylis miliacea, Monochoria vaginalis, Ludwigia parviflora, Ammania baccifera, Echinochloa colona, Sphenoclea zeylanica",10000,10000,g,0,0,73,CIB&RC MUP Herbicides (30.09.2026) p.47
+Bispyribac Sodium 10%,SC,rice,"Fimbristylis miliacea, Eclipta alba, Ludwigia parviflora, Monochoria vaginalis, Alternanthera philoxeroides, Sphenoclcea zeylenica",200,250,ml,300,300,78,CIB&RC MUP Herbicides (30.09.2026) p.5
+Bispyribac Sodium 10%,SC,rice,"Ischaemum rugosum Cyperus difformis, Cyperus iria",200,250,ml,300,300,78,CIB&RC MUP Herbicides (30.09.2026) p.4
+"Bispyribac sodium 2% + 2,4-D sodium salt 54.3%",SP,rice,"Echinochloa colonum, Digitaria sanguinalis, Cyperus iria, Ammania baccifera, Alternenthera philoxeroides, Ludwigia parviflora, Marsilea quadrifolia",1250,1250,ml,500,500,79,CIB&RC MUP Herbicides (30.09.2026) p.47
+"Bispyribac sodium 2% + 2,4-D sodium salt 54.3%",SP,rice,"Echinochloa colonum, Digitariasanguinalis, Cyperus iria, Ammania baccifera, Alternenthera philoxeroides, Ludwigia parviflora, Marsilea quadrifolia",1250,1250,ml,500,500,79,CIB&RC MUP Herbicides (30.09.2026) p.47
+Bispyribac Sodium 20% + Pyrazosulfuron Ethyl 15%,WDG,rice,"Echinochloa colonum, Echinochloa crusgalli Eclipta alba, Cyperus rotundus",100,100,g,500,500,130,CIB&RC MUP Herbicides (30.09.2026) p.48
+Bispyribac Sodium 38% + Chlorimuron ethyl 2.5% + Metsulfuron Methyl 2.5%,WG,rice,"Echinochloa colonum, Cyperus difformis, Eclipta alba, Ludwigia parviflora, Sphenoclcea zaylenica, Scirpus Sp.",100,100,g,500,500,64,CIB&RC MUP Herbicides (30.09.2026) p.49
+Bispyribac Sodium 38% + Chlorimuron ethyl 2.5% + Metsulfuron Methyl 2.5%,WG,rice,"Echinochloa colonum, Cyperus difformis, Fimbristylis miliacea, Eclipta alba, Ludwigia parviflora, Sphenoclcea zaylenica, Scirpus Sp.",100,100,g,500,500,64,CIB&RC MUP Herbicides (30.09.2026) p.48
+Bispyribac Sodium 7.6% + Fenoxaprop-p-ethyl 11.4%,WG,rice,"Echinochloa colona, Cynodon dactylon, Leptochloa chinensis, Cyperus difformis, Eclipta alba",500,500,g,500,500,54,CIB&RC MUP Herbicides (30.09.2026) p.48
+Bispyribac Sodium 9.5% + Penoxsulam 7.8%,SC,rice,"Echinochloa colonum, Echinochloa crusgalli, Cynodon dactylon, Ludwigia parviflora, Ammania baccifera, Eclipta alba, Sphenoclea zeylanica, Alternenthera philoxeroides, Monochoria vaginalis, Cyperus iria",250,250,ml,500,500,78,CIB&RC MUP Herbicides (30.09.2026) p.48
+Bispyribac-Sodium 15% + Metsulfuron-methyl 2.4% + Chlorimuron ethyl 3.6%,OD,rice,"Echinochloa colona, Echinochloa crusgalli, Cyperus iria, Fimbristylis miliacea, Ludwigia parviflora",175,175,ml,375,375,81,CIB&RC MUP Herbicides (30.09.2026) p.48
+Bispyribac-sodium 25% + Metsulfuron-methyl 4% + Pyrazosulfuron-ethyl 20%,WP,rice,"Echinochloa colona, Leptochloa chinensis, Cyperus iria, Ludwigia parviflora, Eclipta alba, Cyanotis axillaris, Marsilea quadrifolia",100,100,g,300,300,78,CIB&RC MUP Herbicides (30.09.2026) p.48
+Bixlozone 4%,GR,rice,"Echinochloa colonum, Echinochloa crus-galli, Leptochloa chinensis",12500,12500,g,0,0,108,CIB&RC MUP Herbicides (30.09.2026) p.6
+Buprofezin 15% + Acephate 35%,WP,rice,"Brown plant hopper, White backed plant hopper",1250,1250,g,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.59
+Buprofezin 20% + Acephate 50%,WP,rice,"Stem Borer, Leaf folder, Brown plant hopper",1000,1000,g,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.59
+Buprofezin 9% + Acephate 24%,WP,rice,Brown plant hopper,600,600,g,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.59
+Butachlor 5%,GR,rice,"Echinochloa crusgalli, Digitaria sanguinalis, Setaria spp., Commelina benghalensis, Fimbristylis milliacea, Cyperus iria, Eleusine indica, Panicum spp., Echinochloa colonum, Eclipta alba, Cyperus difformis, Ludwigia parviflora",25000,37500,g,0,0,90,CIB&RC MUP Herbicides (30.09.2026) p.5
+Butachlor 50%,EC,rice,"Cyperus difformis Cyperus iria Echinochloa crusgalli, Echinochloa colonum, Eleusine indica, Eclipta alba, Fimbristylis miliacea, Ludwigia parviflora, Sphenoclea zeylanica",2.5,4,ml,250,500,90,CIB&RC MUP Herbicides (30.09.2026) p.5
+Carbendazim 1.92% + Mancozeb 10.08%,GR,rice,"Blast, sheath blight",12.5,12.5,g,0,0,46,CIB&RC MUP Fungicides (30.09.2026) p.55
+Carbendazim 11.57% + Tebuconazole 11.57%,SC,rice,Blast and sheath blight,800,800,ml,500,500,39,CIB&RC MUP Fungicides (30.09.2026) p.57
+Carbendazim 12% + Mancozeb 63%,WP,rice,Blast,750,750,g,750,750,57,CIB&RC MUP Fungicides (30.09.2026) p.55
+Carbendazim 25% + Flusilazole 12.5%,SE,rice,Sheath blight,800,960,ml,500,500,54,CIB&RC MUP Fungicides (30.09.2026) p.57
+Carfentrazone ethyl 40%,DF,rice,"Ludwigia parviflora Digera arevensis Phyllanthus niruri Spilanthes sp, Eclipta alba Cyperus sp.",62.5,62.5,g,300,300,102,CIB&RC MUP Herbicides (30.09.2026) p.6
+Chlorantraniliprole 0.35% + Fipronil 0.35%,GR,rice,Stem Borer (Scirpophaga incertulas) and Leaf Folder (Cnaphalocrocis medinalis),10000,10000,g,0,0,65,CIB&RC MUP Insecticides (30.09.2026) p.62
+Chlorantraniliprole 0.4% + Fipronil 0.6%,GR,rice,Stem borer (Scirpophaga incertulas) and Leaf folder (Cnaphalocrocis medinalis),10,10,ml,0,0,34,CIB&RC MUP Insecticides (30.09.2026) p.62
+Chlorantraniliprole 0.45% + Fipronil 0.5% + Emamectin Benzoate 0.18%,GR,rice,Yellow stem borer,10000,10000,g,0,0,31,CIB&RC MUP Insecticides (30.09.2026) p.63
+Chlorantraniliprole 0.5% + Thiamethoxam 1%,GR,rice,"Stem borer, Leaf folder, Brown plant hopper, Green leaf hopper",6000,6000,g,0,0,60,CIB&RC MUP Insecticides (30.09.2026) p.64
+Chlorantraniliprole 0.53% + Fipronil 0.8%,GR,rice,Rice yellow stem borer (Scirpophaga incertulas),7500,7500,g,0,0,53,CIB&RC MUP Insecticides (30.09.2026) p.62
+Chlorantraniliprole 0.6% + Thiamethoxam 1.25% + Fipronil 1.25%,GR,rice,"Rice stem borer (Scirpophaga incertulas), Leaf folder (Cnaphalocrocis medinalis)",5000,5000,g,0,0,91,CIB&RC MUP Insecticides (30.09.2026) p.61
+Chlorantraniliprole 0.64% + Tebuconazole 3% + Clothianidin 1.92%,GR,rice,Yellow Stem Borer and Sheath Blight,6250,6250,g,0,0,46,CIB&RC MUP Insecticides (30.09.2026) p.64
+Chlorantraniliprole 0.83% + Fipronil 1.33%,GR,rice,"Stem Borer (Scirpophaga incertulas), Leaf Folder (Cnaphalocrocis",5000,5000,g,0,0,49,CIB&RC MUP Insecticides (30.09.2026) p.62
+Chlorantraniliprole 7.5% + Thiamethoxam 7.5%,OD,rice,Stem borer (Scirpophaga incertulas) Whorl maggot (Hydrellia sasakii),480,480,ml,15,20,95,CIB&RC MUP Insecticides (30.09.2026) p.65
+Chlorantraniliprole 8.8% + Thiamethoxam 17.5%,SC,rice,"Stem borer, Leaf folder, Green leaf Hopper",600,600,ml,100,100,116,CIB&RC MUP Insecticides (30.09.2026) p.65
+Chlorantraniliprole 9.3% + Lambda-cyhalothrin 4.6%,ZC,rice,"Stem borer, Leaf folder & Green leaf hopper",200,250,ml,500,500,53,CIB&RC MUP Insecticides (30.09.2026) p.63
+Chlorimuron Ethyl 25%,WP,rice,"Echinochloa crusgalli, Eclipta alba, Commelina benghalensis, Chenopodium album, Cyperus rotundus, Echinochloa colonum",24,24,g,500,600,60,CIB&RC MUP Herbicides (30.09.2026) p.6
+Chlorpyrifos 1.5%,DP,rice,"Stem borer, Green leaf hopper, Brown plant hopper, Leaf folder, Gall midge, Grass hopper",25000,25000,g,0,0,7,CIB&RC MUP Insecticides (30.09.2026) p.17
+Chlorpyrifos 50%,EC,rice,"Stem borer, Leaf folder",750,800,ml,500,1000,15,CIB&RC MUP Insecticides (30.09.2026) p.17
+Chlorpyrifos 50% + Cypermethrin 5%,EC,rice,"Stem borer, Leaf folder",625,750,ml,500,700,15,CIB&RC MUP Insecticides (30.09.2026) p.65
+Chromafenozide 80%,WP,rice,"Leaf folder, Stem borer",94,125,g,500,500,32,CIB&RC MUP Insecticides (30.09.2026) p.17
+Cinmethylin 10%,EC,rice,Cyperus iria Fimbristylis milacea Monochoria vaginalis Commelina Benghalensis Echinochloa crusgalli Marsilea minuta,0.75,1,ml,500,700,110,CIB&RC MUP Herbicides (30.09.2026) p.7
+Clomazone 50%,EC,rice,"Echinochloa crusgalli Echinochloa colonum Cyperus difformis Cyperus iria, Ludwigia parviflora, Eclipta alba",0.8,1,ml,500,750,90,CIB&RC MUP Herbicides (30.09.2026) p.8
+Clothianidin 50%,WDG,rice,Brown plant hopper,20,24,g,500,500,12,CIB&RC MUP Insecticides (30.09.2026) p.17
+Copper Hydroxide 53.8%,DF,rice,"False smut, Bacterial leaf blight",1500,1500,g,500,500,10,CIB&RC MUP Fungicides (30.09.2026) p.9
+Copper Hydroxide 61.41%,WG,rice,False smut,1250,1250,g,500,500,21,CIB&RC MUP Fungicides (30.09.2026) p.9
+Copper Sulphate Pentahydrate 6%,SC,rice,Bacterial leaf blight,1000,1000,ml,500,500,21,CIB&RC MUP Fungicides (30.09.2026) p.9
+Cyantraniliprole 10% + Pymetrozine 50%,WG,rice,"Stem borer, Leaf Folder, Brown Plant Hopper",300,300,g,500,500,43,CIB&RC MUP Insecticides (30.09.2026) p.66
+Cyantraniliprole 16.9% + Lufenuron 16.9%,SC,rice,"Stem borer, Leaf folder",50,50,ml,500,500,39,CIB&RC MUP Insecticides (30.09.2026) p.66
+Cyclaniliprole 8%,SL,rice,Stem borer and Leaf Folder,437.5,500,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.20
+Cyhalofop Butyl 10%,EC,rice,(Echinochloa spp.) Barnyard grass,0.75,0.8,ml,500,600,90,CIB&RC MUP Herbicides (30.09.2026) p.8
+Cyproconazole 12.5% + Tebuconazole 12.5%,SC,rice,B light,800,1000,ml,500,500,44,CIB&RC MUP Fungicides (30.09.2026) p.60
+Deltamethrin 1.8%,EC,rice,"Stem borer, Leaf folder",625,780,ml,500,500,7,CIB&RC MUP Insecticides (30.09.2026) p.22
+Deltamethrin 11%,EC,rice,Leaf folder,150,187.5,ml,500,500,13,CIB&RC MUP Insecticides (30.09.2026) p.22
+Deltamethrin 11%,EC,rice,"Stem borer, Leaf folder, Green leaf hopper, Whorl maggot",150,150,ml,500,500,13,CIB&RC MUP Insecticides (30.09.2026) p.22
+Difenoconazole 10% + Mancozeb 50%,WDG,rice,Blast & Sheath Blight,625,625,g,500,500,33,CIB&RC MUP Fungicides (30.09.2026) p.60
+Difenoconazole 4% + Propineb 64%,DF,rice,"Sheath Blight, Brown Leaf spot, Grain Discoloration",1500,1500,g,500,500,32,CIB&RC MUP Fungicides (30.09.2026) p.61
+Difenoconazole 6% + validamycin 6%,SC,rice,Blast & Sheath Blight,1000,1000,ml,500,500,40,CIB&RC MUP Fungicides (30.09.2026) p.61
+Dinotefuran 11% + Pymetrozine 36%,WG,rice,"Brown plant hopper (Nilparvata lugens), White backed plant hoppers (Sogatella furcifera)",350,350,g,500,500,36,CIB&RC MUP Insecticides (30.09.2026) p.69
+Dinotefuran 12% + Thiamethoxam 22.5% + Pymetrozine 30%,WG,rice,"Brown planthopper, Nilaparvata lugens (Stal) White backed planthopper, Sogatella furcifera (Horvath)",350,350,g,500,500,18,CIB&RC MUP Insecticides (30.09.2026) p.69
+Dinotefuran 15% + Pymetrozine 45%,WG,rice,"Brown Plant Hopper, white Backed Plant Hopper, Green Leaf Hopper, Rice Ear Head Bug",333,333,g,500,500,24,CIB&RC MUP Insecticides (30.09.2026) p.69
+Dinotefuran 20%,SG,rice,Brown plant hopper,150,200,g,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.25
+Dinotefuran 4% + Acephate 50%,SG,rice,Brown Plant Hopper & white Backed Plant Hopper,500,500,g,500,500,28,CIB&RC MUP Insecticides (30.09.2026) p.69
+Dinotefuran 5% + Ethion 50%,EC,rice,"Brown plant hopper, White backed Plant hopper, Green leaf hopper and Leaf folder",1000,1000,ml,500,500,33,CIB&RC MUP Insecticides (30.09.2026) p.69
+Dinotefuran 70%,WG,rice,"Brown Plant Hopper, White Backed Plant Hopper and Green leaf Hopper",88,88,g,500,500,32,CIB&RC MUP Insecticides (30.09.2026) p.25
+Ediphenphos 50%,EC,rice,Blast,500,600,ml,750,1000,21,CIB&RC MUP Fungicides (30.09.2026) p.12
+Ediphenphos 50%,EC,rice,Brown leaf spot,500,600,ml,750,1000,21,CIB&RC MUP Fungicides (30.09.2026) p.12
+Ethiprole 10.7% + Pymetrozine 40%,WG,rice,Brown plant hopper & White backed plant hopper,375,425,g,375,375,27,CIB&RC MUP Insecticides (30.09.2026) p.72
+Ethiprole 40% + Imidacloprid 40%,WG,rice,Brown plant hopper,93.75,93.75,g,375,375,15,CIB&RC MUP Insecticides (30.09.2026) p.72
+Ethiprole 40% + Imidacloprid 40%,WG,rice,White backed plant hopper,125,125,g,375,375,15,CIB&RC MUP Insecticides (30.09.2026) p.72
+Ethoxysulfuron 15%,WDG,rice,"Fimbristylis miliacea, Cyperus iria, Cyperus difformis, Scirpus sp., Eclypta alba, Marsilea quadrifoliata, Ammania baccifera, Monochoria vaginallis",83.3,100,g,500,500,110,CIB&RC MUP Herbicides (30.09.2026) p.14
+Fenobucarb 20% + Buprofezin 5%,SE,rice,"Brown plant hopper, Green leaf hopper",2000,2000,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.72
+Fenobucarb 22.5% + Buprofezin 11.25% + Acephate 2.5%,ME,rice,"Brown plant hopper, Green leaf hopper & White Backed Plant Hopper",1750,1750,ml,500,500,25,CIB&RC MUP Insecticides (30.09.2026) p.72
+Fenobucarb 50%,EC,rice,"Brown plant hopper, Green leaf hopper",500,1500,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.28
+Fenoxaprop-p-Ethyl 5% + Chlorimuron Ethyl 0.6% + Pretilachlor 50%,ME,rice,"Echinochloa crusgalli, Cyperus difformis, Panicum repens, Eclipta alba, Fimbristylis miliacea, Ludwigia parviflora, Commelina benghalensis",1000,1000,ml,500,500,76,CIB&RC MUP Herbicides (30.09.2026) p.53
+Fenoxaprop-P-Ethyl 6% + Pyrazosulfuron Ethyl 1.5% + Pretilachlor 50%,ME,rice,"Echinochloa crusgalli, Echinochloa colonum, Ludwigia parviflora, Cyperus rotundus, Cyperus difformis, Cyperus iria, Fimbristylis miliacae, Monochoria vaginalis, Leptochloa chinensis, Panicum repens, Chenopodium album, Commelina benghalensis, Eclipta alba",1000,1000,ml,500,500,84,CIB&RC MUP Herbicides (30.09.2026) p.53
+Fenoxaprop-p-ethyl 6.7%,EC,rice,Echinochloa sp.,812.5,875,ml,375,500,61,CIB&RC MUP Herbicides (30.09.2026) p.15
+Fenoxaprop-p-ethyl 9%,DF,rice,"Echinocloa crusgalli (barnyard grass), Echinocloa colona (jungle rice)",625,625,g,500,500,65,CIB&RC MUP Herbicides (30.09.2026) p.14
+Fenoxaprop-p-ethyl 9.3%,EC,rice,"Echinochloa crusgalli, Echinochloa colona",625,625,ml,300,375,70,CIB&RC MUP Herbicides (30.09.2026) p.14
+Fenpropathrin 10%,EW,rice,Stem borer (Scirpophaga incertulas) and leaf folder (Cnaphalocrocis medinalis),1000,1000,ml,5000,5000,58,CIB&RC MUP Insecticides (30.09.2026) p.29
+Fenpropathrin 30%,EC,rice,"Yellow stem borer, Leaf folder",333,333,ml,500,500,3,CIB&RC MUP Insecticides (30.09.2026) p.28
+Fipronil 0.3%,GR,rice,"Stem borer, Brown plant hopper, Green leaf hopper Rice leaf hopper, Rice gall midge, Whorl maggot, White backed plant hopper",16670,25000,g,0,0,32,CIB&RC MUP Insecticides (30.09.2026) p.30
+Fipronil 0.6%,GR,rice,Stem borer & Leaf folder,10,10,g,0,0,65,CIB&RC MUP Insecticides (30.09.2026) p.30
+Fipronil 15% + Chlorantraniliprole 5%,SC,rice,"Stem borer, Leaf folder",500,500,ml,500,500,49,CIB&RC MUP Insecticides (30.09.2026) p.73
+Fipronil 15% + Flonicamid 15%,WDG,rice,"Brown plant hopper, green leaf hopper, stem borer and leaf folder",400,400,g,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.76
+Fipronil 18.87%,SC,rice,"Stem Borer, Leaf Folder , Brown Plant Hopper",250,250,ml,500,500,46,CIB&RC MUP Insecticides (30.09.2026) p.30
+Fipronil 4% + Thiamethoxam 4%,SC,rice,"Brown Plant Hopper, Green Leaf Hopper & White Backed Plant Hopper",1100,1100,ml,500,500,45,CIB&RC MUP Insecticides (30.09.2026) p.75
+Fipronil 40% + Imidacloprid 40%,WG,rice,"Yellow Stem Borer (Scirpophaga incertulas), Leaf Folder (Cnaphalocrocis medinalis), Brown Plant Hopper (Nilparvata lugens)",100,125,g,500,500,7,CIB&RC MUP Insecticides (30.09.2026) p.75
+Fipronil 5%,SC,rice,"Stem borer, Brown plant hopper, Green leaf hopper, Rice leaf hopper, Rice Gall midge, Whorl maggot, White backed plant hopper",1000,1500,ml,500,500,32,CIB&RC MUP Insecticides (30.09.2026) p.29
+Fipronil 5% + Buprofezin 20%,SC,rice,Brown Plant Hopper,500,500,ml,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.73
+Fipronil 80%,WG,rice,"Stem borer, Leaf folder",50,62.5,g,375,500,19,CIB&RC MUP Insecticides (30.09.2026) p.30
+Florpyrauxifen-benzyl 1.31% + Penoxsulam 2.1%,OD,rice,"Echinochloa colona, Echinochloa crusgalli, Cyperus difformis, Cyperus iria, Eclipta alba, Ludwigia parviflora, Ammania baccifera",1250,1250,ml,375,500,83,CIB&RC MUP Herbicides (30.09.2026) p.54
+Florpyrauxifen-benzyl 1.31% + Penoxsulam 2.1%,OD,rice,"Echinochloa colona, Echinochloa crusgalli, Cyperus difformis, Cyperus iria, Eclipta alba, Ludwigia parviflora, Commelina communis",1250,1250,ml,375,500,83,CIB&RC MUP Herbicides (30.09.2026) p.54
+Florpyrauxifen-benzyl 2.13% + Cyhalofop-butyl 10.64%,EC,rice,"Echinochloa colona, Echinochloa crusgalli, Leptochloa chinensis, Cyperus difformis, Cyperus iria Eclipta alba, Ludwigia parviflora, Monochoria vaginalis",1250,1500,ml,375,500,92,CIB&RC MUP Herbicides (30.09.2026) p.55
+Florpyrauxifen-benzyl 2.13% + Cyhalofop-butyl 10.64%,EC,rice,"Echinochloa colona, Echinochloa crusgalli, Leptochloa Chinensis, Cyperus rotundus, Ammannia baccifera, Eclipta alba",1250,1250,ml,375,500,67,CIB&RC MUP Herbicides (30.09.2026) p.54
+Florpyrauxifen-benzyl 2.7%,EC,rice,"Echinochloa crusgalli, Cyperus difformis, Cyperus iria, Ammania baccifera",1000,1250,ml,300,500,73,CIB&RC MUP Herbicides (30.09.2026) p.15
+Florpyrauxifen-benzyl 2.7%,EC,rice,"Echinochloa crusgalli, Echinochloa colona, Cyperus difformis Cyperus iria, Eclipta alba",1250,1500,ml,300,500,85,CIB&RC MUP Herbicides (30.09.2026) p.15
+Florpyrauxifen-benzyl 2.7%,EC,rice,Eichhornia crassipes,800,800,ml,300,500,85,CIB&RC MUP Herbicides (30.09.2026) p.15
+Flubendamide 3.5% + Hexaconazole 5%,WG,rice,"Sheath blight, Sheath rot",1000,1000,g,500,500,30,CIB&RC MUP Fungicides (30.09.2026) p.61
+Flubendiamide 0.7%,GR,rice,Stem borer,12.14,14.28,g,0,0,25,CIB&RC MUP Insecticides (30.09.2026) p.33
+Flubendiamide 19.92% + Thiacloprid 19.92%,SC,rice,"Yellow stem borer, Leaf folder",250,250,ml,500,500,33,CIB&RC MUP Insecticides (30.09.2026) p.74
+Flubendiamide 20%,WG,rice,"Stem borer, Leaf folder",125,125,g,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.32
+Flubendiamide 3.5% + Hexaconazole 5%,WG,rice,"Stem borer, Leaf folder",1000,1000,g,500,500,20,CIB&RC MUP Insecticides (30.09.2026) p.74
+Flubendiamide 39.35%,SC,rice,"Stem borer, Leaf folder",50,50,ml,375,500,40,CIB&RC MUP Insecticides (30.09.2026) p.32
+Flubendiamide 4% + Buprofezin 20%,SC,rice,"Yellow stem borer, Leaf folder, Brown plant hopper",175,175,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.73
+Flubendiamide 7.5% + Kresoxim Methyl 37.5%,SC,rice,Stem borer & Leaf folder,667,667,ml,500,500,30,CIB&RC MUP Insecticides (30.09.2026) p.74
+Flubendiamide 7.5% + Kresoxim-Methyl 37.5%,SC,rice,"Leaf & neck blast, Sheath blight",667,667,ml,500,500,30,CIB&RC MUP Fungicides (30.09.2026) p.62
+Flubendiamide 8.33% + Deltamethrin 5.56%,SC,rice,Leaf folder (Cnaphalocrocis medinalis) and Hispa (Dicladispa armigera),300,300,ml,500,500,35,CIB&RC MUP Insecticides (30.09.2026) p.74
+Flucetosulfuron 10%,WG,rice,Echinochloa colonum Echinolchloa crusgalli Digitaria sanguinalis Paspalum discichum Paspalum scrobitulatum Leersia hexandra Panicum repens Setaria glauca Dinebra retroflexa Cyperus difformis Cyperus iria Fimbristylis miliaceae Alternanthera philoxeroides Alternanthera enticul Marsilea quadrifolia Ammania baccifera Eclipta alba Eclipta prostrate Monochoria vaginalis Lindernia ciliate Ludwigia parviflora Sphenoclea zeylanica,250,250,g,500,500,90,CIB&RC MUP Herbicides (30.09.2026) p.16
+Fluindapyr 20.9% + Flutriafol 20.9%,SC,rice,"Sheath blight, False smut & Dirty panicle",416.6,500,ml,500,500,32,CIB&RC MUP Fungicides (30.09.2026) p.62
+Fluopyram 17.7% + Tebuconazole 17.7%,SC,rice,"False smut, Dirty panicle",550,550,g,500,500,22,CIB&RC MUP Fungicides (30.09.2026) p.63
+Flupyrimin 10%,SC,rice,Brown Plant Hopper (Nilparvata lugens),750,1000,ml,500,500,7,CIB&RC MUP Insecticides (30.09.2026) p.34
+Flupyrimin 2%,GR,rice,"Stem Borer, Brown Plant Hopper",5000,7500,g,0,0,77,CIB&RC MUP Insecticides (30.09.2026) p.34
+Flusilazole 40%,EC,rice,Sheath blight,300,300,ml,500,500,24,CIB&RC MUP Fungicides (30.09.2026) p.12
+Flutriafol 23%,SC,rice,Sheath blight &,600,600,ml,500,500,24,CIB&RC MUP Fungicides (30.09.2026) p.13
+Fluxapyroxad 9.81% + Azoxystrobin 16.36%,SC,rice,Sheath blight,625,750,ml,500,500,33,CIB&RC MUP Fungicides (30.09.2026) p.65
+Hexaconazole 0.5%,GR,rice,Sheath blight & Sheath rot,10000,10000,g,0,0,38,CIB&RC MUP Fungicides (30.09.2026) p.13
+Hexaconazole 4% + Carbendazim 16%,SC,rice,"Sheath blight, and Blast",750,750,ml,400,500,40,CIB&RC MUP Fungicides (30.09.2026) p.66
+Hexaconazole 4% + Zineb 68%,WP,rice,"Sheath Blight, Brown Spot, Blast , Grain discoloration",1000,1250,g,500,500,34,CIB&RC MUP Fungicides (30.09.2026) p.66
+Hexaconazole 5%,EC,rice,"Blast, Sheath blight",1000,1000,ml,500,500,40,CIB&RC MUP Fungicides (30.09.2026) p.13
+Hexaconazole 5% + Validamycin 2.5%,SC,rice,Blast &Sheath blight,1000,1000,ml,500,500,22,CIB&RC MUP Fungicides (30.09.2026) p.66
+Imazosulfuron 1% + Pretilachlor 8%,GR,rice,"Echinochloa colonum,Leptochloa chinensis,Cyperus iria,Cyperus difformis,Ammania baccifera,Blumea lacera",7.5,7.5,g,0,0,92,CIB&RC MUP Herbicides (30.09.2026) p.61
+Imidacloprid 17.1%,SL,rice,"Brown Plant Hopper, White Backed Plant Hopper and Green Leaf Hopper",300,300,ml,500,500,39,CIB&RC MUP Insecticides (30.09.2026) p.37
+Imidacloprid 70%,WG,rice,"Brown plant hoppers, White backed plant hoppers",30,35,g,300,375,7,CIB&RC MUP Insecticides (30.09.2026) p.35
+Indoxacarb 10% + Thiamethoxam 10%,WG,rice,"Brown plant hopper, yellow stem borer and leaf folder",500,500,g,50,50,14,CIB&RC MUP Insecticides (30.09.2026) p.78
+Indoxacarb 14.5%,SC,rice,"Yellow Stem Borer (Scirpophaga incertulas), Leaf Folder (Cnaphalocrosis medinalis)",200,333,ml,500,500,37,CIB&RC MUP Insecticides (30.09.2026) p.37
+Indoxacarb 15.8%,EC,rice,"Leaf folder (Cnephalocrosis medinalis), Green Semilooper, Stem fly",200,200,ml,500,500,14,CIB&RC MUP Insecticides (30.09.2026) p.37
+Ipflufenoquin 10% + Azoxystrobin 22.5%,WG,rice,Leaf & Neck Blast (pyricularia oryzae) & grain discolouration,350,350,g,500,500,34,CIB&RC MUP Fungicides (30.09.2026) p.68
+Ipflufenoquin 20%,SC,rice,Leaf blast & Neck blast (Magnaporthe oryzae),250,300,ml,500,500,28,CIB&RC MUP Fungicides (30.09.2026) p.68
+Iprodione 25% + Carbendazim 25%,WP,rice,"Sheath blight, Blast",500,500,g,500,500,30,CIB&RC MUP Fungicides (30.09.2026) p.68
+Iprodione 50%,WP,rice,Sheath blight,2250,2250,g,750,750,35,CIB&RC MUP Fungicides (30.09.2026) p.15
+Isoprothiolane 28% + Fipronil 5%,EC,rice,"Stem borer, Brown plant hopper, Green leaf hopper, Whorl maggot",1000,1000,ml,500,500,58,CIB&RC MUP Insecticides (30.09.2026) p.78
+Isoprothiolane 40%,EC,rice,Blast,750,750,ml,500,1000,60,CIB&RC MUP Fungicides (30.09.2026) p.15
+Kasugamycin 1% + Tebuconazole 14% + Kresoxim methyl 20%,SC,rice,"Leaf & Panicle blast, Sheath blight, Bacterial leaf blight and Grain discoloration",1000,1250,ml,500,500,30,CIB&RC MUP Fungicides (30.09.2026) p.70
+Kasugamycin 3%,SL,rice,Blast,1000,1500,ml,750,1000,30,CIB&RC MUP Fungicides (30.09.2026) p.15
+Kasugamycin 6% + Thifluzamide 26%,SC,rice,Blast & Sheath blight,300,345,ml,500,500,17,CIB&RC MUP Fungicides (30.09.2026) p.70
+Kitazin 17%,GR,rice,Blast,3000,3000,g,0,0,15,CIB&RC MUP Fungicides (30.09.2026) p.15
+Kresoxim-methyl 40% + Hexaconazole 8%,WG,rice,"Sheath blight, Leaf blast, Neck blast",500,500,g,500,500,22,CIB&RC MUP Fungicides (30.09.2026) p.70
+Kresoxim-methyl 44.3%,SC,rice,"Blast, Sheath blight",500,500,ml,500,500,30,CIB&RC MUP Fungicides (30.09.2026) p.16
+Lambda cyhalothrin 24%,WDG,rice,"Yellow stem borer (Scirpophaga incertulas), Leaf folder (Cnaphalocrocis medinalis) Brown planthopper (Nilaparvata lugens)",52,52,g,500,500,29,CIB&RC MUP Insecticides (30.09.2026) p.39
+Mancozeb 10.16% + Thiophanate Methyl 10.16% + Thiamethoxam 20.32%,FS,rice,Sheath blight and,300,300,ml,500,500,15,CIB&RC MUP Fungicides (30.09.2026) p.73
+Mancozeb 50% + Thiophanate methyl 25%,WG,rice,Sheath blight and Brown leaf spot,1500,1500,g,500,500,34,CIB&RC MUP Fungicides (30.09.2026) p.72
+Mancozeb 52.6% + Hexaconazole 2.4%,WG,rice,"Blast, Sheath blight, Brown spot, Dirty panicle disease",2000,2000,g,500,500,33,CIB&RC MUP Fungicides (30.09.2026) p.71
+Mancozeb 60% + Picoxystrobin 6% + Thifluzamide 5.5%,WG,rice,"Sheath blight, Leaf and Neck Blast, False smut and Grain discoloration/dirty panicle",1500,1750,g,500,500,28,CIB&RC MUP Fungicides (30.09.2026) p.72
+Mancozeb 68% + Hexaconazole 4%,WG,rice,"Blast, Sheath Blight, Brown spot, Grain discoloration",1250,1250,g,500,500,30,CIB&RC MUP Fungicides (30.09.2026) p.72
+Mefentrifluconazole 12% + Thifluzamide 18%,SC,rice,"Brown spot, Sheath",500,500,ml,500,500,34,CIB&RC MUP Fungicides (30.09.2026) p.73
+Metamifop 10%,EC,rice,"Barnyard grass (Echinocloa spp), Sacchiolepis Dactyloctenium, Digitaria, Panicum",1000,1000,ml,350,350,87,CIB&RC MUP Herbicides (30.09.2026) p.26
+Metazosulfuron 33%,WG,rice,"Echinochloa colonum (Jungle Rice), Echinochloa crusgalli (Barnyard grass), Ammannia baccifera (Blistering Ammannia), Ludwigia parviflora (Water Primose), Eclipta alba (False Daisy), Cyperus iria (Ricefield Flatsedge)",400,400,g,500,500,99,CIB&RC MUP Herbicides (30.09.2026) p.26
+METHOXYFENOZIDE 18% + EMAMECTIN BENZOATE 1.8%,SC,rice,Stem borer (Scirpophaga incertulas) Leaf folder (Cnaphalocrocis medinalis),500,500,ml,500,500,34,CIB&RC MUP Insecticides (30.09.2026) p.79
+Metiram 70%,WG,rice,Blast and Brown spot,1500,2000,g,500,500,51,CIB&RC MUP Fungicides (30.09.2026) p.21
+Metsulfuron Methyl 10% + Chlorimuron ethyl 10%,WP,rice,"Cyperus iria, Cyperus difformis, Fimbristlylis miliaceae, Eclipta alba, Ludwigia parviflora, Cyanotis axillaries, Monocoria vaginalis, Marsilea quadrifoliata",20,20,g,300,300,90,CIB&RC MUP Herbicides (30.09.2026) p.65
+Metsulfuron Methyl 20%,WP,rice,"Cyperus rotundus, Spheanochlea spp., Fimbristylis sp. Ludwigia parviflora Marsilea quadrifoliata",20,20,g,500,600,60,CIB&RC MUP Herbicides (30.09.2026) p.30
+Metsulfuron Methyl 20%,WG,rice,Monochoria vaginalis Ludwigia parviflora Ludwigia adscendens Marselea quadrifoliata Eclipta alba Oxalis minima Dapatorium juncecum Commelina benghalensis Ammania baccifera Sphenoclea zeylanica Caesulia axillaries.,20,20,g,500,600,71,CIB&RC MUP Herbicides (30.09.2026) p.31
+Nitenpyram 25%,SP,rice,Brown Plant hoppers & White backed plant hoppers,600,600,g,500,500,37,CIB&RC MUP Insecticides (30.09.2026) p.41
+Novaluron 5.25% + Emamectin Benzoate 0.9%,SC,rice,Stem Borer (Scirpophaga incertulas),1500,1500,ml,500,500,32,CIB&RC MUP Insecticides (30.09.2026) p.80
+Novaluron 5.25% + Indoxacarb 4.5%,SC,rice,Rice leaf folder (Cnaphalocrocis medinalis),437.5,437.5,ml,500,500,40,CIB&RC MUP Insecticides (30.09.2026) p.80
+Orthosulfamuron 0.6% + Pretilachlor 6%,GR,rice,"Echinochloa colona, Cyperus iria, Cyperus difformis, Ludwigia parviflora, Eclipta alba, Monochoria vaginalis",10000,10000,g,0,0,83,CIB&RC MUP Herbicides (30.09.2026) p.79
+Orthosulfamuron 50%,WG,rice,Echinochloa spp. (Barnyard grass) Cyperus spp. (Nut grass) Scirpus spp. Ludwigia parviflora (water crest) Fimbristylis spp. (Hoora grass) Rotala spp.,150,150,g,500,500,65,CIB&RC MUP Herbicides (30.09.2026) p.31
+Oxadiargyl 1% + Pretilachlor 6%,GR,rice,"Echinochloa crusgalli, Echinochloa colona, Cyperus difformis, Eclipta alba, Ludwigia parviflora, Marsilea quadrifolia",10000,10000,g,0,0,85,CIB&RC MUP Herbicides (30.09.2026) p.65
+Oxadiargyl 6%,EC,rice,Echinochloa crusgalli Echinochloa colonum,1.66,1.66,ml,500,500,97,CIB&RC MUP Herbicides (30.09.2026) p.31
+Oxadiargyl 80%,WP,rice,"Echinochloa crusgalli E. Colonum, Cyperus iria, C. difformis, Eclipta alba, Ludwigia quadrifoliata",125,125,g,500,500,97,CIB&RC MUP Herbicides (30.09.2026) p.31
+Pencycuron 22.9%,SC,rice,Sheath blight,600,750,ml,500,500,69,CIB&RC MUP Fungicides (30.09.2026) p.23
+Pendimethalin 38.4% + Pyrazosulfuron ethyl 0.85%,ZC,rice,"Echinochloa colona (wild rice), Echinochloa crus galli (banyyard grass), Marsilea quadrifolia (comrnon water clover), Ludwigia parvifl otz (rvater crest), Cyperus dffirmis (comrnon sedge)",2000,2000,ml,375,375,86,CIB&RC MUP Herbicides (30.09.2026) p.67
+Penoxsulam 0.2% + Pretilachlor 6% + Pendimethalin 9%,GR,rice,"Echinochloa colona, Marsilea quadrifolia, Eclipta alba, Echinochloa crus-galli, Cyperus iria, Cyperus difformis, Ludwigia octovalvis, Scirpus cernuus",7500,7500,ml,0,0,86,CIB&RC MUP Herbicides (30.09.2026) p.70
+Penoxsulam 0.2% + Pretilachlor 6% + Pendimethalin 9%,GR,rice,"Grassy weeds, Broad Leave, Sedges",10,10,g,0,0,83,CIB&RC MUP Herbicides (30.09.2026) p.70
+Penoxsulam 0.97% + Butachlor 38.8%,SE,rice,"Echinochloa colonum, Echinochloa crusgalli, Cyperus iria, Cyperus difformis, Marsilia quadrifoliata, Alternanthera spp.",2000,2000,ml,750,750,60,CIB&RC MUP Herbicides (30.09.2026) p.69
+Penoxsulam 1% + Pendimethalin 24%,SE,rice,Grasses: Echinochloa colona Sedges: Cyperus iria Broad leaf weeds: Ludwigia parviflora,2250,2500,ml,500,500,100,CIB&RC MUP Herbicides (30.09.2026) p.69
+Penoxsulam 1.02% + Cyhalofop-butyl 5.1%,OD,rice,Echinochloa colona Echinochloa crusgalli Leptochloa chinesis Caesulia axillaris Cyperus difformis Cyperus spp,2000,2250,ml,300,500,60,CIB&RC MUP Herbicides (30.09.2026) p.69
+Penoxsulam 1.02% + Cyhalofop-butyl 5.1%,OD,rice,Echinochloa colona Echinochloa crusgalli Leptochloa chinesis Eleusine indica Alternanthera sessilis Caesulia axillaris Cyperus spp,2000,2250,ml,300,500,60,CIB&RC MUP Herbicides (30.09.2026) p.69
+Penoxsulam 2% + Oxadiazon 21%,SC,rice,"Echinochloa colona, Echinochloa crusgalli, Leptochloa chinensis, Cyperus iria, Cyperus difformis, Sphenoclea zeylanica, Eclipta alba",1000,1000,ml,300,300,78,CIB&RC MUP Herbicides (30.09.2026) p.69
+Penoxsulam 2.67%,OD,rice,Grasses,900,1000,ml,300,500,60,CIB&RC MUP Herbicides (30.09.2026) p.37
+Penoxsulam 9% + Pyrazosulfuron Ethyl 6%,WDG,rice,"Echinochloa colona, Echinochloa crusgalli, Panicum repens, Ammania baccifera Marsilea quadrifolia, Eclipta alba, Cyperus difformis, Cyperus iria",300,300,g,400,400,95,CIB&RC MUP Herbicides (30.09.2026) p.70
+Phosmet 50%,WP,rice,Yellow stem borer & Leaf folder,1200,1200,g,500,500,45,CIB&RC MUP Insecticides (30.09.2026) p.43
+Picoxystrobin 22.52%,SC,rice,Rice blast,600,600,ml,500,500,12,CIB&RC MUP Fungicides (30.09.2026) p.24
+Picoxystrobin 6.78% + Tricyclazole 20.33%,SC,rice,Leaf Blast & Neck Blast,1000,1000,ml,500,500,29,CIB&RC MUP Fungicides (30.09.2026) p.79
+Picoxystrobin 7.05% + Propiconazole 11.71%,SC,rice,"Sheath blight, (Rhizoctonia solani) False smut, (Ustilaginoidea virens) Dirty Panicle",1000,1000,ml,500,500,24,CIB&RC MUP Fungicides (30.09.2026) p.78
+Polyoxin D Zinc Salt 5%,SC,rice,Sheath Blight,600,600,g,500,500,0,CIB&RC MUP Fungicides (30.09.2026) p.24
+Pretilachlor 27.4% + Florpyrauxifen-benzyl 0.91%,EC,rice,"Echinochloa colona, Marsilea quadrifolia, Ludwigia parviflora, Monochoria vaginalis, Cyperus difformis, Eclipta alba",2000,2000,ml,300,300,72,CIB&RC MUP Herbicides (30.09.2026) p.71
+Pretilachlor 27.4% + Florpyrauxifen-benzyl 0.91%,EC,rice,"Echinochloa colona, Marsilea quadrifolia, Ludwigia parviflora, Monochoria Vaginalis, Cyperus difformis, Eclipta alba, Fimbristylis miliacea",2000,2000,ml,300,300,95,CIB&RC MUP Herbicides (30.09.2026) p.71
+Pretilachlor 30% + Pyrazosulfuron Ethyl 0.75%,WG,rice,"Echinochloa colona, Eleusine indica, Leptochloa chinensis, Eclipta alba, Abernanthera sessllis, Parthenium hysterophrous, Cyperus iria Cyperus difformis, Fimbristylis miliacea",2000,2000,g,375,375,113,CIB&RC MUP Herbicides (30.09.2026) p.71
+Pretilachlor 30.7%,EC,rice,Echinochloa crusgalli Echinochloa colonum Cyperus difformis Cyperus iria,1.5,2,ml,500,500,110,CIB&RC MUP Herbicides (30.09.2026) p.38
+Pretilachlor 37%,EW,rice,Echinochloa crusgalli Echinochloa colonum Cyperus difformis Cyperus iria Digitaria sanguinalis Fimbristylis miliacae Eclipta alba Ludwigia parviflora Monochoria vaginalis,1.5,1.875,ml,500,500,90,CIB&RC MUP Herbicides (30.09.2026) p.38
+Pretilachlor 50%,EC,rice,Echinochloa crusgalli Echiniochloa colonum Cyperus difformis Cyperus iria Fimbristylis miliacae Eclipta alba Ludwigia parviflora Monochoria vaginalis Leptochloa chinensis Panicum repens,1,1.5,ml,500,700,75,CIB&RC MUP Herbicides (30.09.2026) p.38
+Pretilachlor 6% + Pyrazosulfuron Ethyl 0.15%,GR,rice,"Echinochloa Colonum Echinochloa Crusagalli Ludwigia parviflora, Eclipta alba, Leptochola chinensis, Monochoria vaginalis, Cyperus difformis, Cyperus iria, Fimbristylis miliaceae",10000,10000,g,0,0,83,CIB&RC MUP Herbicides (30.09.2026) p.70
+Prochloraz 23.5% + Tricyclazole 20%,SE,rice,Blast disease,1000,1000,ml,500,500,28,CIB&RC MUP Fungicides (30.09.2026) p.80
+Prochloraz 34.8% + Propiconazole 7.8%,EC,rice,"Grain discoloration (Fungal complex i.e. Curvularia sp., Sarocladium oryza e, Phoma sp.",1000,1000,ml,500,500,15,CIB&RC MUP Fungicides (30.09.2026) p.79
+Prochloraz 39.6%,EC,rice,Blast,1000,1000,ml,500,500,26,CIB&RC MUP Fungicides (30.09.2026) p.24
+Propanil 35%,EC,rice,"Barnyard grass (Echinochloa crusgalli, E. colonum), Nut grass (Cyperus difformis, C. iria)",5.8,8.5,ml,400,600,90,CIB&RC MUP Herbicides (30.09.2026) p.39
+Propanil 35.1% + Penoxsulam 0.9%,SC,rice,"Grasses: Jungle grass (Echinochloa colona), Red sprangle top (Leptochloa chinensis), Guinea grass (Panicum maximum), Broad Leaf Weeds: Monarch redstem (Ammania bacifera), Water crest (Ludwigia parviflora), False daisy (Eclipta alba), Sedges: Ricefield flatsedge (Cyperus iria) Common sedge (Cyperus difformis), Hoorah grass (Fimbristylis miliacea)",3000,3000,ml,450,450,10,CIB&RC MUP Herbicides (30.09.2026) p.73
+Propanil 35.1% + Penoxsulam 0.9%,SC,rice,"Rice (Transplanted) Grasses: Jungle grass (Echinochloa colona), Red sprangle top (Leptochloa chinensis), Guinea grass (Panicum maximum), Broad Leaf Weeds: Monarch redstem (Ammania bacifera), Water crest (Ludwigia parviflora), Sedges: Ricefield flatsedge (Cyperus iria) Common sedge (Cyperus difformis), Hoorah grass (Fimbristylis miliacea)",3000,3000,ml,450,450,7,CIB&RC MUP Herbicides (30.09.2026) p.73
+Propanil 60% + Propyrisulfuron 2%,WG,rice,"Broad leaved Weeds Eclipta alba (false daisy), Ammania baccifera (monarch redstem), Grasses Echinochloa colona (wild rice), Leptochloa chinensis(red sprangle top), Echinochloa crusgalli(banyyard grass), Sedges Cyperus iria (umbrella sedge), Cyperus difformis (common sedge) Fimbristylis miliacea (hoorah grass)",2500,2500,g,450,450,77,CIB&RC MUP Herbicides (30.09.2026) p.73
+Propanil 60% + Propyrisulfuron 2%,WG,rice,"Broad leaved Weeds Eclipta alba (false daisy), Ludwigia parviflora (water crest), Ammania baccifera (monarch redstem), Grasses Echinochloa colona (wild rice), Leptochloa chinensis (red sprangle top), Echinochloa crusgalli (banyyard grass), Sedges Cyperus iria (umbrella sedge), Cyperus difformis (common sedge) Fimbristylis miliacea (hoorah grass)",2500,2500,g,450,450,99,CIB&RC MUP Herbicides (30.09.2026) p.72
+Propanil 80%,DF,rice,"Echinochloa colonum (wild rice), Echinochloa crusgalli (barnyard grass), Panicum repens (bullet grass), Brachiaria mutica (para grass), Digitaria sanguinalis (hairy crabgrass), Leptochloa chinensis (red sprangletop), Eclipta alba (False daisy), Commelina spp., Ludwigia parviflora (water crest), Cyperus spp.",2500,3750,g,375,375,84,CIB&RC MUP Herbicides (30.09.2026) p.40
+Propiconazole 10.7% + Tricyclazole 34.2%,SE,rice,"Sheath blight, Blast",500,700,ml,500,500,46,CIB&RC MUP Fungicides (30.09.2026) p.81
+Propiconazole 25%,EC,rice,Sheath blight (Rhizoctonia solani f.sesakii),500,500,g,750,750,30,CIB&RC MUP Fungicides (30.09.2026) p.25
+Pymetrozine 11.3% + Triflumezopyrim 1.9%,SC,rice,"Brown plant hopper, White backed plant hopper, Green leafhopper",1000,1000,ml,500,500,31,CIB&RC MUP Insecticides (30.09.2026) p.83
+Pymetrozine 25% + Thiamethoxam 17.5% + Hexaconazole 12.5%,WG,rice,"Pests: Brown Plant Hopper, White Backed Plant Hopper, Green Leaf Hopper, Yellow Stem Borer, Leaf Folder Diseases: Sheath Blight, Leaf Blast",400,400,g,500,500,19,CIB&RC MUP Insecticides (30.09.2026) p.83
+Pymetrozine 30% + Dinotefuran 10% + Pyraclostrobin 20%,WG,rice,"Brown plant hopper (Nilaparvata lugens), white backed plant hopper (Sogatella furcifera), and blast disease",375,375,g,500,500,22,CIB&RC MUP Insecticides (30.09.2026) p.83
+Pymetrozine 30% + Tebuconazole 37%,WG,rice,"Brown plant hopper (Nilaparvata lugens), and diseases viz., Sheath blight, Brown spot, Blast, and Glume discoloration (Dirty panicle)",500,500,g,500,500,33,CIB&RC MUP Insecticides (30.09.2026) p.83
+Pymetrozine 50%,WG,rice,Brown plant hopper,300,300,g,500,500,19,CIB&RC MUP Insecticides (30.09.2026) p.43
+Pyraclostrobin 10% + Fipronil 5%,SC,rice,"Yellow stem borer, Leaf folder, Brown Plant Hopper (BPH), Sheath Blight, Leaf blast",1000,1000,ml,500,500,53,CIB&RC MUP Insecticides (30.09.2026) p.83
+Pyraclostrobin 20%,WG,rice,Blast Disease,1000,1000,g,500,500,18,CIB&RC MUP Fungicides (30.09.2026) p.27
+Pyraflufen-ethyl 2.5%,EC,rice,"Echinochloa spp. (Barnyard grass), Panicum repens (Creeping panic)",750,1000,ml,500,500,78,CIB&RC MUP Herbicides (30.09.2026) p.41
+Pyrazosulfuron Ethyl 10%,WP,rice,"Cyperus Iria, Cyperus difformis, Fimbristylis miliacea, Monochoria vaginalis, Ludwigia parviflora",100,150,g,500,600,95,CIB&RC MUP Herbicides (30.09.2026) p.40
+Pyrazosulfuron Ethyl 70%,WDG,rice,"Echinichloa spp, Cyperus rotundus, Ludwigia parviflora",30,30,g,500,500,43,CIB&RC MUP Herbicides (30.09.2026) p.41
+Pyribenzoxim 5%,EC,rice,"Alternanthera sessilis, Cyperus difformis, Cyperus iria, Echinochloa colona",600,600,ml,300,300,79,CIB&RC MUP Herbicides (30.09.2026) p.40
+Pyribenzoxim 5%,EC,rice,"Alternanthera sessilis, Cyperus iria, Echinochloa colona, Parthenium hysterophorus",600,600,ml,300,300,89,CIB&RC MUP Herbicides (30.09.2026) p.40
+Pyridalyl 10%,EC,rice,"Brown plant hopper, Green leaf hopper, Leaf folder, Stem borer",1250,1500,ml,750,1000,40,CIB&RC MUP Insecticides (30.09.2026) p.45
+Pyriftalid 31% + Bensulfuron methyl 15.7%,SC,rice,"Echinochloa sp., Cyperus spp., Sphenochlea zeylanica, Ludwigia spp., Eclipta alba, Marsilea spp., Fimbristylis miliacea",375,375,ml,5,5,99,CIB&RC MUP Herbicides (30.09.2026) p.74
+Quinalphos 1.5%,DP,rice,Brown plant hopper,20000,20000,g,0,0,40,CIB&RC MUP Insecticides (30.09.2026) p.46
+Quinalphos 25%,EC,rice,Brown plant hopper,1500,1500,ml,500,1000,40,CIB&RC MUP Insecticides (30.09.2026) p.45
+Quinalphos 25%,EC,rice,Hispa/blue beetle,2000,2000,ml,500,1000,40,CIB&RC MUP Insecticides (30.09.2026) p.45
+Quinalphos 25%,EC,rice,Leaf folder,1000,1000,ml,500,1000,40,CIB&RC MUP Insecticides (30.09.2026) p.45
+Quinalphos 25%,EC,rice,Stem borer,1300,1300,ml,500,1000,40,CIB&RC MUP Insecticides (30.09.2026) p.45
+Spinetoram 5.66% + Methoxyfenozide 28.3%,SC,rice,"Stem Borer, Leaf Folder",375,400,ml,500,500,56,CIB&RC MUP Insecticides (30.09.2026) p.85
+SULFOXAFLOR 7.5% + BUPROFEZIN 15%,SC,rice,Brown Plant Hopper (BPH),800,1000,ml,500,500,26,CIB&RC MUP Insecticides (30.09.2026) p.86
+Tebuconazole 25%,WG,rice,Blast,750,750,g,500,500,10,CIB&RC MUP Fungicides (30.09.2026) p.38
+Tebuconazole 38.39%,SC,rice,Sheath Blight,436,500,ml,375,500,35,CIB&RC MUP Fungicides (30.09.2026) p.38
+Tebuconazole 50% + Trifloxystrobin 25%,WG,rice,"Sheath blight, brown leaf spot, blast and dirty panicle",1250,1250,g,500,500,21,CIB&RC MUP Fungicides (30.09.2026) p.88
+Tebuconazole 50% + Trifloxystrobin 25%,WG,rice,"Sheath blight, Leaf, Neck Blast, Glume discoloration (dirty panicle)",200,200,g,375,500,21,CIB&RC MUP Fungicides (30.09.2026) p.87
+Tembotrione 9% + Atrazine 45%,WG,rice,"Echinochloa colona, Cyperus rotundus, Digera arvensis, Commelina benghalensis",225,225,g,300,300,83,CIB&RC MUP Herbicides (30.09.2026) p.79
+Tembotrione 9% + Atrazine 45%,WG,rice,"Echinochloa colona, Echinochloa crusgalli, Cyperus rotundus, Cyperus difformis, Fimbristylis miliacea, Marsilea quadrifolia",225,225,g,300,300,83,CIB&RC MUP Herbicides (30.09.2026) p.79
+Tetraniliprole 0.4% + Fipronil 0.6%,GR,rice,Stem borer (Scirpophaga incertulas) and leaf folder (Cnaphalocrocis medinalis),10,12.5,g,0,0,65,CIB&RC MUP Insecticides (30.09.2026) p.86
+Tetraniliprole 10.08% + Thiacloprid 30.25%,SC,rice,Stem Borer and Leaf Folder,312.5,312.5,ml,500,500,43,CIB&RC MUP Insecticides (30.09.2026) p.86
+Tetraniliprole 16% + Lambda-cyhalothrin 10%,OD,rice,"Rice stem borer (Scirpophaga incertulas), Leaf folder (Cnaphalocrocis medinalis)",250,250,ml,500,500,65,CIB&RC MUP Insecticides (30.09.2026) p.78
+Thiamethoxam 25%,WG,rice,"Green leaf hopper, Thrips, Whorl Maggot",2000,2000,g,250,250,86,CIB&RC MUP Insecticides (30.09.2026) p.53
+Thiamethoxam 25%,WG,rice,"Stem borer, Gall midge, Leaf folder, White backed plant hopper, Brown plant hopper, Green leaf hopper, Thrips",100,100,g,500,750,14,CIB&RC MUP Insecticides (30.09.2026) p.52
+Thiamethoxam 75%,SG,rice,"Green leaf hopper, Brown plant hopper",150,150,g,500,500,60,CIB&RC MUP Insecticides (30.09.2026) p.52
+Thifluzamide 15% + Difenoconazole 20%,SC,rice,"Sheath blight, Brown spot, False smut and Grain discoloration",250,250,ml,500,500,27,CIB&RC MUP Fungicides (30.09.2026) p.88
+Thifluzamide 24%,SC,rice,"Sheath blight, (Rhizoctonia solani)",375,375,g,500,500,28,CIB&RC MUP Fungicides (30.09.2026) p.39
+Thifluzamide 9% + Difenoconazole 6% + Validamycin 3%,SC,rice,Blast and Sheath blight,1000,1000,ml,500,500,17,CIB&RC MUP Fungicides (30.09.2026) p.88
+Thiophanate Methyl 70%,WP,rice,"Blast( Pyriculariaoryzae) ,Sheath Rot (Rhizoctonia solani) and grain discolouration",1143,1143,ml,500,500,36,CIB&RC MUP Fungicides (30.09.2026) p.40
+Thiophanate Methyl 70%,WP,rice,Sheath blight and Blast,715,715,g,500,500,35,CIB&RC MUP Fungicides (30.09.2026) p.40
+Thiophanatemethyl 41.7%,SC,rice,"Blast, Sheath rot, Grain Discoloration",1000,1000,ml,500,500,37,CIB&RC MUP Fungicides (30.09.2026) p.40
+Thiram 75%,WS,rice,Seed born disease,25,30,g,1,1,7,CIB&RC MUP Fungicides (30.09.2026) p.41
+Triafamone 18.52%,SC,rice,"Echinochloa colona, Echinochloa crusgalli, Cyperus difformis, Eclipta alba, Dinebra retroflexa",250,250,ml,375,375,84,CIB&RC MUP Herbicides (30.09.2026) p.45
+Triafamone 18.52%,SC,rice,"Echinochloa colona, Echinochloa crusgalli, Cyperus difformis, Eclipta alba, Sphenoclea zeylanica",250,250,ml,375,375,84,CIB&RC MUP Herbicides (30.09.2026) p.45
+Tribasic Copper sulfate 34.5%,SC,rice,False smut & Bacterial leaf,2000,2000,ml,500,500,32,CIB&RC MUP Fungicides (30.09.2026) p.41
+Triflumezopyrim 10%,SC,rice,Brown plant hopper & White backed plant hopper,236,236,ml,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.53
+Triflumezopyrim 10% + Spinetoram 12%,WG,rice,"Brown Plant Hopper (Nilaparvata lugens), White Back Plant Hopper (Sogatella furcifera) Leaf Folder (Cnaphalocrosis medinalis)",250,250,g,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.88
+Triflumezopyrim 4.79% + Spinetoram 8.62%,SC,rice,"Brown Plant Hopper (Nilaparvata lugens), White Backed Plant Hopper (Sogatella furcifera), Stem borer (Scirpophaga incertulas)",500,500,ml,500,500,21,CIB&RC MUP Insecticides (30.09.2026) p.88
+Validamycin 2.8% + Propiconazole 6%,EW,rice,Rice Sheath blight (Rhizoctonia solani) & Brown spot (Helminthosporium oryzae),2000,2000,ml,375,500,17,CIB&RC MUP Fungicides (30.09.2026) p.90
+Validamycin 5% + Tebuconazole 15%,SC,rice,Sheath blight (Rhizoctonia solani) and Blast (Pyricularia oryzae) of Rice,1000,1000,ml,500,500,47,CIB&RC MUP Fungicides (30.09.2026) p.90

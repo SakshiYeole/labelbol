@@ -59,7 +59,12 @@ def get_decisions_client(config: AppConfig) -> genai.Client:
     return client
 
 
-def create_interaction(config: AppConfig, payload: dict[str, Any]) -> Any:
+def create_interaction(
+    config: AppConfig,
+    payload: dict[str, Any],
+    *,
+    api_version: str | None = None,
+) -> Any:
     """
     Invokes the Gemini Interactions API with store=False enforced.
     Uses client.interactions.create(...) when supported by the installed google-genai
@@ -69,13 +74,16 @@ def create_interaction(config: AppConfig, payload: dict[str, Any]) -> Any:
     client = get_interactions_client(config)
     interactions_api = getattr(client, "interactions", None)
     if interactions_api is not None and hasattr(interactions_api, "create"):
+        if api_version is not None:
+            return interactions_api.create(api_version=api_version, **enforced_payload)
         return interactions_api.create(**enforced_payload)
 
     # Fallback: direct Interactions REST call with store=False
     import httpx
 
+    version = api_version or "v1beta"
     resp = httpx.post(
-        "https://generativelanguage.googleapis.com/v1beta/interactions",
+        f"https://generativelanguage.googleapis.com/{version}/interactions",
         headers={
             "x-goog-api-key": config.gemini_api_key,
             "Content-Type": "application/json",

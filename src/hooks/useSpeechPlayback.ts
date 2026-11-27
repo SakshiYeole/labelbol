@@ -1,6 +1,6 @@
 /**
  * Fetches, caches and plays the spoken guidance for a result. Cached audio is
- * dropped when the result changes.
+ * dropped when the result changes or on unmount.
  */
 
 import { useEffect, useRef, useState } from 'react';
@@ -11,27 +11,31 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
   const [isLoadingAudio, setIsLoadingAudio] = useState<boolean>(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
   const [audioError, setAudioError] = useState<string | null>(null);
-  const [cachedAudioUrl, setCachedAudioUrl] = useState<string | null>(null);
+  const cachedAudioUrlRef = useRef<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
+  function cleanupAudio(): void {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (cachedAudioUrlRef.current) {
+      URL.revokeObjectURL(cachedAudioUrlRef.current);
+      cachedAudioUrlRef.current = null;
+    }
+  }
+
   useEffect(() => {
-    setCachedAudioUrl(null);
+    cleanupAudio();
     setIsPlayingAudio(false);
     setAudioError(null);
   }, [result]);
 
   useEffect(() => {
-    // Cleanup any playing audio and object URL when audio changes or component unmounts
     return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-      if (cachedAudioUrl) {
-        URL.revokeObjectURL(cachedAudioUrl);
-      }
+      cleanupAudio();
     };
-  }, [cachedAudioUrl]);
+  }, []);
 
   /**
    * Stops currently playing speech audio, if any.
@@ -57,7 +61,7 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
     setAudioError(null);
 
     try {
-      let objectUrl = cachedAudioUrl;
+      let objectUrl = cachedAudioUrlRef.current;
       if (!objectUrl) {
         setIsLoadingAudio(true);
         const res = await postSpeak({ signedSpeech: result.signedSpeech });
@@ -68,7 +72,11 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
 
         const wavBlob = await res.blob();
         objectUrl = URL.createObjectURL(wavBlob);
-        setCachedAudioUrl(objectUrl);
+        cachedAudioUrlRef.current = objectUrl;
+      }
+
+      if (audioRef.current) {
+        audioRef.current.pause();
       }
 
       const player = new Audio(objectUrl);
