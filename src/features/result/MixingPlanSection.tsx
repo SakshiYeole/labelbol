@@ -4,10 +4,10 @@
  * and optional partial last-tank amounts in a clean hairline key-value table.
  */
 
-import { getFullTanksHeading } from '../../i18n/uiStrings.ts';
-import type { LocalizedStrings } from '../../i18n/uiStrings.ts';
-import { formatNum, formatRange } from '../../lib/formatDose.ts';
-import type { DoseUnit, WaterMixingPlan } from '../../types.ts';
+import { getFullTanksHeading } from '@/i18n/uiStrings.ts';
+import type { LocalizedStrings } from '@/i18n/uiStrings.ts';
+import { formatNum, formatRange } from '@/lib/formatDose.ts';
+import type { DoseUnit, WaterMixingPlan } from '@/types.ts';
 
 export interface MixingPlanSectionProps {
   plan: WaterMixingPlan;

@@ -3,7 +3,7 @@
  * callers decide how to handle status codes and bodies.
  */
 
-import type { CalculateDoseRequest, ReadLabelRequest, SpeakRequest } from '../types.ts';
+import type { CalculateDoseRequest, ReadLabelRequest, SpeakRequest } from '@/types.ts';
 
 function postJson(url: string, body: unknown): Promise<Response> {
   return fetch(url, {

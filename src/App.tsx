@@ -9,16 +9,16 @@
  */
 
 import { useState } from 'react';
-import { InlineAlert } from './components/InlineAlert.tsx';
-import { LanguagePicker } from './components/LanguagePicker.tsx';
-import { StepIndicator } from './components/StepIndicator.tsx';
-import type { ActiveStepNumber } from './components/StepIndicator.tsx';
-import { FarmInputForm } from './features/farm-input/FarmInputForm.tsx';
-import { LabelConfirmCard } from './features/label-confirm/LabelConfirmCard.tsx';
-import { ResultView } from './features/result/ResultView.tsx';
-import { DEFAULT_PESTS, useDoseWorkflow } from './hooks/useDoseWorkflow.ts';
-import type { FlowStep } from './hooks/useDoseWorkflow.ts';
-import { getStrings } from './i18n/uiStrings.ts';
+import { InlineAlert } from '@/components/InlineAlert.tsx';
+import { LanguagePicker } from '@/components/LanguagePicker.tsx';
+import { StepIndicator } from '@/components/StepIndicator.tsx';
+import type { ActiveStepNumber } from '@/components/StepIndicator.tsx';
+import { FarmInputForm } from '@/features/farm-input/FarmInputForm.tsx';
+import { LabelConfirmCard } from '@/features/label-confirm/LabelConfirmCard.tsx';
+import { ResultView } from '@/features/result/ResultView.tsx';
+import { DEFAULT_PESTS, useDoseWorkflow } from '@/hooks/useDoseWorkflow.ts';
+import type { FlowStep } from '@/hooks/useDoseWorkflow.ts';
+import { getStrings } from '@/i18n/uiStrings.ts';
 
 type ThemeMode = 'light' | 'dark';
 

@@ -2,7 +2,7 @@
  * Display formatting for dose amounts.
  */
 
-import type { DoseUnit } from '../types.ts';
+import type { DoseUnit } from '@/types.ts';
 
 /**
  * Formats a rounded number without a trailing ".0".

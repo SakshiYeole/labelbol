@@ -4,7 +4,7 @@
  * Hindi (hi) from the top bar on any screen with a compact industrial select control.
  */
 
-import type { SupportedLanguage } from '../types.ts';
+import type { SupportedLanguage } from '@/types.ts';
 
 export interface LanguagePickerProps {
   language: SupportedLanguage;

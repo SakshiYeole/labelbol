@@ -5,9 +5,9 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
-import type { FarmInputValues } from '../features/farm-input/FarmInputForm.tsx';
-import type { ResizedPhoto } from '../lib/imageResize.ts';
-import { getMetadata, postCalculateDose, postReadLabel } from '../services/api.ts';
+import type { FarmInputValues } from '@/features/farm-input/FarmInputForm.tsx';
+import type { ResizedPhoto } from '@/lib/imageResize.ts';
+import { getMetadata, postCalculateDose, postReadLabel } from '@/services/api.ts';
 import type {
   CalculateDoseResponse,
   LabelReading,
@@ -16,7 +16,7 @@ import type {
   SignedEnvelope,
   SupportedCrop,
   SupportedLanguage,
-} from '../types.ts';
+} from '@/types.ts';
 
 export type FlowStep = 'inputs' | 'confirm' | 'result';
 

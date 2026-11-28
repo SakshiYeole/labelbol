@@ -5,12 +5,12 @@
  * advising the farmer to ask their agriculture officer, alongside signed voice playback.
  */
 
-import { InlineAlert } from '../../components/InlineAlert.tsx';
-import { useSpeechPlayback } from '../../hooks/useSpeechPlayback.ts';
-import { formatAcresLabel, formatDaysLabel } from '../../i18n/uiStrings.ts';
-import type { LocalizedStrings } from '../../i18n/uiStrings.ts';
-import { formatNum, formatRange } from '../../lib/formatDose.ts';
-import type { CalculateDoseResponse } from '../../types.ts';
+import { InlineAlert } from '@/components/InlineAlert.tsx';
+import { useSpeechPlayback } from '@/hooks/useSpeechPlayback.ts';
+import { formatAcresLabel, formatDaysLabel } from '@/i18n/uiStrings.ts';
+import type { LocalizedStrings } from '@/i18n/uiStrings.ts';
+import { formatNum, formatRange } from '@/lib/formatDose.ts';
+import type { CalculateDoseResponse } from '@/types.ts';
 import { MixingPlanSection } from './MixingPlanSection.tsx';
 
 export interface ResultViewProps {

@@ -4,8 +4,8 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
-import { postSpeak } from '../services/api.ts';
-import type { CalculateDoseResponse } from '../types.ts';
+import { postSpeak } from '@/services/api.ts';
+import type { CalculateDoseResponse } from '@/types.ts';
 
 export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: string) {
   const [isLoadingAudio, setIsLoadingAudio] = useState<boolean>(false);

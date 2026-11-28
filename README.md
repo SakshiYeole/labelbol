@@ -57,27 +57,27 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 
 ```text
 backend/                FastAPI server
-  main.py, app.py       entry point and app wiring
+  main.py, app.py       Uvicorn entry point and app wiring
   routes/               HTTP endpoints: health, labels, dose, speech, site
   services/             CSV loading, safety gate, dose math, templates, Gemini, TTS
-  models/               data shapes for the CSV tables
-  core/                 config, logger, signer, rate limiter, request guards
-src/                    React app
-  main.tsx, App.tsx     entry point and screen layout
-  features/             one folder per screen: farm-input, label-confirm, result
-  components/           shared UI: language picker, test-data banner
-  hooks/                flow state and speech playback
-  services/             calls to the backend API
-  lib/                  photo resizing and dose formatting
-  i18n/                 screen text in English, Kannada and Hindi
-  styles/               global CSS
-  types.ts              API types
-tests/                  backend tests and sample CSV fixtures (not copied into the container)
-scripts/                photo evaluation
-data/                   official CSV tables, source PDFs and label photos
+  models/               Typed data shapes for CSV tables
+  core/                 Config, redacting logger, HMAC signer, rate limiter, request guards
+src/                    React 19 + Tailwind CSS app (imports use `@/` -> `src/`)
+  main.tsx, App.tsx     Entry point, theme toggle, top bar, and step coordinator
+  features/             Feature-sliced screens: farm-input, label-confirm, result
+  components/           Shared UI: StepIndicator, PestCombobox, InlineAlert, LanguagePicker, TestDataBanner
+  hooks/                Workflow state (`useDoseWorkflow`) and audio playback (`useSpeechPlayback`)
+  services/             HTTP client boundary (`api.ts`) for `/api/*`
+  lib/                  Pure browser utilities: photo resizing and dose formatting
+  i18n/                 Screen text and unit formatters in English, Kannada, and Hindi
+  styles/               Light/dark CSS design tokens and Tailwind v4 entry
+  types.ts              Shared API request/response TypeScript types
+tests/                  Backend & PDF extraction tests plus unverified sample fixtures (excluded from Docker)
+scripts/                Offline CLIs: CIB&RC PDF extraction (`populate_cibrc_csvs.py`) and photo eval (`eval_photos.py`)
+data/                   Official CIB&RC CSV tables, source PDFs (`files/`), and label photos (`photos/`)
 ```
 
-Frontend and backend build files (`package.json`, `vite.config.ts`, `pyproject.toml`, `Dockerfile`) stay at the repo root.
+Frontend and backend build files (`package.json`, `vite.config.ts`, `tsconfig.json`, `pyproject.toml`, `Dockerfile`) stay at the repository root so both AI Studio Build and single-container Cloud Run deployments work cleanly.
 
 ---
 

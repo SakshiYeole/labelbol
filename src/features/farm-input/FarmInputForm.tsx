@@ -8,13 +8,13 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent, FormEvent } from 'react';
-import { InlineAlert } from '../../components/InlineAlert.tsx';
-import { PestCombobox } from '../../components/PestCombobox.tsx';
-import { formatAcresLabel } from '../../i18n/uiStrings.ts';
-import type { LocalizedStrings } from '../../i18n/uiStrings.ts';
-import { resizeLabelPhoto } from '../../lib/imageResize.ts';
-import type { ResizedPhoto } from '../../lib/imageResize.ts';
-import type { SupportedCrop } from '../../types.ts';
+import { InlineAlert } from '@/components/InlineAlert.tsx';
+import { PestCombobox } from '@/components/PestCombobox.tsx';
+import { formatAcresLabel } from '@/i18n/uiStrings.ts';
+import type { LocalizedStrings } from '@/i18n/uiStrings.ts';
+import { resizeLabelPhoto } from '@/lib/imageResize.ts';
+import type { ResizedPhoto } from '@/lib/imageResize.ts';
+import type { SupportedCrop } from '@/types.ts';
 
 const PLOT_PRESETS = [0.5, 1, 2, 5];
 const TANK_PRESETS = [10, 15, 16, 20];

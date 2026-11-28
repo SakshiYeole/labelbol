@@ -5,9 +5,9 @@
  * composition text. Strictly forbids manual editing—only Confirm or Retake Photo.
  */
 
-import { InlineAlert } from '../../components/InlineAlert.tsx';
-import type { LocalizedStrings } from '../../i18n/uiStrings.ts';
-import type { LabelReading } from '../../types.ts';
+import { InlineAlert } from '@/components/InlineAlert.tsx';
+import type { LocalizedStrings } from '@/i18n/uiStrings.ts';
+import type { LabelReading } from '@/types.ts';
 
 export interface LabelConfirmCardProps {
   strings: LocalizedStrings;

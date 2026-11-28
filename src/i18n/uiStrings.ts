@@ -10,7 +10,7 @@ import type {
   RefusalReasonCode,
   SupportedCrop,
   SupportedLanguage,
-} from '../types.ts';
+} from '@/types.ts';
 
 export interface LocalizedStrings {
   appSubtitle: string;
