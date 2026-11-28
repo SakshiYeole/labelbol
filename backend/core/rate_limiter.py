@@ -82,7 +82,11 @@ class RateLimiter:
             )
             return JSONResponse(
                 status_code=429,
-                content={"error": "Instance hourly request limit reached. Please try again later."},
+                content={
+                    "error": "Instance hourly request limit reached. Please try again later.",
+                    "errorCode": "rate_limited",
+                    "retryable": True,
+                },
                 headers={"Retry-After": str(retry_after_sec)},
             )
 
@@ -100,7 +104,11 @@ class RateLimiter:
             )
             return JSONResponse(
                 status_code=429,
-                content={"error": "Too many requests. Please wait a moment and try again."},
+                content={
+                    "error": "Too many requests. Please wait a moment and try again.",
+                    "errorCode": "rate_limited",
+                    "retryable": True,
+                },
                 headers={"Retry-After": str(retry_after_sec)},
             )
 

@@ -1,8 +1,8 @@
 # Stage 1: Build React SPA into dist/
 FROM node:22-slim AS frontend-builder
 WORKDIR /app
-COPY package.json ./
-RUN npm install
+COPY package.json package-lock.json ./
+RUN npm ci
 COPY index.html tsconfig.json vite.config.ts ./
 COPY src/ ./src/
 RUN npm run build
@@ -13,8 +13,8 @@ WORKDIR /app
 
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
-COPY pyproject.toml ./
-RUN uv sync --no-dev
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
 
 COPY backend/ ./backend/
 COPY data/ ./data/

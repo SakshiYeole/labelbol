@@ -20,6 +20,58 @@ from backend.models.dataset import ApprovedUseRow, BannedRow, LoadedDataset
 from backend.services.csv_loader import normalize_token
 
 _NUMBER_RE = re.compile(r"\d+(?:\.\d+)?")
+_PAREN_ALIAS_RE = re.compile(r"\(([^)]+)\)")
+
+# Explicit spelling equivalents found across Indian CIB&RC PDFs and bottle labels
+_SPELLING_EQUIVALENTS: tuple[tuple[str, str], ...] = (
+    ("chlorpyriphos", "chlorpyrifos"),
+    ("dichlorovos", "dichlorvos"),
+    ("dicohlro", "dichloro"),
+    ("sulphate", "sulfate"),
+    ("sulphamate", "sulfamate"),
+    ("nicotin sulfate", "nicotine sulfate"),
+)
+
+
+def _canonicalize_chemical_spelling(token: str) -> str:
+    """Applies narrow, verified CIB&RC chemical spelling normalizations."""
+    result = normalize_token(token)
+    for src, dst in _SPELLING_EQUIVALENTS:
+        result = result.replace(src, dst)
+    return result
+
+
+def _expand_banned_terms(banned_name: str) -> list[str]:
+    """
+    Expands a banned.csv entry into searchable whole-word terms, handling slash
+    alternatives (e.g. 'Thiodemeton / Disulfoton') and parenthetical chemical
+    aliases (e.g. 'Lindane (Gamma-HCH)', 'Dicohlro Diphenyl Trichloroethane (DDT)').
+    """
+    terms: list[str] = []
+    seen: set[str] = set()
+
+    def _add(raw_term: str) -> None:
+        cleaned = normalize_token(raw_term).strip("() ")
+        if len(cleaned) >= 3 and cleaned not in seen:
+            seen.add(cleaned)
+            terms.append(cleaned)
+
+    _add(banned_name)
+    for alias in _PAREN_ALIAS_RE.findall(banned_name):
+        _add(alias)
+    without_parens = _PAREN_ALIAS_RE.sub(" ", banned_name)
+    _add(without_parens)
+    if "/" in without_parens:
+        for part in without_parens.split("/"):
+            _add(part)
+    return terms
+
+
+def _whole_word_match(haystack: str, needle: str) -> bool:
+    if not haystack or not needle:
+        return False
+    pattern = re.compile(rf"(?<![a-z0-9]){re.escape(needle)}(?![a-z0-9])", re.IGNORECASE)
+    return bool(pattern.search(haystack))
 
 
 @dataclass(frozen=True)
@@ -33,17 +85,24 @@ class SafetyCheckOutcome:
 
 def contains_whole_word_ingredient(candidate_ingredient_name: str, banned_name: str) -> bool:
     """
-    Checks whether banned_name appears as a whole word (or whole-word phrase)
-    inside candidate_ingredient_name, case-insensitively.
-    Example: "Phorate" does NOT match "Acephate", while "Paraquat Dichloride"
-    matches "Paraquat dichloride" and "2,4, 5-T" matches "2,4, 5-T".
+    Checks whether banned_name (or any slash/parenthetical alias or verified
+    spelling variant such as Chlorpyrifos/Chlorpyriphos) appears as a whole word
+    or whole-word phrase inside candidate_ingredient_name, case-insensitively.
+    Example: "Phorate" does NOT match "Acephate", while "Chlorpyrifos" matches
+    "Chlorpyriphos" and "DDT" matches "Dicohlro Diphenyl Trichloroethane (DDT)".
     """
     norm_candidate = normalize_token(candidate_ingredient_name)
-    norm_banned = normalize_token(banned_name)
-    if not norm_candidate or not norm_banned:
+    canon_candidate = _canonicalize_chemical_spelling(candidate_ingredient_name)
+    if not norm_candidate or not normalize_token(banned_name):
         return False
-    pattern = re.compile(rf"(?<![a-z0-9]){re.escape(norm_banned)}(?![a-z0-9])", re.IGNORECASE)
-    return bool(pattern.search(norm_candidate))
+
+    for term in _expand_banned_terms(banned_name):
+        if _whole_word_match(norm_candidate, term):
+            return True
+        canon_term = _canonicalize_chemical_spelling(term)
+        if _whole_word_match(canon_candidate, canon_term):
+            return True
+    return False
 
 
 def is_ingredient_present_in_composition_text(

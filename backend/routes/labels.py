@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 
 from backend.core.config import AppConfig
 from backend.core.logger import log_error, log_function_call
-from backend.core.request_guards import maybe_await, read_json_body
+from backend.core.request_guards import read_json_body, run_sync_or_async
 from backend.core.signer import sign_payload
 from backend.services.gemini_errors import classify_gemini_error
 
@@ -86,7 +86,7 @@ def build_router(
             )
 
         try:
-            reading = await maybe_await(run_label_reader(config, raw_base64, mime_type))
+            reading = await run_sync_or_async(run_label_reader, config, raw_base64, mime_type)
             signed_reading = sign_payload(
                 domain="label-reading",
                 payload=reading,

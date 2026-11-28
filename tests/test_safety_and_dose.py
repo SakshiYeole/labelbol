@@ -65,6 +65,13 @@ def test_whole_word_banned_matcher_without_false_substring_hits() -> None:
     assert contains_whole_word_ingredient("Paraquat dichloride", "Paraquat Dichloride") is True
     assert contains_whole_word_ingredient("2,4, 5-T", "2,4, 5-T") is True
     assert contains_whole_word_ingredient("2,4-D Ethyl Ester", "2,4, 5-T") is False
+    # Verified CIB&RC spelling variants and aliases
+    assert contains_whole_word_ingredient("Chlorpyrifos", "Chlorpyriphos") is True
+    assert contains_whole_word_ingredient("Chlorpyriphos", "Chlorpyrifos") is True
+    assert contains_whole_word_ingredient("Dichlorvos", "Dichlorovos") is True
+    assert contains_whole_word_ingredient("DDT", "Dicohlro Diphenyl Trichloroethane (DDT)") is True
+    assert contains_whole_word_ingredient("Disulfoton", "Thiodemeton / Disulfoton") is True
+    assert contains_whole_word_ingredient("Gamma-HCH", "Lindane (Gamma-HCH)") is True
 
     fixture_dataset = load_csv_dataset("tests/fixtures")
     assert fixture_dataset.ready is True

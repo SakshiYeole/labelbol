@@ -111,6 +111,8 @@ def test_per_ip_limit_reads_real_cloud_run_xff_hop_and_ignores_spoofed_prefixes(
     # 3rd request from real IP 203.0.113.50 within same minute must 429 despite spoofed prefix
     r3 = client.get("/api/metadata", headers={"X-Forwarded-For": "3.3.3.3, 203.0.113.50"})
     assert r3.status_code == 429
+    assert r3.json()["errorCode"] == "rate_limited"
+    assert r3.json()["retryable"] is True
 
     # Different real client IP still succeeds
     r_other = client.get("/api/metadata", headers={"X-Forwarded-For": "198.51.100.9"})
@@ -154,6 +156,7 @@ def test_restricted_paths_return_404_and_is_test_data_reflects_data_dir() -> Non
 
     for blocked in [
         "/data/banned.csv",
+        "http://testserver//data/banned.csv",
         "/data/photos/sample.jpg",
         "/public/assets/aistudio/paraquat-24sl-sumax_547402db.jpg",
         "/assets/aistudio/paraquat-24sl-sumax_547402db.jpg",

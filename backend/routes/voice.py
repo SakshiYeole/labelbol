@@ -15,7 +15,7 @@ from fastapi.responses import JSONResponse
 
 from backend.core.config import AppConfig
 from backend.core.logger import log_error, log_function_call
-from backend.core.request_guards import maybe_await, read_json_body
+from backend.core.request_guards import read_json_body, run_sync_or_async
 from backend.services.csv_loader import list_pests_by_crop, load_csv_dataset
 from backend.services.gemini_errors import classify_gemini_error
 
@@ -66,7 +66,9 @@ def build_router(
 
     @router.post("/api/parse-voice")
     async def parse_voice(request: Request) -> JSONResponse:
-        body, err_resp = await read_json_body(request, config)
+        body, err_resp = await read_json_body(
+            request, config, max_upload_bytes=config.max_voice_upload_bytes
+        )
         if err_resp is not None or body is None:
             return err_resp  # type: ignore[return-value]
 
@@ -121,8 +123,8 @@ def build_router(
         pests_by_crop = list_pests_by_crop(dataset.approved_rows)
 
         try:
-            parsed = await maybe_await(
-                run_voice_parser(config, raw_base64, normalized_mime, language, pests_by_crop)
+            parsed = await run_sync_or_async(
+                run_voice_parser, config, raw_base64, normalized_mime, language, pests_by_crop
             )
             return JSONResponse(status_code=200, content={"parsed": parsed})
         except Exception as exc:

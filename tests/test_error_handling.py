@@ -174,17 +174,20 @@ def test_all_gemini_routes_return_structured_503_on_high_demand():
     assert body_speak["retryable"] is True
 
 
-def test_unhandled_exception_returns_structured_json_500():
+def test_unhandled_exception_returns_structured_json_500(monkeypatch):
     """Verifies unexpected server errors return structured JSON 500 instead of plain text."""
+    from backend.routes import health as health_route
+
     config = _test_config()
     app = create_app(config)
 
-    @app.get("/api/test-boom")
-    async def boom() -> dict[str, Any]:
+    def _boom(_data_dir: str) -> Any:
         raise ZeroDivisionError("boom")
 
+    monkeypatch.setattr(health_route, "load_csv_dataset", _boom)
+
     client = TestClient(app, raise_server_exceptions=False)
-    res = client.get("/api/test-boom")
+    res = client.get("/api/metadata")
     assert res.status_code == 500
     assert "application/json" in res.headers.get("content-type", "")
     body = res.json()

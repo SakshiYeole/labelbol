@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse, Response
 
 from backend.core.config import AppConfig
 from backend.core.logger import log_error, log_function_call
-from backend.core.request_guards import maybe_await, read_json_body
+from backend.core.request_guards import read_json_body, run_sync_or_async
 from backend.core.signer import verify_signed_payload
 from backend.services.gemini_errors import classify_gemini_error
 from backend.services.tts_service import SpeechSignatureError
@@ -55,7 +55,9 @@ def build_router(
             )
 
         try:
-            wav_bytes = await maybe_await(run_tts_synthesizer(config, signed_speech, get_now_ms()))
+            wav_bytes = await run_sync_or_async(
+                run_tts_synthesizer, config, signed_speech, get_now_ms()
+            )
             return Response(
                 content=wav_bytes,
                 status_code=200,

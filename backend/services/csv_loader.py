@@ -38,6 +38,12 @@ APPROVED_HEADERS = [
 BANNED_HEADERS = ["ingredient", "status", "note", "source"]
 
 _INGREDIENT_SPEC_RE = re.compile(r"^(.+?)\s+(\d+(?:\.\d+)?)\s*%$")
+_DATASET_CACHE: dict[str, tuple[tuple[int, int, int, int], LoadedDataset]] = {}
+
+
+def clear_csv_cache() -> None:
+    """Clears the in-memory CSV dataset cache."""
+    _DATASET_CACHE.clear()
 
 
 def normalize_token(raw: str) -> str:
@@ -85,9 +91,11 @@ def parse_ingredients_cell(cell: str) -> list[ParsedIngredientSpec]:
 
 
 def load_csv_dataset(data_dir: str) -> LoadedDataset:
-    """Loads and validates approved_uses.csv and banned.csv from data_dir."""
-    log_function_call("load_csv_dataset", {"dataDir": data_dir})
-
+    """
+    Loads and validates approved_uses.csv and banned.csv from data_dir.
+    Caches the parsed LoadedDataset in memory keyed by file mtime and size so
+    repeated requests avoid disk I/O while edits are picked up automatically.
+    """
     resolved_base = Path(data_dir).resolve()
     approved_path = resolved_base / "approved_uses.csv"
     banned_path = resolved_base / "banned.csv"
@@ -95,6 +103,26 @@ def load_csv_dataset(data_dir: str) -> LoadedDataset:
     if not approved_path.exists() or not banned_path.exists():
         log_warn("One or both CSV data files are missing", {"dataDir": data_dir})
         return LoadedDataset(ready=False, error_reason="Official data files are missing.")
+
+    cache_key = str(resolved_base)
+    try:
+        approved_stat = approved_path.stat()
+        banned_stat = banned_path.stat()
+        fingerprint = (
+            approved_stat.st_mtime_ns,
+            approved_stat.st_size,
+            banned_stat.st_mtime_ns,
+            banned_stat.st_size,
+        )
+    except OSError as exc:
+        log_warn("Could not stat CSV data files", {"dataDir": data_dir, "message": str(exc)})
+        return LoadedDataset(ready=False, error_reason="Official data files are missing.")
+
+    cached = _DATASET_CACHE.get(cache_key)
+    if cached is not None and cached[0] == fingerprint:
+        return cached[1]
+
+    log_function_call("load_csv_dataset", {"dataDir": data_dir})
 
     try:
         approved_records = parse_csv_records(approved_path.read_text(encoding="utf-8"))
@@ -216,7 +244,9 @@ def load_csv_dataset(data_dir: str) -> LoadedDataset:
                 banned_rows=banned_rows,
             )
 
-        return LoadedDataset(ready=True, approved_rows=approved_rows, banned_rows=banned_rows)
+        dataset = LoadedDataset(ready=True, approved_rows=approved_rows, banned_rows=banned_rows)
+        _DATASET_CACHE[cache_key] = (fingerprint, dataset)
+        return dataset
     except Exception as exc:
         log_warn("CSV validation failed", {"dataDir": data_dir, "message": str(exc)})
         return LoadedDataset(ready=False, error_reason=f"Invalid official data file: {exc}")
