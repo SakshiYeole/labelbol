@@ -24,6 +24,8 @@ COPY --from=frontend-builder /app/dist ./dist
 ENV PORT=8080
 ENV APP_ENV=production
 ENV DATA_DIR=data
+ENV PYTHONPATH=/app
+ENV PATH="/app/.venv/bin:${PATH}"
 
 EXPOSE 8080
-CMD ["sh", "-c", "uv run --no-sync uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}"]
+CMD ["sh", "-c", "exec uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8080}"]

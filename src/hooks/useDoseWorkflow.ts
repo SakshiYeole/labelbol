@@ -25,6 +25,48 @@ export const DEFAULT_PESTS: Record<SupportedCrop, string[]> = {
   cotton: ['other / not sure'],
 };
 
+type ApiJsonResult<T> = { ok: true; data: T } | { ok: false; error: string };
+
+/**
+ * Safely parses a JSON response from the FastAPI backend, surfacing clear
+ * diagnostics when a host returns HTML or a non-JSON HTTP error instead of JSON.
+ */
+async function readApiJson<T>(res: Response, fallbackError: string): Promise<ApiJsonResult<T>> {
+  const contentType = res.headers.get('content-type') ?? '';
+  const isJson = contentType.toLowerCase().includes('application/json');
+
+  if (!isJson) {
+    if (res.ok) {
+      return {
+        ok: false,
+        error:
+          'LabelBol API is not running on this host (received HTML instead of JSON). Deploy via the Dockerfile on Cloud Run so FastAPI serves /api/*.',
+      };
+    }
+    return {
+      ok: false,
+      error: `Server returned HTTP ${res.status} without JSON. Check that the FastAPI backend is running.`,
+    };
+  }
+
+  let body: unknown;
+  try {
+    body = await res.json();
+  } catch {
+    return { ok: false, error: `Server returned invalid JSON (HTTP ${res.status}).` };
+  }
+
+  if (!res.ok) {
+    const serverMessage =
+      typeof body === 'object' && body !== null && 'error' in body && typeof (body as { error?: unknown }).error === 'string'
+        ? (body as { error: string }).error
+        : null;
+    return { ok: false, error: serverMessage ?? `${fallbackError} (HTTP ${res.status})` };
+  }
+
+  return { ok: true, data: body as T };
+}
+
 /**
  * Manages the 3-step farmer workflow state and backend API requests.
  */
@@ -53,16 +95,15 @@ export function useDoseWorkflow() {
   const fetchMetadata = useCallback(async (): Promise<void> => {
     try {
       const res = await getMetadata();
-      const body = await res.json();
-      if (!res.ok) {
+      const parsed = await readApiJson<MetadataResponse>(res, 'Could not load metadata');
+      if (!parsed.ok) {
         setMetadataFailed(true);
-        setServerError(body?.error ?? `Server returned ${res.status}`);
+        setServerError(parsed.error);
         return;
       }
-      const typed = body as MetadataResponse;
-      setMetadata(typed);
+      setMetadata(parsed.data);
       setMetadataFailed(false);
-      const initialRiceList = typed.pestsByCrop?.rice ?? DEFAULT_PESTS.rice;
+      const initialRiceList = parsed.data.pestsByCrop?.rice ?? DEFAULT_PESTS.rice;
       setPest(initialRiceList[0] ?? 'other / not sure');
       setServerError(null);
     } catch {
@@ -97,9 +138,9 @@ export function useDoseWorkflow() {
           tankLitres,
           language: nextLang,
         });
-        const body = await res.json();
-        if (res.ok) {
-          setDoseResult(body as CalculateDoseResponse);
+        const parsed = await readApiJson<CalculateDoseResponse>(res, 'Could not update language');
+        if (parsed.ok) {
+          setDoseResult(parsed.data);
         }
       } catch {
         // Keep existing screen if network refresh fails
@@ -127,13 +168,12 @@ export function useDoseWorkflow() {
         imageBase64: values.photo.imageBase64,
         mimeType: values.photo.mimeType,
       });
-      const body = await res.json();
-      if (!res.ok) {
-        setServerError(body?.error ?? 'Could not read bottle label.');
+      const parsed = await readApiJson<ReadLabelResponse>(res, 'Could not read bottle label');
+      if (!parsed.ok) {
+        setServerError(parsed.error);
         return;
       }
-      const typed = body as ReadLabelResponse;
-      setSignedReading(typed.signedReading);
+      setSignedReading(parsed.data.signedReading);
       setStep('confirm');
     } catch {
       setServerError('Network error while reading the label. Please try again.');
@@ -163,9 +203,9 @@ export function useDoseWorkflow() {
         tankLitres,
         language,
       });
-      const body = await res.json();
-      if (!res.ok) {
-        setServerError(body?.error ?? 'Could not verify label reading.');
+      const parsed = await readApiJson<CalculateDoseResponse>(res, 'Could not verify label reading');
+      if (!parsed.ok) {
+        setServerError(parsed.error);
         if (res.status === 403) {
           setSignedReading(null);
           setPhoto(null);
@@ -173,7 +213,7 @@ export function useDoseWorkflow() {
         }
         return;
       }
-      setDoseResult(body as CalculateDoseResponse);
+      setDoseResult(parsed.data);
       setStep('result');
     } catch {
       setServerError('Network error while calculating dose. Please try again.');
