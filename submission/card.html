@@ -1,0 +1,48 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1120px;height:560px;overflow:hidden}
+body{background:#14532d;color:#fff;font-family:Inter,-apple-system,"Helvetica Neue",sans-serif;position:relative}
+.left{position:absolute;left:64px;top:64px;width:600px}
+h1{font-size:112px;line-height:1;letter-spacing:-3px;font-weight:800}
+h1 span{color:#86efac}
+p{font-size:36px;line-height:1.25;font-weight:600;margin-top:28px}
+.langs{display:flex;gap:14px;margin-top:40px}
+.langs div{border:2px solid #86efac;border-radius:999px;padding:10px 22px;font-size:28px;font-weight:600}
+.crops{margin-top:30px;font-size:26px;color:#bbf7d0;font-weight:600}
+svg.art{position:absolute;left:612px;top:30px}
+.result{position:absolute;left:862px;top:150px;width:232px;background:#fff;color:#0f172a;border-radius:20px;padding:22px 22px 20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.big{font-size:84px;font-weight:800;line-height:1;color:#14532d;letter-spacing:-2px;white-space:nowrap}
+.big small{font-size:40px;margin-left:6px}
+.per{font-size:24px;font-weight:700;margin-top:8px}
+.wait{margin-top:16px;background:#fffbeb;border:2px solid #fde68a;color:#92400e;border-radius:10px;padding:10px;font-size:22px;font-weight:700;text-align:center}
+.eg{position:absolute;right:32px;bottom:22px;font-size:20px;color:#bbf7d0}
+</style></head><body>
+<div class="left">
+  <h1>Label<span>Bol</span></h1>
+  <p>Photograph the pesticide label.<br>Hear the approved dose.</p>
+  <div class="langs"><div lang="kn">ಕನ್ನಡ</div><div lang="hi">हिन्दी</div><div>English</div></div>
+  <div class="crops">For rice and cotton farmers</div>
+</div>
+<svg class="art" width="260" height="480" viewBox="0 0 260 480">
+  <rect x="82" y="6" width="96" height="62" rx="12" fill="#f59e0b"/>
+  <rect x="94" y="66" width="72" height="30" fill="#e2e8f0"/>
+  <path d="M94 92 C94 118 26 130 26 178 V444 Q26 470 52 470 H208 Q234 470 234 444 V178 C234 130 166 118 166 92 Z" fill="#f8fafc"/>
+  <rect x="26" y="210" width="208" height="190" fill="#dcfce7"/>
+  <rect x="26" y="210" width="208" height="14" fill="#15803d"/>
+  <g font-family="Inter,Helvetica,sans-serif" fill="#0f172a" font-weight="800">
+    <text x="44" y="272" font-size="27">Buprofezin</text>
+    <text x="44" y="316" font-size="34">25% SC</text>
+  </g>
+  <rect x="44" y="342" width="120" height="9" rx="4" fill="#94a3b8"/>
+  <rect x="44" y="362" width="88" height="9" rx="4" fill="#94a3b8"/>
+  <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+    <path d="M14 236 v-40 h40"/><path d="M246 236 v-40 h-40"/><path d="M14 296 v40 h40"/>
+  </g>
+</svg>
+<div class="result">
+  <div class="big">24<small>ml</small></div>
+  <div class="per">in each full<br>15 L tank</div>
+  <div class="wait">Wait 20 days<br>before harvest</div>
+</div>
+<div class="eg">Example: rice, brown plant hopper</div>
+</body></html>
