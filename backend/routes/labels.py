@@ -15,6 +15,7 @@ from backend.core.config import AppConfig
 from backend.core.logger import log_error, log_function_call
 from backend.core.request_guards import maybe_await, read_json_body
 from backend.core.signer import sign_payload
+from backend.services.gemini_errors import classify_gemini_error
 
 ALLOWED_IMAGE_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
 _BASE64_CHARS_RE = re.compile(r"^[A-Za-z0-9+/=\s]+$")
@@ -95,24 +96,15 @@ def build_router(
             )
             return JSONResponse(status_code=200, content={"signedReading": signed_reading})
         except Exception as exc:
-            message = str(exc) or "Label reading failed."
-            log_error("POST /api/read-label failed", {"message": message})
-            if (
-                "GEMINI_API_KEY is not configured" in message
-                or "API_KEY_INVALID" in message
-                or "PERMISSION_DENIED" in message
-            ):
-                return JSONResponse(
-                    status_code=503,
-                    content={
-                        "error": "GEMINI_API_KEY is missing or invalid on the server. Please check environment secrets."
-                    },
-                )
-            return JSONResponse(
-                status_code=502,
-                content={
-                    "error": f"Could not read the label ({message[:140]}). Please try again or ask your agriculture officer."
+            classified = classify_gemini_error(exc, operation="read_label")
+            log_error(
+                "POST /api/read-label failed",
+                {
+                    "errorCode": classified.error_code,
+                    "statusCode": classified.status_code,
+                    "message": str(exc) or "Label reading failed.",
                 },
             )
+            return classified.to_json_response()
 
     return router

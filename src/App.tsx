@@ -52,7 +52,7 @@ export default function App() {
     language,
     step,
     metadata,
-    metadataFailed,
+    canRetryError,
     serverError,
     crop,
     pest,
@@ -62,7 +62,7 @@ export default function App() {
     signedReading,
     doseResult,
     isBusy,
-    retryMetadata,
+    retryLastFailedAction,
     dismissServerError,
     handleLanguageChange,
     handleReadLabelSubmit,
@@ -184,7 +184,7 @@ export default function App() {
             message={serverError}
             retryLabel={strings.retryLabel}
             dismissLabel={strings.dismissLabel}
-            onRetry={metadataFailed ? () => void retryMetadata() : undefined}
+            onRetry={canRetryError ? () => void retryLastFailedAction() : undefined}
             onDismiss={dismissServerError}
           />
         )}

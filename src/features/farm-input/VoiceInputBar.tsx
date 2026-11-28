@@ -5,11 +5,12 @@
  * and applies non-null parsed fields directly into the editable form controls.
  */
 
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { InlineAlert } from '@/components/InlineAlert.tsx';
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder.ts';
 import type { RecordedVoiceClip, VoiceRecorderErrorCode } from '@/hooks/useVoiceRecorder.ts';
 import type { LocalizedStrings } from '@/i18n/uiStrings.ts';
+import { getNetworkErrorMessage, readApiJson } from '@/lib/apiError.ts';
 import { postParseVoice } from '@/services/api.ts';
 import type { ParsedVoiceFields, ParseVoiceResponse, SupportedLanguage } from '@/types.ts';
 
@@ -41,12 +42,16 @@ export function VoiceInputBar({
   const [isParsing, setIsParsing] = useState<boolean>(false);
   const [transcript, setTranscript] = useState<string | null>(null);
   const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [canRetryClip, setCanRetryClip] = useState<boolean>(false);
+  const lastClipRef = useRef<RecordedVoiceClip | null>(null);
 
   /**
    * Maps local MediaRecorder failure codes to concise localized messages.
    */
   const handleRecorderError = useCallback(
     (code: VoiceRecorderErrorCode) => {
+      setCanRetryClip(false);
+      lastClipRef.current = null;
       if (code === 'unsupported') {
         setVoiceError(strings.voiceUnsupportedError);
       } else if (code === 'permission_denied') {
@@ -67,7 +72,9 @@ export function VoiceInputBar({
    */
   const handleClipReady = useCallback(
     async (clip: RecordedVoiceClip) => {
+      lastClipRef.current = clip;
       setVoiceError(null);
+      setCanRetryClip(false);
       setTranscript(null);
       setIsParsing(true);
 
@@ -77,16 +84,24 @@ export function VoiceInputBar({
           mimeType: clip.mimeType,
           language,
         });
-        const data = (await res.json().catch(() => ({}))) as Partial<ParseVoiceResponse> & {
-          error?: string;
-        };
+        const parsedResp = await readApiJson<ParseVoiceResponse>(
+          res,
+          strings.voiceParseFailedError,
+        );
 
-        if (!res.ok || !data.parsed) {
-          setVoiceError(data.error ?? strings.voiceParseFailedError);
+        if (!parsedResp.ok) {
+          setVoiceError(parsedResp.error);
+          setCanRetryClip(parsedResp.retryable);
           return;
         }
 
-        const parsed = data.parsed;
+        const parsed = parsedResp.data.parsed;
+        if (!parsed) {
+          setVoiceError(strings.voiceParseFailedError);
+          setCanRetryClip(true);
+          return;
+        }
+
         const hasAnyField =
           parsed.crop !== null ||
           parsed.pest !== null ||
@@ -99,12 +114,15 @@ export function VoiceInputBar({
 
         if (!hasAnyField) {
           setVoiceError(strings.voiceNothingHeardError);
+          setCanRetryClip(false);
           return;
         }
 
+        lastClipRef.current = null;
         onParsed(parsed);
       } catch {
-        setVoiceError(strings.voiceParseFailedError);
+        setVoiceError(getNetworkErrorMessage(strings.voiceParseFailedError));
+        setCanRetryClip(true);
       } finally {
         setIsParsing(false);
       }
@@ -156,6 +174,7 @@ export function VoiceInputBar({
               disabled={disabled || isParsing}
               onClick={() => {
                 setVoiceError(null);
+                setCanRetryClip(false);
                 setTranscript(null);
                 void startRecording();
               }}
@@ -246,8 +265,22 @@ export function VoiceInputBar({
         <InlineAlert
           tone="error"
           message={voiceError}
+          retryLabel={strings.retryLabel}
           dismissLabel={strings.dismissLabel}
-          onDismiss={() => setVoiceError(null)}
+          onRetry={
+            canRetryClip && lastClipRef.current && !isParsing
+              ? () => {
+                  const clip = lastClipRef.current;
+                  if (clip) {
+                    void handleClipReady(clip);
+                  }
+                }
+              : undefined
+          }
+          onDismiss={() => {
+            setVoiceError(null);
+            setCanRetryClip(false);
+          }}
         />
       )}
     </div>

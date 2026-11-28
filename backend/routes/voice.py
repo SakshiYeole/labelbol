@@ -17,6 +17,7 @@ from backend.core.config import AppConfig
 from backend.core.logger import log_error, log_function_call
 from backend.core.request_guards import maybe_await, read_json_body
 from backend.services.csv_loader import list_pests_by_crop, load_csv_dataset
+from backend.services.gemini_errors import classify_gemini_error
 
 # Map browser/phone MediaRecorder MIME variants to clean Gemini-compatible MIME types
 AUDIO_MIME_ALIASES: dict[str, str] = {
@@ -125,24 +126,15 @@ def build_router(
             )
             return JSONResponse(status_code=200, content={"parsed": parsed})
         except Exception as exc:
-            message = str(exc) or "Voice parsing failed."
-            log_error("POST /api/parse-voice failed", {"message": message})
-            if (
-                "GEMINI_API_KEY is not configured" in message
-                or "API_KEY_INVALID" in message
-                or "PERMISSION_DENIED" in message
-            ):
-                return JSONResponse(
-                    status_code=503,
-                    content={
-                        "error": "GEMINI_API_KEY is missing or invalid on the server. Please check environment secrets."
-                    },
-                )
-            return JSONResponse(
-                status_code=502,
-                content={
-                    "error": "Could not understand the recording. Please try speaking again or fill the form below."
+            classified = classify_gemini_error(exc, operation="parse_voice")
+            log_error(
+                "POST /api/parse-voice failed",
+                {
+                    "errorCode": classified.error_code,
+                    "statusCode": classified.status_code,
+                    "message": str(exc) or "Voice parsing failed.",
                 },
             )
+            return classified.to_json_response()
 
     return router

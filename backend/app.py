@@ -9,9 +9,11 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
 
 from backend.core.config import AppConfig
+from backend.core.logger import log_error
 from backend.core.rate_limiter import RateLimiter
 from backend.core.request_guards import register_security_middleware
 from backend.routes import dose, health, labels, speech, voice
@@ -72,6 +74,26 @@ def create_app(
     )
 
     register_security_middleware(app, config, rate_limiter)
+
+    @app.exception_handler(Exception)
+    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
+        log_error(
+            "Unhandled server exception",
+            {
+                "path": request.url.path,
+                "method": request.method,
+                "errorType": type(exc).__name__,
+                "message": str(exc)[:200],
+            },
+        )
+        return JSONResponse(
+            status_code=500,
+            content={
+                "error": "Unexpected server error. Please wait a moment and tap Retry.",
+                "errorCode": "internal_error",
+                "retryable": True,
+            },
+        )
 
     app.include_router(health.build_router(config))
     app.include_router(labels.build_router(config, get_now_ms, run_label_reader))

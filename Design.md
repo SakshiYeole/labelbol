@@ -123,7 +123,7 @@ Everything else is left out, so the app refuses, and is listed with a reason in 
 
 ## 6. Gemini use
 
-All calls go through `backend/services/gemini_client.py` (Interactions API, `store` forced to `false`).
+All calls go through `backend/services/gemini_client.py` (Interactions API, `store` forced to `false`, with automatic short backoff retries up to 3 attempts on transient `503`/timeout spikes). Upstream errors are mapped by `backend/services/gemini_errors.py` into consistent `{ error, errorCode, retryable }` JSON responses.
 
 | Job | Default model | Environment variable |
 |-----|---------------|----------------------|
@@ -180,7 +180,8 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 | `services/csv_loader.py` | CSV parsing and validation |
 | `services/templates.py` | Fixed EN/KN/HI result and refusal sentences |
 | `services/tts_service.py` | Speech from signed text |
-| `services/gemini_client.py` | Gemini client |
+| `services/gemini_client.py` | Gemini client with `store=false` and transient 503/timeout retry |
+| `services/gemini_errors.py` | Centralized Gemini/HTTP error classifier (`{ error, errorCode, retryable }`) |
 | `models/dataset.py` | Data shapes for the CSV tables |
 | `core/config.py` | Settings and model names |
 | `core/request_guards.py` | Blocked paths, size limit, request checks |
@@ -207,6 +208,7 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 | `components/InlineAlert.tsx` | Compact neutral inline alert with Retry and Dismiss actions |
 | `components/LanguagePicker.tsx` | Header dropdown (English by default) |
 | `components/TestDataBanner.tsx` | Test data warning (not shown at present) |
+| `lib/apiError.ts` | Unified JSON/non-JSON/offline API error parser |
 | `lib/imageResize.ts` | Photo resize in the browser |
 | `lib/formatDose.ts` | Dose number formatting |
 | `i18n/uiStrings.ts` | Screen text and unit formatters in EN/KN/HI |
@@ -221,7 +223,7 @@ Chemical names, pest names, formulation codes and the detailed refusal reason ar
 
 - **Development:** FastAPI on port 8000; Vite on port 3000, which proxies `/api` to it.
 - **Container:** `Dockerfile` builds the React app with Node 22, then runs Uvicorn on Python 3.12 (port 8080, `APP_ENV=production`). `data/files/` and `data/photos/` are left out of the image.
-- **Tests:** `uv run pytest` runs `tests/test_server.py`, `tests/test_safety_and_dose.py`, `tests/test_extraction.py`, and `tests/test_voice_parser.py`.
+- **Tests:** `uv run pytest` runs `tests/test_server.py`, `tests/test_safety_and_dose.py`, `tests/test_extraction.py`, `tests/test_voice_parser.py`, and `tests/test_error_handling.py`.
 - **Photo evaluation:** `uv run python -m scripts.eval_photos` compares photos with `data/photos/expected.csv`, which has no rows yet. It exits with an error on any wrong dose. It compares the total product amount, not the per-tank plan.
 
 ---

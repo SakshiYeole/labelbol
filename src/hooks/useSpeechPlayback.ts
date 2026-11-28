@@ -4,6 +4,7 @@
  */
 
 import { useEffect, useRef, useState } from 'react';
+import { getNetworkErrorMessage, readApiError } from '@/lib/apiError.ts';
 import { postSpeak } from '@/services/api.ts';
 import type { CalculateDoseResponse } from '@/types.ts';
 
@@ -50,7 +51,7 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
 
   /**
    * Requests WAV audio from POST /api/speak using the server-signed speech envelope
-   * and plays it in the browser.
+   * and plays it in the browser, surfacing the exact backend reason on failure.
    */
   async function handlePlayAudio(): Promise<void> {
     if (isPlayingAudio) {
@@ -67,7 +68,17 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
         const res = await postSpeak({ signedSpeech: result.signedSpeech });
 
         if (!res.ok) {
-          throw new Error(`TTS returned ${res.status}`);
+          const info = await readApiError(res, errorMessage);
+          setIsPlayingAudio(false);
+          setAudioError(info.error);
+          return;
+        }
+
+        const contentType = (res.headers.get('content-type') ?? '').toLowerCase();
+        if (!contentType.includes('audio/')) {
+          setIsPlayingAudio(false);
+          setAudioError(errorMessage);
+          return;
         }
 
         const wavBlob = await res.blob();
@@ -90,7 +101,7 @@ export function useSpeechPlayback(result: CalculateDoseResponse, errorMessage: s
       await player.play();
     } catch {
       setIsPlayingAudio(false);
-      setAudioError(errorMessage);
+      setAudioError(getNetworkErrorMessage(errorMessage));
     } finally {
       setIsLoadingAudio(false);
     }

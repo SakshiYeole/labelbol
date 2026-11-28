@@ -4,8 +4,9 @@
  * language changes.
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { FarmInputValues } from '@/features/farm-input/FarmInputForm.tsx';
+import { getNetworkErrorMessage, readApiJson } from '@/lib/apiError.ts';
 import type { ResizedPhoto } from '@/lib/imageResize.ts';
 import { getMetadata, postCalculateDose, postReadLabel } from '@/services/api.ts';
 import type {
@@ -19,53 +20,12 @@ import type {
 } from '@/types.ts';
 
 export type FlowStep = 'inputs' | 'confirm' | 'result';
+type FailedAction = 'metadata' | 'read-label' | 'calculate-dose' | null;
 
 export const DEFAULT_PESTS: Record<SupportedCrop, string[]> = {
   rice: ['other / not sure'],
   cotton: ['other / not sure'],
 };
-
-type ApiJsonResult<T> = { ok: true; data: T } | { ok: false; error: string };
-
-/**
- * Safely parses a JSON response from the FastAPI backend, surfacing clear
- * diagnostics when a host returns HTML or a non-JSON HTTP error instead of JSON.
- */
-async function readApiJson<T>(res: Response, fallbackError: string): Promise<ApiJsonResult<T>> {
-  const contentType = res.headers.get('content-type') ?? '';
-  const isJson = contentType.toLowerCase().includes('application/json');
-
-  if (!isJson) {
-    if (res.ok) {
-      return {
-        ok: false,
-        error:
-          'LabelBol API is not running on this host (received HTML instead of JSON). Deploy via the Dockerfile on Cloud Run so FastAPI serves /api/*.',
-      };
-    }
-    return {
-      ok: false,
-      error: `Server returned HTTP ${res.status} without JSON. Check that the FastAPI backend is running.`,
-    };
-  }
-
-  let body: unknown;
-  try {
-    body = await res.json();
-  } catch {
-    return { ok: false, error: `Server returned invalid JSON (HTTP ${res.status}).` };
-  }
-
-  if (!res.ok) {
-    const serverMessage =
-      typeof body === 'object' && body !== null && 'error' in body && typeof (body as { error?: unknown }).error === 'string'
-        ? (body as { error: string }).error
-        : null;
-    return { ok: false, error: serverMessage ?? `${fallbackError} (HTTP ${res.status})` };
-  }
-
-  return { ok: true, data: body as T };
-}
 
 /**
  * Manages the 3-step farmer workflow state and backend API requests.
@@ -75,8 +35,9 @@ export function useDoseWorkflow() {
   const [step, setStep] = useState<FlowStep>('inputs');
 
   const [metadata, setMetadata] = useState<MetadataResponse | null>(null);
-  const [metadataFailed, setMetadataFailed] = useState<boolean>(false);
   const [serverError, setServerError] = useState<string | null>(null);
+  const [failedAction, setFailedAction] = useState<FailedAction>(null);
+  const [isErrorRetryable, setIsErrorRetryable] = useState<boolean>(false);
 
   const [crop, setCrop] = useState<SupportedCrop>('rice');
   const [pest, setPest] = useState<string>('other / not sure');
@@ -89,6 +50,8 @@ export function useDoseWorkflow() {
   const [doseResult, setDoseResult] = useState<CalculateDoseResponse | null>(null);
   const [isBusy, setIsBusy] = useState<boolean>(false);
 
+  const lastReadLabelValuesRef = useRef<FarmInputValues | null>(null);
+
   /**
    * Loads available crops, pests, and data-readiness flags from GET /api/metadata.
    */
@@ -97,18 +60,21 @@ export function useDoseWorkflow() {
       const res = await getMetadata();
       const parsed = await readApiJson<MetadataResponse>(res, 'Could not load metadata');
       if (!parsed.ok) {
-        setMetadataFailed(true);
+        setFailedAction('metadata');
+        setIsErrorRetryable(parsed.retryable);
         setServerError(parsed.error);
         return;
       }
       setMetadata(parsed.data);
-      setMetadataFailed(false);
+      setFailedAction(null);
+      setIsErrorRetryable(false);
       const initialRiceList = parsed.data.pestsByCrop?.rice ?? DEFAULT_PESTS.rice;
       setPest(initialRiceList[0] ?? 'other / not sure');
       setServerError(null);
     } catch {
-      setMetadataFailed(true);
-      setServerError('Unable to reach LabelBol server.');
+      setFailedAction('metadata');
+      setIsErrorRetryable(true);
+      setServerError(getNetworkErrorMessage('Unable to reach LabelBol server.'));
     }
   }, []);
 
@@ -141,9 +107,18 @@ export function useDoseWorkflow() {
         const parsed = await readApiJson<CalculateDoseResponse>(res, 'Could not update language');
         if (parsed.ok) {
           setDoseResult(parsed.data);
+          setServerError(null);
+        } else {
+          setFailedAction(null);
+          setIsErrorRetryable(false);
+          setServerError(parsed.error);
         }
       } catch {
-        // Keep existing screen if network refresh fails
+        setFailedAction(null);
+        setIsErrorRetryable(false);
+        setServerError(
+          getNetworkErrorMessage('Could not refresh guidance in the selected language.'),
+        );
       } finally {
         setIsBusy(false);
       }
@@ -154,8 +129,10 @@ export function useDoseWorkflow() {
    * Sends the resized bottle photo to POST /api/read-label and advances to read-only confirmation.
    */
   async function handleReadLabelSubmit(values: FarmInputValues): Promise<void> {
+    lastReadLabelValuesRef.current = values;
     setServerError(null);
-    setMetadataFailed(false);
+    setFailedAction(null);
+    setIsErrorRetryable(false);
     setCrop(values.crop);
     setPest(values.pest);
     setPlotAcres(values.plotAcres);
@@ -170,13 +147,19 @@ export function useDoseWorkflow() {
       });
       const parsed = await readApiJson<ReadLabelResponse>(res, 'Could not read bottle label');
       if (!parsed.ok) {
+        setFailedAction('read-label');
+        setIsErrorRetryable(parsed.retryable);
         setServerError(parsed.error);
         return;
       }
       setSignedReading(parsed.data.signedReading);
       setStep('confirm');
     } catch {
-      setServerError('Network error while reading the label. Please try again.');
+      setFailedAction('read-label');
+      setIsErrorRetryable(true);
+      setServerError(
+        getNetworkErrorMessage('Network error while reading the label. Please tap Retry.'),
+      );
     } finally {
       setIsBusy(false);
     }
@@ -191,7 +174,8 @@ export function useDoseWorkflow() {
       return;
     }
     setServerError(null);
-    setMetadataFailed(false);
+    setFailedAction(null);
+    setIsErrorRetryable(false);
     setIsBusy(true);
 
     try {
@@ -205,6 +189,8 @@ export function useDoseWorkflow() {
       });
       const parsed = await readApiJson<CalculateDoseResponse>(res, 'Could not verify label reading');
       if (!parsed.ok) {
+        setFailedAction(res.status === 403 ? null : 'calculate-dose');
+        setIsErrorRetryable(res.status === 403 ? false : parsed.retryable);
         setServerError(parsed.error);
         if (res.status === 403) {
           setSignedReading(null);
@@ -216,9 +202,29 @@ export function useDoseWorkflow() {
       setDoseResult(parsed.data);
       setStep('result');
     } catch {
-      setServerError('Network error while calculating dose. Please try again.');
+      setFailedAction('calculate-dose');
+      setIsErrorRetryable(true);
+      setServerError(
+        getNetworkErrorMessage('Network error while calculating dose. Please tap Retry.'),
+      );
     } finally {
       setIsBusy(false);
+    }
+  }
+
+  /**
+   * Retries whichever API request last failed with a retryable error.
+   */
+  async function retryLastFailedAction(): Promise<void> {
+    if (isBusy) {
+      return;
+    }
+    if (failedAction === 'metadata') {
+      await fetchMetadata();
+    } else if (failedAction === 'read-label' && lastReadLabelValuesRef.current) {
+      await handleReadLabelSubmit(lastReadLabelValuesRef.current);
+    } else if (failedAction === 'calculate-dose') {
+      await handleConfirmReading();
     }
   }
 
@@ -230,6 +236,8 @@ export function useDoseWorkflow() {
     setDoseResult(null);
     setPhoto(null);
     setServerError(null);
+    setFailedAction(null);
+    setIsErrorRetryable(false);
     setStep('inputs');
   }
 
@@ -245,13 +253,15 @@ export function useDoseWorkflow() {
    */
   function dismissServerError(): void {
     setServerError(null);
+    setFailedAction(null);
+    setIsErrorRetryable(false);
   }
 
   return {
     language,
     step,
     metadata,
-    metadataFailed,
+    canRetryError: Boolean(failedAction && isErrorRetryable && !isBusy),
     serverError,
     crop,
     pest,
@@ -261,7 +271,7 @@ export function useDoseWorkflow() {
     signedReading,
     doseResult,
     isBusy,
-    retryMetadata: fetchMetadata,
+    retryLastFailedAction,
     dismissServerError,
     handleLanguageChange,
     handleReadLabelSubmit,

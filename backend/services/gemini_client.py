@@ -6,13 +6,18 @@ GEMINI_API_KEY (never exposed to browser code or logs).
 
 from __future__ import annotations
 
-from typing import Any
+import time
+from typing import Any, Callable
 
 from google import genai
 from google.genai import types
 
 from backend.core.config import AppConfig
-from backend.core.logger import log_function_call
+from backend.core.logger import log_function_call, log_warn
+from backend.services.gemini_errors import is_transient_gemini_error
+
+MAX_TRANSIENT_RETRIES = 3
+RETRY_BACKOFF_SECONDS: tuple[float, ...] = (1.0, 2.5)
 
 _cached_interactions_client: tuple[str, genai.Client] | None = None
 _cached_decisions_client: tuple[str, genai.Client] | None = None
@@ -59,18 +64,12 @@ def get_decisions_client(config: AppConfig) -> genai.Client:
     return client
 
 
-def create_interaction(
+def _invoke_interaction_once(
     config: AppConfig,
-    payload: dict[str, Any],
-    *,
-    api_version: str | None = None,
+    enforced_payload: dict[str, Any],
+    api_version: str | None,
 ) -> Any:
-    """
-    Invokes the Gemini Interactions API with store=False enforced.
-    Uses client.interactions.create(...) when supported by the installed google-genai
-    SDK version, or posts directly via the SDK's authenticated HTTP client.
-    """
-    enforced_payload = {**payload, "store": False}
+    """Executes a single Gemini Interactions API call via SDK or REST fallback."""
     client = get_interactions_client(config)
     interactions_api = getattr(client, "interactions", None)
     if interactions_api is not None and hasattr(interactions_api, "create"):
@@ -94,3 +93,41 @@ def create_interaction(
     )
     resp.raise_for_status()
     return resp.json()
+
+
+def create_interaction(
+    config: AppConfig,
+    payload: dict[str, Any],
+    *,
+    api_version: str | None = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> Any:
+    """
+    Invokes the Gemini Interactions API with store=False enforced and automatic
+    short backoff retries (up to 3 attempts) on transient 503/timeout failures.
+    """
+    enforced_payload = {**payload, "store": False}
+    last_exc: Exception | None = None
+
+    for attempt in range(1, MAX_TRANSIENT_RETRIES + 1):
+        try:
+            return _invoke_interaction_once(config, enforced_payload, api_version)
+        except Exception as exc:
+            last_exc = exc
+            if attempt >= MAX_TRANSIENT_RETRIES or not is_transient_gemini_error(exc):
+                raise
+            delay = RETRY_BACKOFF_SECONDS[min(attempt - 1, len(RETRY_BACKOFF_SECONDS) - 1)]
+            log_warn(
+                "Retrying transient Gemini Interactions error",
+                {
+                    "attempt": attempt,
+                    "maxAttempts": MAX_TRANSIENT_RETRIES,
+                    "delaySec": delay,
+                    "model": enforced_payload.get("model"),
+                    "errorType": type(exc).__name__,
+                },
+            )
+            sleep_fn(delay)
+
+    assert last_exc is not None
+    raise last_exc

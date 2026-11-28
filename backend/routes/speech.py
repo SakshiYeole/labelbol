@@ -13,6 +13,7 @@ from backend.core.config import AppConfig
 from backend.core.logger import log_error, log_function_call
 from backend.core.request_guards import maybe_await, read_json_body
 from backend.core.signer import verify_signed_payload
+from backend.services.gemini_errors import classify_gemini_error
 from backend.services.tts_service import SpeechSignatureError
 
 TtsSynthesizerFn = Callable[[AppConfig, dict[str, Any], int | None], bytes | Awaitable[bytes]]
@@ -64,12 +65,15 @@ def build_router(
         except SpeechSignatureError as exc:
             return JSONResponse(status_code=exc.status_code, content={"error": str(exc)})
         except Exception as exc:
-            log_error("POST /api/speak failed", {"message": str(exc)})
-            return JSONResponse(
-                status_code=502,
-                content={
-                    "error": "Audio playback is temporarily unavailable. Please read the guidance shown on screen."
+            classified = classify_gemini_error(exc, operation="speak")
+            log_error(
+                "POST /api/speak failed",
+                {
+                    "errorCode": classified.error_code,
+                    "statusCode": classified.status_code,
+                    "message": str(exc) or "Speech synthesis failed.",
                 },
             )
+            return classified.to_json_response()
 
     return router
