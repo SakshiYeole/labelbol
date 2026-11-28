@@ -86,7 +86,7 @@ Every row in `banned.csv` refuses, whatever its status (banned, refused or restr
 
 ## 5. Data files
 
-Read from `DATA_DIR` (default `data`) on each request that needs them. Any `DATA_DIR` other than `data` shows a `TEST DATA - do not use` banner.
+Read from `DATA_DIR` (default `data`) on each request that needs them. For any `DATA_DIR` other than `data`, the API reports `isTestData: true`, but the screen currently shows no warning.
 
 **`approved_uses.csv`**
 
@@ -107,7 +107,17 @@ ingredient,status,note,source
 
 `ingredient`, `status` and `source` are required.
 
-**Current state:** both files in `data/` contain only the header row, so the app refuses every bottle with `data_unavailable`. Rows must come from the official documents and be checked by hand. `tests/fixtures/` holds unverified sample rows for testing only.
+**Current state (28 Nov 2026):** `approved_uses.csv` has 433 rows (283 rice, 150 cotton) and `banned.csv` has 94, extracted by `scripts/populate_cibrc_csvs.py` from the insecticide, fungicide and herbicide lists dated 30.09.2026 and the banned list in `data/files/`.
+
+An approved-use row is kept only when:
+
+- its product heading and table layout are read completely,
+- the active-ingredient column agrees with dose x strength (this catches unit mix-ups and rows under the wrong product),
+- water and waiting period are usable, and the PDFs do not contradict themselves.
+
+Everything else is left out, so the app refuses, and is listed with a reason in `data/approved_uses_skipped.csv` (243 rows). Some real approved uses are therefore missing. Biological pesticide and plant growth regulator lists are not included.
+
+**The rows have not all been checked by a person.** The demo bottles and a sample of rows were compared with the PDF pages. `tests/fixtures/` holds unverified sample rows for testing only.
 
 ---
 
@@ -190,7 +200,7 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 | `components/PestCombobox.tsx` | Searchable, keyboard-accessible pest/disease dropdown |
 | `components/InlineAlert.tsx` | Compact neutral inline alert with Retry and Dismiss actions |
 | `components/LanguagePicker.tsx` | Header dropdown (English by default) |
-| `components/TestDataBanner.tsx` | Test data warning |
+| `components/TestDataBanner.tsx` | Test data warning (not shown at present) |
 | `lib/imageResize.ts` | Photo resize in the browser |
 | `lib/formatDose.ts` | Dose number formatting |
 | `i18n/uiStrings.ts` | Screen text and unit formatters in EN/KN/HI |
@@ -205,15 +215,51 @@ Chemical names, pest names, formulation codes and the detailed refusal reason ar
 
 - **Development:** FastAPI on port 8000; Vite on port 3000, which proxies `/api` to it.
 - **Container:** `Dockerfile` builds the React app with Node 22, then runs Uvicorn on Python 3.12 (port 8080, `APP_ENV=production`). `data/files/` and `data/photos/` are left out of the image.
-- **Tests:** `uv run pytest` runs `tests/test_server.py` and `tests/test_safety_and_dose.py`. On 27 Nov 2026: 13 passed, 1 skipped (the live Gemini test, which needs `GEMINI_API_KEY`).
+- **Tests:** `uv run pytest` runs `tests/test_server.py`, `tests/test_safety_and_dose.py` and `tests/test_extraction.py`. On 28 Nov 2026: 18 passed, 1 skipped (the live Gemini test, which needs `GEMINI_API_KEY`).
 - **Photo evaluation:** `uv run python -m scripts.eval_photos` compares photos with `data/photos/expected.csv`, which has no rows yet. It exits with an error on any wrong dose. It compares the total product amount, not the per-tank plan.
 
 ---
 
 ## 11. Not done yet
 
-- Official rows in `approved_uses.csv` and `banned.csv`.
+- A person's check of every row in `approved_uses.csv` and `banned.csv`, and review of the left-out rows (see section 5).
+- The test data warning on screen.
 - Live Gemini label reading and speech, tested on real bottle photos.
 - Native-speaker review of all Kannada and Hindi text.
 - Readability gate using the decision model (`ENABLE_DECISION_CHECK` has no effect).
 - Spoken input and guided retake.
+- The data refresh process in section 12.
+
+---
+
+## 12. Planned: keeping the data current (not built)
+
+**Goal:** keep the tables up to date without adding any waiting time for the farmer. Extraction never runs during a request.
+
+```
+BACKGROUND (only when a new official PDF appears)
+  new PDF --> extract --> automatic checks --> person reviews changed rows
+          --> publish a new data version (CSVs + "as on" date)
+
+FARMER REQUEST (same steps as section 2)
+  photo --> Gemini reads label --> local table lookup --> dose in code --> voice
+```
+
+### Why not extract during a request
+
+- Measured on a development Mac on 27 Nov 2026: extracting the three approved-use PDFs took 21.8 s and the banned list 0.5 s, before any download. Loading the CSVs took 5.2 ms and the safety check 0.4 ms.
+- An extraction error would reach a farmer with no one having checked it.
+- Asking a model to search for a dose at request time would break the rule that the model never supplies a dose.
+
+### Steps
+
+1. **Get the PDF.** A person downloads each new edition. We found no official API, and the official site refused an automated fetch (`403 Forbidden`).
+2. **Extract** the rows with the extraction script.
+3. **Check automatically.** Reject the run on unread product headings, unrecognised table layouts, litre or kilogram unit mix-ups, doses outside expected ranges, or a sudden drop in row count.
+4. **Review.** New bans may be published without waiting, because they only make the app stricter. New or changed doses, and removed bans, need a person to compare them with the PDF.
+5. **Publish** by committing the reviewed CSVs and redeploying. Git keeps the history and allows rollback.
+6. **Show the date.** Each result states "Official data as on ..." with the edition date.
+
+The app would also load the tables once at startup and keep them in memory, in place of reading them on each request.
+
+If redeploying for each edition becomes a burden, the alternative is to keep versioned data in Cloud Storage and have the app load new versions in the background, keeping the last good one.

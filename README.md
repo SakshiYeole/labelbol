@@ -107,6 +107,11 @@ Frontend and backend build files (`package.json`, `vite.config.ts`, `pyproject.t
    npm run dev
    ```
 
+**Rebuild the data tables from the PDFs** (overwrites `data/approved_uses.csv`, `data/banned.csv` and `data/approved_uses_skipped.csv`):
+   ```bash
+   uv run python -m scripts.populate_cibrc_csvs
+   ```
+
 5. **Evaluate real bottle photos against `data/photos/expected.csv`:**
    ```bash
    uv run python -m scripts.eval_photos
