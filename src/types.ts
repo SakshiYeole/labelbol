@@ -132,3 +132,21 @@ export type CalculateDoseResponse = ApprovedDoseResponse | RefusedDoseResponse;
 export interface SpeakRequest {
   signedSpeech: SignedEnvelope<SpeechPayload>;
 }
+
+export interface ParseVoiceRequest {
+  audioBase64: string;
+  mimeType: string;
+  language: SupportedLanguage;
+}
+
+export interface ParsedVoiceFields {
+  crop: SupportedCrop | null;
+  pest: string | null;
+  plotAcres: number | null;
+  tankLitres: number | null;
+  transcript: string;
+}
+
+export interface ParseVoiceResponse {
+  parsed: ParsedVoiceFields;
+}

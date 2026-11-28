@@ -30,6 +30,7 @@ class AppConfig:
     per_ip_max_rpm: int
     instance_max_requests_per_hour: int
     max_upload_bytes: int
+    max_voice_upload_bytes: int
 
 
 def parse_positive_int(raw: str | None, default_value: int) -> int:
@@ -74,4 +75,5 @@ def load_config(env: Mapping[str, str] | None = None) -> AppConfig:
         per_ip_max_rpm=parse_positive_int(source.get("PER_IP_MAX_RPM"), 60),
         instance_max_requests_per_hour=parse_positive_int(source.get("INSTANCE_MAX_REQUESTS"), 500),
         max_upload_bytes=parse_positive_int(source.get("MAX_UPLOAD_BYTES"), 4 * 1024 * 1024),
+        max_voice_upload_bytes=parse_positive_int(source.get("MAX_VOICE_UPLOAD_BYTES"), 1 * 1024 * 1024),
     )

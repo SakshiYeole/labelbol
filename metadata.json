@@ -1,7 +1,7 @@
 {
   "name": "LabelBol",
   "description": "LabelBol web application workspace.",
-  "requestFramePermissions": [],
+  "requestFramePermissions": ["microphone"],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]

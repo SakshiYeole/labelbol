@@ -192,6 +192,7 @@ export default function App() {
         {step === 'inputs' && (
           <FarmInputForm
             strings={strings}
+            language={language}
             pestsByCrop={metadata?.pestsByCrop ?? DEFAULT_PESTS}
             initialCrop={crop}
             initialPest={pest}

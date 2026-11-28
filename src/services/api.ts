@@ -3,7 +3,12 @@
  * callers decide how to handle status codes and bodies.
  */
 
-import type { CalculateDoseRequest, ReadLabelRequest, SpeakRequest } from '@/types.ts';
+import type {
+  CalculateDoseRequest,
+  ParseVoiceRequest,
+  ReadLabelRequest,
+  SpeakRequest,
+} from '@/types.ts';
 
 function postJson(url: string, body: unknown): Promise<Response> {
   return fetch(url, {
@@ -15,6 +20,10 @@ function postJson(url: string, body: unknown): Promise<Response> {
 
 export function getMetadata(): Promise<Response> {
   return fetch('/api/metadata');
+}
+
+export function postParseVoice(request: ParseVoiceRequest): Promise<Response> {
+  return postJson('/api/parse-voice', request);
 }
 
 export function postReadLabel(request: ReadLabelRequest): Promise<Response> {

@@ -6,15 +6,16 @@
  * label photo via a dashed upload dropzone before calling /api/read-label.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent, FormEvent } from 'react';
 import { InlineAlert } from '@/components/InlineAlert.tsx';
 import { PestCombobox } from '@/components/PestCombobox.tsx';
+import { VoiceInputBar } from './VoiceInputBar.tsx';
 import { formatAcresLabel } from '@/i18n/uiStrings.ts';
 import type { LocalizedStrings } from '@/i18n/uiStrings.ts';
 import { resizeLabelPhoto } from '@/lib/imageResize.ts';
 import type { ResizedPhoto } from '@/lib/imageResize.ts';
-import type { SupportedCrop } from '@/types.ts';
+import type { ParsedVoiceFields, SupportedCrop, SupportedLanguage } from '@/types.ts';
 
 const PLOT_PRESETS = [0.5, 1, 2, 5];
 const TANK_PRESETS = [10, 15, 16, 20];
@@ -29,6 +30,7 @@ export interface FarmInputValues {
 
 export interface FarmInputFormProps {
   strings: LocalizedStrings;
+  language: SupportedLanguage;
   pestsByCrop: Record<SupportedCrop, string[]>;
   initialCrop: SupportedCrop;
   initialPest: string;
@@ -44,6 +46,7 @@ export interface FarmInputFormProps {
  */
 export function FarmInputForm({
   strings,
+  language,
   pestsByCrop,
   initialCrop,
   initialPest,
@@ -80,6 +83,7 @@ export function FarmInputForm({
   const galleryInputRef = useRef<HTMLInputElement | null>(null);
   const customPlotInputRef = useRef<HTMLInputElement | null>(null);
   const customTankInputRef = useRef<HTMLInputElement | null>(null);
+  const hasUserSelectedPestRef = useRef<boolean>(false);
 
   // Sync pest selection when async /api/metadata populates options after initial render
   useEffect(() => {
@@ -87,6 +91,7 @@ export function FarmInputForm({
     if (!list.includes(pest)) {
       setPest(list[0] ?? 'other / not sure');
     } else if (
+      !hasUserSelectedPestRef.current &&
       pest === 'other / not sure' &&
       initialPest &&
       initialPest !== 'other / not sure' &&
@@ -106,6 +111,46 @@ export function FarmInputForm({
       setPest(nextList[0] ?? 'other / not sure');
     }
   }
+
+  /**
+   * Updates the selected pest and marks it as explicitly chosen by the user.
+   */
+  function handlePestChange(nextPest: string): void {
+    hasUserSelectedPestRef.current = true;
+    setPest(nextPest);
+  }
+
+  /**
+   * Applies non-null spoken farm fields returned by POST /api/parse-voice into the editable controls.
+   */
+  const handleVoiceParsed = useCallback(
+    (parsed: ParsedVoiceFields) => {
+      setFormError(null);
+      const nextCrop = parsed.crop ?? crop;
+      if (parsed.crop) {
+        setCrop(parsed.crop);
+      }
+
+      const nextList = pestsByCrop[nextCrop] ?? ['other / not sure'];
+      if (parsed.pest && nextList.includes(parsed.pest)) {
+        hasUserSelectedPestRef.current = true;
+        setPest(parsed.pest);
+      } else if (parsed.crop && !nextList.includes(pest)) {
+        setPest(nextList[0] ?? 'other / not sure');
+      }
+
+      if (parsed.plotAcres !== null) {
+        setPlotInput(String(parsed.plotAcres));
+        setIsCustomPlot(!PLOT_PRESETS.includes(parsed.plotAcres));
+      }
+
+      if (parsed.tankLitres !== null) {
+        setTankInput(String(parsed.tankLitres));
+        setIsCustomTank(!TANK_PRESETS.includes(parsed.tankLitres));
+      }
+    },
+    [crop, pest, pestsByCrop],
+  );
 
   /**
    * Processes a selected or dropped image file through the client-side resizer.
@@ -195,6 +240,14 @@ export function FarmInputForm({
 
   return (
     <form onSubmit={(e) => void handleFormSubmit(e)} className="space-y-6">
+      {/* Spoken Field Input (Kannada / Hindi / English) */}
+      <VoiceInputBar
+        strings={strings}
+        language={language}
+        disabled={isSubmitting || isResizing}
+        onParsed={handleVoiceParsed}
+      />
+
       {/* Section 1: Crop & Pest */}
       <section className="space-y-4">
         {/* Segmented Control for Crop */}
@@ -242,7 +295,7 @@ export function FarmInputForm({
           searchPlaceholder={strings.pestSearchPlaceholder}
           noMatchesLabel={strings.pestNoMatches}
           disabled={isSubmitting}
-          onChange={setPest}
+          onChange={handlePestChange}
         />
       </section>
 

@@ -14,12 +14,14 @@ from fastapi import FastAPI
 from backend.core.config import AppConfig
 from backend.core.rate_limiter import RateLimiter
 from backend.core.request_guards import register_security_middleware
-from backend.routes import dose, health, labels, speech
+from backend.routes import dose, health, labels, speech, voice
 from backend.routes.labels import LabelReaderFn
 from backend.routes.site import register_site_routes
 from backend.routes.speech import TtsSynthesizerFn
+from backend.routes.voice import VoiceParserFn
 from backend.services.label_reader import read_label_from_image
 from backend.services.tts_service import synthesize_signed_speech
+from backend.services.voice_parser import parse_voice_farm_input
 
 
 def create_app(
@@ -28,6 +30,7 @@ def create_app(
     now_fn: Callable[[], int] | None = None,
     label_reader_fn: LabelReaderFn | None = None,
     tts_synthesizer_fn: TtsSynthesizerFn | None = None,
+    voice_parser_fn: VoiceParserFn | None = None,
     project_root: Path | None = None,
 ) -> FastAPI:
     """Builds and returns a configured FastAPI application."""
@@ -43,8 +46,24 @@ def create_app(
     ) -> bytes:
         return synthesize_signed_speech(config=cfg, signed_speech=signed_speech, now_ms=now_ms)
 
+    def default_voice_parser(
+        cfg: AppConfig,
+        audio_b64: str,
+        mime: str,
+        language: str,
+        pests_by_crop: dict[str, list[str]],
+    ) -> dict[str, Any]:
+        return parse_voice_farm_input(
+            config=cfg,
+            audio_base64=audio_b64,
+            mime_type=mime,
+            language=language,
+            pests_by_crop=pests_by_crop,
+        )
+
     run_label_reader = label_reader_fn or default_label_reader
     run_tts_synthesizer = tts_synthesizer_fn or default_tts_synthesizer
+    run_voice_parser = voice_parser_fn or default_voice_parser
 
     rate_limiter = RateLimiter(
         per_ip_max_rpm=config.per_ip_max_rpm,
@@ -56,6 +75,7 @@ def create_app(
 
     app.include_router(health.build_router(config))
     app.include_router(labels.build_router(config, get_now_ms, run_label_reader))
+    app.include_router(voice.build_router(config, run_voice_parser))
     app.include_router(dose.build_router(config, get_now_ms))
     app.include_router(speech.build_router(config, get_now_ms, run_tts_synthesizer))
     register_site_routes(app, root_dir)

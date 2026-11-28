@@ -26,6 +26,20 @@ export interface LocalizedStrings {
   dataNotReadyBanner: string;
   retryLabel: string;
   dismissLabel: string;
+  voiceInputTitle: string;
+  voiceInputHint: string;
+  voiceStartButton: string;
+  voiceStopButton: string;
+  voiceCancelButton: string;
+  voiceRecordingStatus: string;
+  voiceParsingStatus: string;
+  voiceHeardPrefix: string;
+  voiceReviewHint: string;
+  voiceNothingHeardError: string;
+  voiceUnsupportedError: string;
+  voicePermissionDeniedError: string;
+  voiceTooLargeError: string;
+  voiceParseFailedError: string;
   step1Title: string;
   cropLabel: string;
   crops: Record<SupportedCrop, string>;
@@ -113,6 +127,20 @@ export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
       'Official CIB&RC data tables are not loaded yet. No dose can be issued until verified data is present.',
     retryLabel: 'Retry',
     dismissLabel: 'Dismiss',
+    voiceInputTitle: 'Speak field details',
+    voiceInputHint: 'Say crop, pest, plot size, and tank size (up to 15 s).',
+    voiceStartButton: 'Speak',
+    voiceStopButton: 'Stop & fill',
+    voiceCancelButton: 'Cancel',
+    voiceRecordingStatus: 'Listening',
+    voiceParsingStatus: 'Filling fields...',
+    voiceHeardPrefix: 'Heard',
+    voiceReviewHint: 'Review the filled fields below before taking the bottle photo.',
+    voiceNothingHeardError: 'No crop, pest, plot, or tank details were heard. Try again or select manually below.',
+    voiceUnsupportedError: 'Voice recording is not supported on this browser. Please select options below.',
+    voicePermissionDeniedError: 'Microphone access was blocked. Allow microphone permission or select options below.',
+    voiceTooLargeError: 'Recording is too long. Please keep it under 15 seconds.',
+    voiceParseFailedError: 'Could not understand the recording. Try again or select options below.',
     step1Title: 'Crop, plot & bottle photo',
     cropLabel: 'Crop',
     crops: {
@@ -212,6 +240,21 @@ export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
       'ಅಧಿಕೃತ CIB&RC ಅನುಮೋದಿತ ಪಟ್ಟಿ ಇನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ. ಪರಿಶೀಲಿತ ಮಾಹಿತಿ ಇಲ್ಲದೆ ಯಾವುದೇ ಪ್ರಮಾಣ ನೀಡಲಾಗುವುದಿಲ್ಲ.',
     retryLabel: 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ',
     dismissLabel: 'ಮುಚ್ಚಿ',
+    // Needs native-speaker review (Kannada voice input UI copy)
+    voiceInputTitle: 'ಮಾತಿನ ಮೂಲಕ ವಿವರ ತುಂಬಿ',
+    voiceInputHint: 'ಬೆಳೆ, ಕೀಟ, ಎಕರೆ ಮತ್ತು ಟ್ಯಾಂಕ್ ಅಳತೆ ಹೇಳಿ (15 ಸೆಕೆಂಡ್ ಒಳಗೆ).',
+    voiceStartButton: 'ಮಾತನಾಡಿ',
+    voiceStopButton: 'ನಿಲ್ಲಿಸಿ ಮತ್ತು ತುಂಬಿ',
+    voiceCancelButton: 'ರದ್ದು',
+    voiceRecordingStatus: 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದೆ',
+    voiceParsingStatus: 'ವಿವರ ತುಂಬುತ್ತಿದೆ...',
+    voiceHeardPrefix: 'ಕೇಳಿಸಿದ್ದು',
+    voiceReviewHint: 'ಕೆಳಗೆ ತುಂಬಿದ ವಿವರಗಳನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಬಾಟಲಿ ಫೋಟೋ ತೆಗೆಯಿರಿ.',
+    voiceNothingHeardError: 'ಬೆಳೆ, ಕೀಟ, ಎಕರೆ ಅಥವಾ ಟ್ಯಾಂಕ್ ವಿವರ ಕೇಳಿಸಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ ಅಥವಾ ಕೆಳಗೆ ಆಯ್ಕೆಮಾಡಿ.',
+    voiceUnsupportedError: 'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ರೆಕಾರ್ಡಿಂಗ್ ಲಭ್ಯವಿಲ್ಲ. ದಯವಿಟ್ಟು ಕೆಳಗೆ ಆಯ್ಕೆಮಾಡಿ.',
+    voicePermissionDeniedError: 'ಮೈಕ್ರೊಫೋನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಅನುಮತಿ ನೀಡಿ ಅಥವಾ ಕೆಳಗೆ ಆಯ್ಕೆಮಾಡಿ.',
+    voiceTooLargeError: 'ರೆಕಾರ್ಡಿಂಗ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ. 15 ಸೆಕೆಂಡ್ ಒಳಗೆ ಮಾತನಾಡಿ.',
+    voiceParseFailedError: 'ಧ್ವನಿ ಅರ್ಥವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಮಾತನಾಡಿ ಅಥವಾ ಕೆಳಗೆ ಆಯ್ಕೆಮಾಡಿ.',
     step1Title: 'ಬೆಳೆ, ಜಮೀನು ಮತ್ತು ಬಾಟಲಿ ಫೋಟೋ',
     cropLabel: 'ಬೆಳೆ',
     crops: {
@@ -311,6 +354,21 @@ export const UI_STRINGS: Record<SupportedLanguage, LocalizedStrings> = {
       'आधिकारिक CIB&RC स्वीकृत सूची अभी उपलब्ध नहीं है। सत्यापित डेटा के बिना कोई मात्रा नहीं दी जाएगी।',
     retryLabel: 'पुनः प्रयास',
     dismissLabel: 'बंद करें',
+    // Needs native-speaker review (Hindi voice input UI copy)
+    voiceInputTitle: 'बोलकर विवरण भरें',
+    voiceInputHint: 'फसल, कीट, एकड़ और टैंक का आकार बोलें (15 सेकंड तक)।',
+    voiceStartButton: 'बोलें',
+    voiceStopButton: 'रोकें और भरें',
+    voiceCancelButton: 'रद्द करें',
+    voiceRecordingStatus: 'सुन रहा है',
+    voiceParsingStatus: 'विवरण भरा जा रहा है...',
+    voiceHeardPrefix: 'सुना गया',
+    voiceReviewHint: 'नीचे भरे गए विवरण जाँच लें, फिर बोतल की फोटो लें।',
+    voiceNothingHeardError: 'फसल, कीट, एकड़ या टैंक का विवरण नहीं सुनाई दिया। फिर बोलें या नीचे चुनें।',
+    voiceUnsupportedError: 'इस ब्राउज़र में वॉइस रिकॉर्डिंग उपलब्ध नहीं है। कृपया नीचे चुनें।',
+    voicePermissionDeniedError: 'माइक्रोफ़ोन की अनुमति नहीं मिली। अनुमति दें या नीचे चुनें।',
+    voiceTooLargeError: 'रिकॉर्डिंग बहुत लंबी है। कृपया 15 सेकंड के अंदर बोलें।',
+    voiceParseFailedError: 'आवाज़ समझ नहीं आई। फिर बोलें या नीचे चुनें।',
     step1Title: 'फसल, खेत और बोतल की फोटो',
     cropLabel: 'फसल',
     crops: {

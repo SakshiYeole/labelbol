@@ -3,8 +3,8 @@
 **LabelBol** is a mobile-first responsive web application built for Indian rice and cotton farmers (*Open Innovation / AI for India*).
 
 Most agricultural tools start from a sick crop and recommend a product to buy. **LabelBol starts from the pesticide bottle the farmer already holds**:
-1. The farmer chooses a language from the header dropdown (**English** by default, **Kannada (`ಕನ್ನಡ`)**, or **Hindi (`हिन्दी`)**), selects crop (**Rice** or **Cotton**), pest, plot size (acres), sprayer tank size (litres), and takes a photo of the bottle label.
-2. `gemini-4-hydrogen` (via the Google GenAI Interactions API with `store=False` and structured JSON output) transcribes **only** what is printed on the bottle—never filling gaps from memory of a brand name.
+1. The farmer chooses a language from the header dropdown (**English** by default, **Kannada (`ಕನ್ನಡ`)**, or **Hindi (`हिन्दी`)**), speaks or selects crop (**Rice** or **Cotton**), pest, plot size (acres), and sprayer tank size (litres), and takes a photo of the bottle label.
+2. `gemini-4-hydrogen` (via the Google GenAI Interactions API with `store=False` and structured JSON output) parses optional spoken form fields (`POST /api/parse-voice`) and transcribes **only** what is printed on the bottle (`POST /api/read-label`)—never filling gaps from memory of a brand name.
 3. The farmer reviews the extracted English chemical name, strength percentage, and formulation code on a read-only confirmation screen (no manual editing).
 4. Deterministic Python server code checks official CIB&RC tables (`data/banned.csv` and `data/approved_uses.csv`), calculates the exact sprayer mixing plan (rounding product **down** to `0.1`, never up), or **refuses** with the exact reason and *"ask your agriculture officer"*.
 5. Fixed English, Kannada, or Hindi templates (filled strictly by code and HMAC-signed) are displayed and spoken aloud via `gemini-3.8-flash-tts` (`store=False`).
@@ -17,6 +17,7 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 +-----------------------------------------------------------------------+
 |  Farmer's Phone Browser (React 19 + Tailwind CSS, Single Column)      |
 |  - Header language dropdown (English default / Kannada / Hindi)       |
+|  - Optional 15 s spoken field input (MediaRecorder -> /api/parse-voice)|
 |  - Client <canvas> photo resize: <= 2048px longest edge, JPEG q=0.9   |
 |  - Read-only label confirmation (no editing) + WAV audio playback     |
 +-----------------------------------+-----------------------------------+
@@ -32,11 +33,16 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 |     - Blocks `/data/*`, `/public/*`, `/assets/aistudio/*` (404)       |
 |     - Mandatory 32+ char `HMAC_SECRET` in production                  |
 |                                                                       |
-|  2. Label Reader (`POST /api/read-label`, `routes/labels.py`)         |
+|  2. Voice Field Parser (`POST /api/parse-voice`, `routes/voice.py`)   |
+|     - Normalizes phone audio MIME types, enforces 1 MiB / 15 s cap    |
+|     - Calls `gemini-4-hydrogen` (`store=False`, structured JSON)      |
+|     - Deterministically snaps pests to CSV options & bounds numbers   |
+|                                                                       |
+|  3. Label Reader (`POST /api/read-label`, `routes/labels.py`)         |
 |     - Calls `gemini-4-hydrogen` (Interactions API, `store=False`)     |
 |     - Returns HMAC-SHA256 signed `LabelReading` + expiry              |
 |                                                                       |
-|  3. Safety & Dose Engine (`POST /api/calculate-dose`)                 |
+|  4. Safety & Dose Engine (`POST /api/calculate-dose`)                 |
 |     - Verifies `label-reading` HMAC signature & TTL (`403` if invalid)|
 |     - Checks `data/banned.csv` (whole-word match) &                   |
 |       `data/approved_uses.csv` (exact ingredient + % + code + crop)   |
@@ -45,7 +51,7 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 |       product to `0.1`, keeps min/max water plans separate            |
 |     - Signs fixed EN/KN/HI text (`speech-text` HMAC domain)           |
 |                                                                       |
-|  4. Speech Synthesis (`POST /api/speak`, `routes/speech.py`)          |
+|  5. Speech Synthesis (`POST /api/speak`, `routes/speech.py`)          |
 |     - Verifies `speech-text` HMAC signature (`403` if tampered)       |
 |     - Calls `gemini-3.8-flash-tts` (`store=False`) -> `audio/wav`     |
 +-----------------------------------------------------------------------+
@@ -58,15 +64,15 @@ Most agricultural tools start from a sick crop and recommend a product to buy. *
 ```text
 backend/                FastAPI server
   main.py, app.py       Uvicorn entry point and app wiring
-  routes/               HTTP endpoints: health, labels, dose, speech, site
-  services/             CSV loading, safety gate, dose math, templates, Gemini, TTS
+  routes/               HTTP endpoints: health, voice, labels, dose, speech, site
+  services/             CSV loading, voice parser, safety gate, dose math, templates, Gemini, TTS
   models/               Typed data shapes for CSV tables
   core/                 Config, redacting logger, HMAC signer, rate limiter, request guards
 src/                    React 19 + Tailwind CSS app (imports use `@/` -> `src/`)
   main.tsx, App.tsx     Entry point, theme toggle, top bar, and step coordinator
-  features/             Feature-sliced screens: farm-input, label-confirm, result
+  features/             Feature-sliced screens: farm-input (including VoiceInputBar), label-confirm, result
   components/           Shared UI: StepIndicator, PestCombobox, InlineAlert, LanguagePicker, TestDataBanner
-  hooks/                Workflow state (`useDoseWorkflow`) and audio playback (`useSpeechPlayback`)
+  hooks/                Workflow state (`useDoseWorkflow`), voice recording (`useVoiceRecorder`), audio (`useSpeechPlayback`)
   services/             HTTP client boundary (`api.ts`) for `/api/*`
   lib/                  Pure browser utilities: photo resizing and dose formatting
   i18n/                 Screen text and unit formatters in English, Kannada, and Hindi

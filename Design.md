@@ -127,7 +127,7 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 
 | Job | Default model | Environment variable |
 |-----|---------------|----------------------|
-| Read the label | `gemini-4-hydrogen` | `LABEL_MODEL` |
+| Read the label & parse spoken form inputs | `gemini-4-hydrogen` | `LABEL_MODEL` |
 | Speak the result (voice `Kore`; `en-IN`, `kn-IN`, `hi-IN`) | `gemini-3.8-flash-tts` | `TTS_MODEL` |
 | Readability gate (**not built yet**) | `gemini-decision-1` | `DECISION_MODEL` |
 
@@ -139,6 +139,7 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 |----------|---------|
 | `GET /api/health` | Status flags: production, test data, secrets configured |
 | `GET /api/metadata` | Crops, pests per crop, whether data is ready |
+| `POST /api/parse-voice` | Short spoken audio clip (up to 15 s) to sanitized crop, pest, plot, and tank form fields |
 | `POST /api/read-label` | Photo to signed label reading |
 | `POST /api/calculate-dose` | Signed reading to dose or refusal, plus signed text |
 | `POST /api/speak` | Signed text to WAV audio |
@@ -151,6 +152,7 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 - Per-instance limit of 500 requests an hour (`INSTANCE_MAX_REQUESTS`).
 - Both limits cover every `/api/*` route except health. They are held in memory, so each instance counts separately.
 - Photos: JPEG, PNG or WebP, up to 4 MiB (`MAX_UPLOAD_BYTES`).
+- Spoken form clips: WebM, MP4/M4A, AAC, OGG, WAV or MP3, up to 1 MiB (`MAX_VOICE_UPLOAD_BYTES`) and 15 seconds. Parsed fields are validated in Python against the approved crop/pest lists and numeric bounds before returning.
 - In production `HMAC_SECRET` must be at least 32 characters, or `/api/*` (except health) returns `503`. In development a fixed local fallback is used.
 - `/data/*`, `/public/*` and `/assets/aistudio/*` return `404`.
 - Logs are JSON lines. Image and audio data and secret-named fields are removed.
@@ -166,10 +168,12 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 | `main.py` | Uvicorn entry point, loads `.env` |
 | `app.py` | Wires guards, routers and static serving |
 | `routes/health.py` | `/api/health` and `/api/metadata` |
+| `routes/voice.py` | `/api/parse-voice` (MIME normalization, size validation, spoken farm-input parsing) |
 | `routes/labels.py` | `/api/read-label` |
 | `routes/dose.py` | `/api/calculate-dose` |
 | `routes/speech.py` | `/api/speak` |
 | `routes/site.py` | Unknown API paths, favicon, built React app |
+| `services/voice_parser.py` | Spoken form-field extraction prompt, structured schema, and deterministic validation |
 | `services/label_reader.py` | Label reading prompt and response schema |
 | `services/safety_checker.py` | Safety gate |
 | `services/dose_calculator.py` | Tank arithmetic |
@@ -191,8 +195,10 @@ All calls go through `backend/services/gemini_client.py` (Interactions API, `sto
 | `App.tsx` | Layout and step switching |
 | `hooks/useDoseWorkflow.ts` | State and actions for inputs, confirm, result |
 | `hooks/useSpeechPlayback.ts` | Fetches and plays the audio |
+| `hooks/useVoiceRecorder.ts` | Browser `MediaRecorder` hook (MIME detection, 15 s / 1 MiB cap, track cleanup) |
 | `services/api.ts` | Calls to the backend |
 | `features/farm-input/FarmInputForm.tsx` | Crop, pest, plot, tank, photo |
+| `features/farm-input/VoiceInputBar.tsx` | Spoken field input bar with live timer and transcript preview |
 | `features/label-confirm/LabelConfirmCard.tsx` | Read-only confirmation |
 | `features/result/ResultView.tsx` | Result text, refusal or dose, audio button |
 | `features/result/MixingPlanSection.tsx` | One mixing plan card |
@@ -215,7 +221,7 @@ Chemical names, pest names, formulation codes and the detailed refusal reason ar
 
 - **Development:** FastAPI on port 8000; Vite on port 3000, which proxies `/api` to it.
 - **Container:** `Dockerfile` builds the React app with Node 22, then runs Uvicorn on Python 3.12 (port 8080, `APP_ENV=production`). `data/files/` and `data/photos/` are left out of the image.
-- **Tests:** `uv run pytest` runs `tests/test_server.py`, `tests/test_safety_and_dose.py` and `tests/test_extraction.py`. On 28 Nov 2026: 18 passed, 1 skipped (the live Gemini test, which needs `GEMINI_API_KEY`).
+- **Tests:** `uv run pytest` runs `tests/test_server.py`, `tests/test_safety_and_dose.py`, `tests/test_extraction.py`, and `tests/test_voice_parser.py`.
 - **Photo evaluation:** `uv run python -m scripts.eval_photos` compares photos with `data/photos/expected.csv`, which has no rows yet. It exits with an error on any wrong dose. It compares the total product amount, not the per-tank plan.
 
 ---
@@ -226,8 +232,7 @@ Chemical names, pest names, formulation codes and the detailed refusal reason ar
 - The test data warning on screen.
 - Live Gemini label reading and speech, tested on real bottle photos.
 - Native-speaker review of all Kannada and Hindi text.
-- Readability gate using the decision model (`ENABLE_DECISION_CHECK` has no effect).
-- Spoken input and guided retake.
+- Readability gate using the decision model (`ENABLE_DECISION_CHECK` has no effect yet) and guided photo retake.
 - The data refresh process in section 12.
 
 ---
