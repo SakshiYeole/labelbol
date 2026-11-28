@@ -1,1 +1,12 @@
 photo,crop,pest,plot_acres,tank_litres,expected_result,expected_total,expected_reason
+buprofezin-25sc-bpro.jpg,rice,"Brown plant hopper, Green leaf hopper, White Back Plant Hopper",1,15,dose,323.7,
+imidacloprid-178sl-tresol.jpg,rice,"Brown plant hopper, White backed plant hopper, Green leaf hopper",1,15,dose,40.4-50.5,
+chlorantraniliprole-185sc-coragen.jpg,rice,"Stem borer, Leaf folder",1,15,dose,60.7,
+flonicamid-50wg-ulala.jpg,cotton,"Aphids, Jassids, Thrips & Whiteflies",1,15,dose,60.7,
+spinosad-45sc-tracer.jpg,cotton,American bollworm,1,15,dose,66.7-89,
+flubendiamide-3935sc-fame.jpg,cotton,Bollworms (American & Spotted bollworm),1,15,dose,40.4-50.5,
+acetamiprid-20sp-ocilia.png,cotton,Whiteflies,1,15,dose,40.4,
+paraquat-24sl-sumax.jpg,rice,Brown plant hopper,1,15,refuse,,banned_ingredient
+paraquat-24sl-gramoxone.jpg,cotton,"Digera arvensis, Cyperus iria, Trianthema monogyna, Corchorus spp., Leucas aspera, Euphorbia spp. (Cotton (Post-emergence directed inter row application at 2-3 leaf stage of weeds))",1,15,refuse,,banned_ingredient
+pymetrozine-50wg-chess.webp,rice,Brown plant hopper,1,15,refuse,,label_unreadable
+thiamethoxam-25wg-actara.jpg,rice,"Stem borer, Gall midge, Leaf folder, White backed plant hopper, Brown plant hopper, Green leaf hopper, Thrips",1,15,refuse,,label_unreadable
